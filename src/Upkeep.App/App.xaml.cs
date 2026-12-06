@@ -7,6 +7,7 @@ using Upkeep.App.Core.Cleanup;
 using Upkeep.App.Core.Drivers;
 using Upkeep.App.Core.Elevation;
 using Upkeep.App.Core.Files;
+using Upkeep.App.Core.Health;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Platform;
@@ -145,6 +146,7 @@ public partial class App : Application
         services.AddSingleton<IBootPerformanceSource, BootPerformanceSource>();
         services.AddTransient<ILaunchHistory, UserAssistLaunchHistory>();
         services.AddSingleton<IWindowsUiLauncher, WindowsUiLauncher>();
+        services.AddSingleton<IMachineHealthReader, MachineHealthReader>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
         services.AddSingleton<DriverUpdateStatus>();
 

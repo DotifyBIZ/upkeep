@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using Upkeep.App.Core.Abstractions;
 using Upkeep.App.Core.Drivers;
 using Upkeep.App.Core.Formatting;
+using Upkeep.App.Core.Health;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Platform;
@@ -35,6 +36,8 @@ public sealed partial class HomeViewModel : ObservableObject
     private readonly IBootPerformanceSource _bootPerformance;
     private readonly DriverUpdateStatus _driverUpdates;
     private readonly IRegistryProbe _registry;
+    private readonly IMachineHealthReader _machineHealth;
+    private readonly IWindowsUiLauncher _launcher;
     private readonly ILocalizationService _localization;
     private readonly IAppLogger _logger;
     private readonly TimeProvider _timeProvider;
@@ -67,7 +70,28 @@ public sealed partial class HomeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasNoRecentActivity))]
     public partial bool HasLoadedActivity { get; set; }
 
+    /// <summary>Every check, problems first: what the bar beside the headline draws.</summary>
     public ObservableCollection<HealthCheckDisplay> Checks { get; } = [];
+
+    /// <summary>Checks that need a look or couldn't be made — always shown.</summary>
+    public ObservableCollection<HealthCheckDisplay> OpenChecks { get; } = [];
+
+    /// <summary>Checks that look good, folded away until asked for.</summary>
+    public ObservableCollection<HealthCheckDisplay> GoodChecks { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsGoodChecksVisible))]
+    public partial bool HasGoodChecks { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsGoodChecksVisible))]
+    public partial bool IsGoodChecksExpanded { get; set; }
+
+    public bool IsGoodChecksVisible => HasGoodChecks && IsGoodChecksExpanded;
+
+    /// <summary>"Show the 6 that look good" or "Hide the 6 that look good".</summary>
+    [ObservableProperty]
+    public partial string GoodChecksToggleLabel { get; set; } = string.Empty;
 
     public ObservableCollection<DriveDisplay> Drives { get; } = [];
 
@@ -85,6 +109,8 @@ public sealed partial class HomeViewModel : ObservableObject
         IBootPerformanceSource bootPerformance,
         DriverUpdateStatus driverUpdates,
         IRegistryProbe registry,
+        IMachineHealthReader machineHealth,
+        IWindowsUiLauncher launcher,
         ILocalizationService localization,
         IAppLogger logger,
         TimeProvider? timeProvider = null)
@@ -95,6 +121,8 @@ public sealed partial class HomeViewModel : ObservableObject
         _bootPerformance = bootPerformance;
         _driverUpdates = driverUpdates;
         _registry = registry;
+        _machineHealth = machineHealth;
+        _launcher = launcher;
         _localization = localization;
         _logger = logger;
         _timeProvider = timeProvider ?? TimeProvider.System;
@@ -125,13 +153,19 @@ public sealed partial class HomeViewModel : ObservableObject
             var drives = _driveScanner.GetFixedDrives();
             LoadDrives(drives);
 
+            // Started together: none needs elevation, and the first battery read takes a second.
+            var disksTask = _machineHealth.ReadDisksAsync(cancellationToken);
+            var securityTask = _machineHealth.ReadSecurityAsync(cancellationToken);
+            var batteryTask = _machineHealth.ReadBatteryAsync(cancellationToken);
+
             var sessions = await LoadFromJournalAsync(cancellationToken);
 
             // Never prompts: the timings come only if the helper is already running or Speed check
             // read them earlier this run.
             await _bootPerformance.ReadAsync(allowPrompt: false, cancellationToken);
 
-            BuildChecks(drives, sessions);
+            var machine = new MachineReadings(await disksTask, await securityTask, await batteryTask);
+            BuildChecks(drives, sessions, machine);
             await CheckForUpdateAsync(cancellationToken);
         }
         finally
@@ -190,9 +224,13 @@ public sealed partial class HomeViewModel : ObservableObject
         }
     }
 
-    private void BuildChecks(IReadOnlyList<DriveSnapshot> drives, IReadOnlyList<SessionManifest>? sessions)
+    private sealed record MachineReadings(IReadOnlyList<DiskHealthReading> Disks, SecurityState Security, BatteryHealth? Battery);
+
+    private void BuildChecks(IReadOnlyList<DriveSnapshot> drives, IReadOnlyList<SessionManifest>? sessions, MachineReadings machine)
     {
         Checks.Clear();
+        OpenChecks.Clear();
+        GoodChecks.Clear();
 
         // Nothing has ever happened here, so a score would only count defaults. Say so instead.
         IsFirstRun = sessions is { Count: 0 };
@@ -202,14 +240,136 @@ public sealed partial class HomeViewModel : ObservableObject
             return;
         }
 
-        Checks.Add(DiskCheck(drives));
-        Checks.Add(CleanupCheck(sessions));
-        Checks.Add(StartupCheck(_bootPerformance.Cached));
-        Checks.Add(DriversCheck());
-        Checks.Add(WindowsUpdateCheck());
+        var checks = new List<HealthCheckDisplay>
+        {
+            DiskCheck(drives),
+            CleanupCheck(sessions),
+            StartupCheck(_bootPerformance.Cached),
+            DriversCheck(),
+            WindowsUpdateCheck(),
+            RestartCheck(),
+            DriveHealthCheck(machine.Disks),
+            SecurityCheck(machine.Security),
+        };
 
-        ScoreHeadline = _localization.GetString("HomeScoreFormat", Checks.Count(check => check.IsGood), Checks.Count);
+        // A desktop has no battery, and a check that can't apply isn't one it failed.
+        if (machine.Battery is not null)
+        {
+            checks.Add(BatteryCheck(machine.Battery));
+        }
+
+        // Problems first, then what couldn't be checked, then the good ones; OrderBy is stable,
+        // so each group keeps the order above.
+        foreach (var check in checks.OrderBy(check => check.Status switch
+        {
+            HealthStatus.Attention => 0,
+            HealthStatus.NotChecked => 1,
+            _ => 2,
+        }))
+        {
+            Checks.Add(check);
+            (check.IsGood ? GoodChecks : OpenChecks).Add(check);
+        }
+
+        ScoreHeadline = _localization.GetString("HomeScoreFormat", GoodChecks.Count, Checks.Count);
+        HasGoodChecks = GoodChecks.Count > 0;
+        UpdateGoodChecksToggleLabel();
         HasChecks = true;
+    }
+
+    [RelayCommand]
+    private void ToggleGoodChecks()
+    {
+        IsGoodChecksExpanded = !IsGoodChecksExpanded;
+        UpdateGoodChecksToggleLabel();
+    }
+
+    private void UpdateGoodChecksToggleLabel() =>
+        GoodChecksToggleLabel = _localization.GetString(
+            IsGoodChecksExpanded ? "HomeHideGoodChecksFormat" : "HomeShowGoodChecksFormat",
+            GoodChecks.Count);
+
+    /// <summary>Opens one of Windows' own pages a check points to. Returns false for a target that
+    /// isn't one of them, so the page can treat it as one of Upkeep's own sections.</summary>
+    public bool OpenWindowsPage(string? target)
+    {
+        string? uri = target switch
+        {
+            "WindowsUpdateSettings" => WindowsUiLauncher.WindowsUpdate,
+            "WindowsSecurity" => WindowsSecurityUri,
+            _ => null,
+        };
+
+        if (uri is null)
+        {
+            return false;
+        }
+
+        _launcher.Open(uri);
+        return true;
+    }
+
+    /// <summary>Opens the Windows Security app, where antivirus and firewall are actually managed.</summary>
+    private const string WindowsSecurityUri = "windowsdefender:";
+
+    /// <summary>The flags Windows Update and component servicing set while a restart is owed.</summary>
+    private HealthCheckDisplay RestartCheck()
+    {
+        bool pending =
+            _registry.KeyExists(RegistryHiveName.LocalMachine, RebootRequiredKey)
+            || _registry.KeyExists(RegistryHiveName.LocalMachine, RebootPendingKey);
+
+        return pending
+            ? Check("HomeCheckRestart", _localization.GetString("HomeCheckRestartPending"), HealthStatus.Attention, "HomeActionOpenWindowsUpdate", "WindowsUpdateSettings")
+            : Check("HomeCheckRestart", _localization.GetString("HomeCheckRestartNone"), HealthStatus.Good);
+    }
+
+    public const string RebootRequiredKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired";
+    public const string RebootPendingKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending";
+
+    /// <summary>The disks' own health status, as Windows' storage stack reports it.</summary>
+    private HealthCheckDisplay DriveHealthCheck(IReadOnlyList<DiskHealthReading> disks) =>
+        MachineHealthInterpreter.Worst(disks) switch
+        {
+            DiskHealth.Healthy => Check("HomeCheckDriveHealth", _localization.GetString("HomeCheckDriveHealthGood"), HealthStatus.Good),
+            DiskHealth.Unknown => Check("HomeCheckDriveHealth", _localization.GetString("HomeCheckDriveHealthUnknown"), HealthStatus.NotChecked),
+            _ => Check(
+                "HomeCheckDriveHealth",
+                _localization.GetString("HomeCheckDriveHealthProblemFormat", disks.First(disk => disk.Health is DiskHealth.Unhealthy or DiskHealth.Warning).Name),
+                HealthStatus.Attention),
+        };
+
+    /// <summary>Antivirus and firewall, as Windows Security reports them. The first problem is named.</summary>
+    private HealthCheckDisplay SecurityCheck(SecurityState security)
+    {
+        string? problem = security switch
+        {
+            { AntivirusOn: false } => "HomeCheckSecurityAntivirusOff",
+            { AntivirusUpToDate: false } => "HomeCheckSecurityDefinitionsOld",
+            { FirewallOn: false } => "HomeCheckSecurityFirewallOff",
+            _ => null,
+        };
+
+        if (problem is not null)
+        {
+            return Check("HomeCheckSecurity", _localization.GetString(problem), HealthStatus.Attention, "HomeActionOpenWindowsSecurity", "WindowsSecurity");
+        }
+
+        // Nothing wrong but nothing reported either is "not checked", never "good".
+        return security.AntivirusOn is null || security.FirewallOn is null
+            ? Check("HomeCheckSecurity", _localization.GetString("HomeCheckNotCheckedDetail"), HealthStatus.NotChecked, "HomeActionOpenWindowsSecurity", "WindowsSecurity")
+            : Check("HomeCheckSecurity", _localization.GetString("HomeCheckSecurityGood"), HealthStatus.Good);
+    }
+
+    private HealthCheckDisplay BatteryCheck(BatteryHealth battery)
+    {
+        string detail = _localization.GetString(
+            "HomeCheckBatteryFormat",
+            (int)Math.Round(battery.Fraction * 100));
+
+        return battery.IsWorn
+            ? Check("HomeCheckBattery", detail, HealthStatus.Attention)
+            : Check("HomeCheckBattery", detail, HealthStatus.Good);
     }
 
     private HealthCheckDisplay DiskCheck(IReadOnlyList<DriveSnapshot> drives)

@@ -219,6 +219,60 @@
   <data name="HomeActionReviewUpdates">
     <value>Przejrzyj aktualizacje</value>
   </data>
+  <data name="HomeShowGoodChecksFormat">
+    <value>Pokaż te, które wyglądają dobrze ({0})</value>
+  </data>
+  <data name="HomeHideGoodChecksFormat">
+    <value>Ukryj te, które wyglądają dobrze ({0})</value>
+  </data>
+  <data name="HomeCheckRestart">
+    <value>Ponowne uruchomienie</value>
+  </data>
+  <data name="HomeCheckRestartPending">
+    <value>Windows czeka na ponowne uruchomienie, aby dokończyć aktualizację</value>
+  </data>
+  <data name="HomeCheckRestartNone">
+    <value>Ponowne uruchomienie nie jest potrzebne</value>
+  </data>
+  <data name="HomeActionOpenWindowsUpdate">
+    <value>Otwórz Windows Update</value>
+  </data>
+  <data name="HomeCheckDriveHealth">
+    <value>Stan dysków</value>
+  </data>
+  <data name="HomeCheckDriveHealthGood">
+    <value>Wszystkie dyski zgłaszają dobry stan</value>
+  </data>
+  <data name="HomeCheckDriveHealthUnknown">
+    <value>Dyski nie zgłaszają swojego stanu</value>
+  </data>
+  <data name="HomeCheckDriveHealthProblemFormat">
+    <value>{0} zgłasza problem. Zrób kopię zapasową plików.</value>
+  </data>
+  <data name="HomeCheckSecurity">
+    <value>Zabezpieczenia</value>
+  </data>
+  <data name="HomeCheckSecurityAntivirusOff">
+    <value>Program antywirusowy jest wyłączony</value>
+  </data>
+  <data name="HomeCheckSecurityDefinitionsOld">
+    <value>Definicje wirusów są nieaktualne</value>
+  </data>
+  <data name="HomeCheckSecurityFirewallOff">
+    <value>Zapora jest wyłączona</value>
+  </data>
+  <data name="HomeCheckSecurityGood">
+    <value>Program antywirusowy i zapora są włączone</value>
+  </data>
+  <data name="HomeActionOpenWindowsSecurity">
+    <value>Otwórz Zabezpieczenia Windows</value>
+  </data>
+  <data name="HomeCheckBattery">
+    <value>Bateria</value>
+  </data>
+  <data name="HomeCheckBatteryFormat">
+    <value>Mieści {0}% pierwotnej pojemności</value>
+  </data>
   <data name="DriveFreeOfTotalFormat">
     <value>{0} wolne z {1}</value>
   </data>

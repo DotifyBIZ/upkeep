@@ -37,7 +37,13 @@ public sealed partial class HomePage : Page
     // Each check names the section that acts on it; the view model decides which, this only navigates.
     private void CheckAction_Click(object sender, RoutedEventArgs e)
     {
-        Type? page = ((FrameworkElement)sender).Tag switch
+        object? target = ((FrameworkElement)sender).Tag;
+        if (ViewModel.OpenWindowsPage(target as string))
+        {
+            return;
+        }
+
+        Type? page = target switch
         {
             "Files" => typeof(FilesPage),
             "Cleanup" => typeof(CleanupPage),

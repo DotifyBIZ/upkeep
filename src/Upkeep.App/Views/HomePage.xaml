@@ -10,6 +10,37 @@
     NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
+    <Page.Resources>
+        <DataTemplate x:Key="HealthCheckRowTemplate" x:DataType="viewmodels:HealthCheckDisplay">
+            <Grid ColumnSpacing="16" Padding="0,12" MinHeight="56" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DotifyColorBorderBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <FontIcon Grid.Column="0" Glyph="&#xE73E;" FontSize="16" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsGood}" />
+                <FontIcon Grid.Column="0" Glyph="&#xE7BA;" FontSize="16" Foreground="{ThemeResource DotifyColorWarningTextBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsAttention}" />
+                <FontIcon Grid.Column="0" Glyph="&#xE9CE;" FontSize="16" Foreground="{ThemeResource DotifyColorOnSurfaceMutedBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsNotChecked}" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="2" Text="{x:Bind Detail}" Style="{StaticResource DotifyBodySmTextStyle}" Foreground="{ThemeResource DotifyColorOnSurfaceMutedBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <Grid Grid.Column="3" VerticalAlignment="Center">
+                    <Border Background="{ThemeResource DotifyColorSuccessLightBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsGood}">
+                        <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" />
+                    </Border>
+                    <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsAttention}">
+                        <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
+                    </Border>
+                    <Border Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsNotChecked}">
+                        <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
+                    </Border>
+                </Grid>
+                <Button Grid.Column="4" MinWidth="140" HorizontalAlignment="Right" VerticalAlignment="Center" Content="{x:Bind ActionLabel}" Tag="{x:Bind ActionTarget}" Visibility="{x:Bind HasAction}" Click="CheckAction_Click" />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
     <!--  HorizontalScrollBarVisibility must be explicit: without it a ScrollViewer can measure its
           content at unconstrained width, which sizes this page's "*" column past the real
           viewport and pushes the scan button off the visible window entirely.  -->
@@ -90,38 +121,19 @@
                         </ItemsRepeater>
                     </Grid>
 
-                    <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.Checks}">
-                        <ListView.ItemTemplate>
-                            <DataTemplate x:DataType="viewmodels:HealthCheckDisplay">
-                                <Grid ColumnSpacing="16" Padding="0,12" MinHeight="56" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DotifyColorBorderBrush}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="20" />
-                                        <ColumnDefinition Width="170" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <FontIcon Grid.Column="0" Glyph="&#xE73E;" FontSize="16" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsGood}" />
-                                    <FontIcon Grid.Column="0" Glyph="&#xE7BA;" FontSize="16" Foreground="{ThemeResource DotifyColorWarningTextBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsAttention}" />
-                                    <FontIcon Grid.Column="0" Glyph="&#xE9CE;" FontSize="16" Foreground="{ThemeResource DotifyColorOnSurfaceMutedBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsNotChecked}" />
-                                    <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                                    <TextBlock Grid.Column="2" Text="{x:Bind Detail}" Style="{StaticResource DotifyBodySmTextStyle}" Foreground="{ThemeResource DotifyColorOnSurfaceMutedBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                                    <Grid Grid.Column="3" VerticalAlignment="Center">
-                                        <Border Background="{ThemeResource DotifyColorSuccessLightBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsGood}">
-                                            <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" />
-                                        </Border>
-                                        <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsAttention}">
-                                            <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
-                                        </Border>
-                                        <Border Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsNotChecked}">
-                                            <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
-                                        </Border>
-                                    </Grid>
-                                    <Button Grid.Column="4" MinWidth="140" HorizontalAlignment="Right" VerticalAlignment="Center" Content="{x:Bind ActionLabel}" Tag="{x:Bind ActionTarget}" Visibility="{x:Bind HasAction}" Click="CheckAction_Click" />
-                                </Grid>
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
+                    <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.OpenChecks}" ItemTemplate="{StaticResource HealthCheckRowTemplate}" />
+
+                    <!--  The good ones fold away: problems are what the first screen is for.  -->
+                    <HyperlinkButton
+                        Padding="0,4"
+                        Content="{x:Bind ViewModel.GoodChecksToggleLabel, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.ToggleGoodChecksCommand}"
+                        Visibility="{x:Bind ViewModel.HasGoodChecks, Mode=OneWay}" />
+                    <ListView
+                        Style="{StaticResource UpkeepRowListStyle}"
+                        ItemsSource="{x:Bind ViewModel.GoodChecks}"
+                        ItemTemplate="{StaticResource HealthCheckRowTemplate}"
+                        Visibility="{x:Bind ViewModel.IsGoodChecksVisible, Mode=OneWay}" />
                 </StackPanel>
             </Border>
 

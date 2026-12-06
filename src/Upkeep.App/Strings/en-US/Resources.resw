@@ -219,6 +219,60 @@
   <data name="HomeActionReviewUpdates">
     <value>Review updates</value>
   </data>
+  <data name="HomeShowGoodChecksFormat">
+    <value>Show the {0} that look good</value>
+  </data>
+  <data name="HomeHideGoodChecksFormat">
+    <value>Hide the {0} that look good</value>
+  </data>
+  <data name="HomeCheckRestart">
+    <value>Restart</value>
+  </data>
+  <data name="HomeCheckRestartPending">
+    <value>Windows is waiting for a restart to finish updating</value>
+  </data>
+  <data name="HomeCheckRestartNone">
+    <value>No restart needed</value>
+  </data>
+  <data name="HomeActionOpenWindowsUpdate">
+    <value>Open Windows Update</value>
+  </data>
+  <data name="HomeCheckDriveHealth">
+    <value>Drive health</value>
+  </data>
+  <data name="HomeCheckDriveHealthGood">
+    <value>Every drive reports healthy</value>
+  </data>
+  <data name="HomeCheckDriveHealthUnknown">
+    <value>Drives don't report their health</value>
+  </data>
+  <data name="HomeCheckDriveHealthProblemFormat">
+    <value>{0} reports a problem. Back up your files.</value>
+  </data>
+  <data name="HomeCheckSecurity">
+    <value>Security</value>
+  </data>
+  <data name="HomeCheckSecurityAntivirusOff">
+    <value>Antivirus is off</value>
+  </data>
+  <data name="HomeCheckSecurityDefinitionsOld">
+    <value>Virus definitions are out of date</value>
+  </data>
+  <data name="HomeCheckSecurityFirewallOff">
+    <value>Firewall is off</value>
+  </data>
+  <data name="HomeCheckSecurityGood">
+    <value>Antivirus and firewall are on</value>
+  </data>
+  <data name="HomeActionOpenWindowsSecurity">
+    <value>Open Windows Security</value>
+  </data>
+  <data name="HomeCheckBattery">
+    <value>Battery</value>
+  </data>
+  <data name="HomeCheckBatteryFormat">
+    <value>Holds {0}% of its original capacity</value>
+  </data>
   <data name="DriveFreeOfTotalFormat">
     <value>{0} free of {1}</value>
   </data>

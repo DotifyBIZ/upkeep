@@ -1,4 +1,5 @@
 using Upkeep.App.Core.Drivers;
+using Upkeep.App.Core.Health;
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Storage;
@@ -12,8 +13,13 @@ public class HomeViewModelTests : IDisposable
 {
     private static readonly DateTimeOffset Now = new(2026, 9, 17, 8, 0, 0, TimeSpan.Zero);
 
+    /// <summary>Not checked first (startup and drivers, nothing read this run), then the good ones,
+    /// each group in its own order.</summary>
     private static readonly string[] ExpectedCheckOrder =
-        ["HomeCheckDisk", "HomeCheckCleanup", "HomeCheckStartup", "HomeCheckDrivers", "HomeCheckWindowsUpdate"];
+    [
+        "HomeCheckStartup", "HomeCheckDrivers",
+        "HomeCheckDisk", "HomeCheckCleanup", "HomeCheckWindowsUpdate", "HomeCheckRestart", "HomeCheckDriveHealth", "HomeCheckSecurity",
+    ];
 
     private readonly string _journalDirectory = Path.Combine(Path.GetTempPath(), $"upkeep-home-vm-{Guid.NewGuid():N}");
     private readonly FakeDriveScanner _drives = new();
@@ -21,6 +27,8 @@ public class HomeViewModelTests : IDisposable
     private readonly FakeBootPerformanceSource _boot = new();
     private readonly DriverUpdateStatus _driverUpdates = new();
     private readonly FakeRegistryReader _registry = new();
+    private readonly FakeMachineHealthReader _machine = new();
+    private readonly FakeWindowsUiLauncher _launcher = new();
     private readonly SessionJournal _journal;
 
     public HomeViewModelTests() => _journal = new SessionJournal(_journalDirectory, new FixedTimeProvider(Now));
@@ -46,6 +54,8 @@ public class HomeViewModelTests : IDisposable
         _boot,
         _driverUpdates,
         _registry,
+        _machine,
+        _launcher,
         new FakeLocalizationService(),
         new FakeAppLogger(),
         new FixedTimeProvider(Now));
@@ -117,7 +127,7 @@ public class HomeViewModelTests : IDisposable
     }
 
     [Fact]
-    public async Task LoadAsync_ShowsTheFiveChecksInOrderAndCountsTheGoodOnes()
+    public async Task LoadAsync_ListsProblemsFirstAndCountsTheGoodOnes()
     {
         _drives.Drives.Add(new DriveSnapshot("C:", "C:\\", 512_000_000_000, 200_000_000_000));
         await WriteCompletedCleanupAsync(Now.AddDays(-2), freedBytes: 1024);
@@ -129,8 +139,8 @@ public class HomeViewModelTests : IDisposable
             ExpectedCheckOrder,
             viewModel.Checks.Select(check => check.Name));
 
-        // Disk, cleanup and Windows Update are known and fine; startup and drivers aren't checked yet.
-        Assert.Equal("HomeScoreFormat(3|5)", viewModel.ScoreHeadline);
+        // Startup and drivers aren't checked yet; the other six are known and fine. No battery, no row.
+        Assert.Equal("HomeScoreFormat(6|8)", viewModel.ScoreHeadline);
     }
 
     [Fact]
@@ -363,5 +373,137 @@ public class HomeViewModelTests : IDisposable
         {
             Assert.False(string.IsNullOrEmpty(HomeViewModel.GreetingKeyFor(hour)));
         }
+    }
+
+    [Fact]
+    public async Task GoodChecks_AreFoldedUntilAskedFor()
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _drives.Drives.Add(new DriveSnapshot("C:", "C:\\", 512_000_000_000, 200_000_000_000));
+
+        var viewModel = await LoadedAsync();
+
+        Assert.Equal(ExpectedCheckOrder[..2], viewModel.OpenChecks.Select(check => check.Name));
+        Assert.Equal(6, viewModel.GoodChecks.Count);
+        Assert.False(viewModel.IsGoodChecksVisible);
+        Assert.Equal("HomeShowGoodChecksFormat(6)", viewModel.GoodChecksToggleLabel);
+
+        viewModel.ToggleGoodChecksCommand.Execute(null);
+
+        Assert.True(viewModel.IsGoodChecksVisible);
+        Assert.Equal("HomeHideGoodChecksFormat(6)", viewModel.GoodChecksToggleLabel);
+    }
+
+    [Fact]
+    public async Task GoodChecks_ReloadKeepsWhetherTheyWereShown()
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        var viewModel = await LoadedAsync();
+        viewModel.ToggleGoodChecksCommand.Execute(null);
+
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.True(viewModel.IsGoodChecksVisible);
+        Assert.StartsWith("HomeHideGoodChecksFormat", viewModel.GoodChecksToggleLabel, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(HomeViewModel.RebootRequiredKey)]
+    [InlineData(HomeViewModel.RebootPendingKey)]
+    public async Task RestartCheck_EitherFlag_OffersWindowsUpdate(string key)
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _registry.Keys.Add(key);
+
+        var viewModel = await LoadedAsync();
+        var restart = CheckNamed(viewModel, "HomeCheckRestart");
+
+        Assert.True(restart.IsAttention);
+        Assert.Equal("WindowsUpdateSettings", restart.ActionTarget);
+        Assert.Same(restart, viewModel.Checks[0]);
+    }
+
+    [Theory]
+    [InlineData(DiskHealth.Warning)]
+    [InlineData(DiskHealth.Unhealthy)]
+    public async Task DriveHealthCheck_ADiskReportsAProblem_NamesIt(DiskHealth health)
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _machine.Disks.Add(new DiskHealthReading("Old HDD", health));
+
+        var drive = CheckNamed(await LoadedAsync(), "HomeCheckDriveHealth");
+
+        Assert.True(drive.IsAttention);
+        Assert.Equal("HomeCheckDriveHealthProblemFormat(Old HDD)", drive.Detail);
+    }
+
+    [Fact]
+    public async Task DriveHealthCheck_NoDiskReports_SaysNotChecked()
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _machine.Disks.Clear();
+
+        Assert.True(CheckNamed(await LoadedAsync(), "HomeCheckDriveHealth").IsNotChecked);
+    }
+
+    [Theory]
+    [InlineData(false, null, true, "HomeCheckSecurityAntivirusOff")]
+    [InlineData(true, false, true, "HomeCheckSecurityDefinitionsOld")]
+    [InlineData(true, true, false, "HomeCheckSecurityFirewallOff")]
+    public async Task SecurityCheck_NamesTheFirstProblem(bool antivirusOn, bool? upToDate, bool firewallOn, string expected)
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _machine.Security = new SecurityState(antivirusOn, upToDate, firewallOn);
+
+        var security = CheckNamed(await LoadedAsync(), "HomeCheckSecurity");
+
+        Assert.True(security.IsAttention);
+        Assert.Equal(expected, security.Detail);
+        Assert.Equal("WindowsSecurity", security.ActionTarget);
+    }
+
+    [Fact]
+    public async Task SecurityCheck_WindowsSaysNothing_IsNotCalledGood()
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _machine.Security = SecurityState.Unknown;
+
+        Assert.True(CheckNamed(await LoadedAsync(), "HomeCheckSecurity").IsNotChecked);
+    }
+
+    [Theory]
+    [InlineData(38510, false)]
+    [InlineData(30000, true)]
+    public async Task BatteryCheck_WornBelowEightyPercent(long fullCharge, bool worn)
+    {
+        await WriteCompletedCleanupAsync(Now.AddDays(-2));
+        _machine.Battery = new BatteryHealth(47700, fullCharge);
+
+        var battery = CheckNamed(await LoadedAsync(), "HomeCheckBattery");
+
+        Assert.Equal(worn, battery.IsAttention);
+        Assert.StartsWith("HomeCheckBatteryFormat(", battery.Detail, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("WindowsUpdateSettings", "ms-settings:windowsupdate")]
+    [InlineData("WindowsSecurity", "windowsdefender:")]
+    public void OpenWindowsPage_OpensWindowsOwnPage(string target, string expected)
+    {
+        var viewModel = CreateViewModel();
+
+        Assert.True(viewModel.OpenWindowsPage(target));
+        Assert.Equal(expected, Assert.Single(_launcher.Opened).Target);
+    }
+
+    [Theory]
+    [InlineData("Drivers")]
+    [InlineData(null)]
+    public void OpenWindowsPage_UpkeepSection_IsLeftToThePage(string? target)
+    {
+        var viewModel = CreateViewModel();
+
+        Assert.False(viewModel.OpenWindowsPage(target));
+        Assert.Empty(_launcher.Opened);
     }
 }
