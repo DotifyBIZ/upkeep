@@ -251,7 +251,9 @@ public class ServicesViewModelTests : IDisposable
         _scanner.Services.Add(Curated("MapsBroker"));
         var viewModel = await LoadedAsync();
 
+        viewModel.Items[0].IsEnabled = false;
         await viewModel.ApplyAsync(viewModel.Items[0], CancellationToken.None);
+        viewModel.Items[1].IsEnabled = false;
         await viewModel.ApplyAsync(viewModel.Items[1], CancellationToken.None);
 
         Assert.Single(await _journal.ListAsync(CancellationToken.None));
@@ -259,10 +261,58 @@ public class ServicesViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ApplyAsync_SwitchAlreadyWhereWindowsHasIt_DoesNothing()
+    {
+        // A list row reused for another service fires Toggled while it binds to that service's
+        // state. That is Upkeep moving the switch, not the person: no prompt, no journal, no change.
+        _scanner.Services.Add(Curated());
+        var viewModel = await LoadedAsync();
+
+        await viewModel.ApplyAsync(viewModel.Items[0], CancellationToken.None);
+
+        Assert.Empty(_elevation.SentRequests);
+        Assert.Empty(await _journal.ListAsync(CancellationToken.None));
+        Assert.Null(viewModel.StatusMessage);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_AfterASuccessfulChange_TheNewStateIsTheOneKept()
+    {
+        _scanner.Services.Add(Curated());
+        var viewModel = await LoadedAsync();
+        var item = viewModel.Items[0];
+
+        item.IsEnabled = false;
+        await viewModel.ApplyAsync(item, CancellationToken.None);
+        await viewModel.ApplyAsync(item, CancellationToken.None);
+
+        Assert.False(item.AppliedEnabled);
+        Assert.Single(_elevation.SentRequests);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_TheRevertAfterARefusal_IsNotSentAsAChangeOfItsOwn()
+    {
+        // Putting the switch back fires Toggled again; that must not become a second request.
+        _scanner.Services.Add(Curated());
+        _elevation.ServiceChangeSucceeds = false;
+        var viewModel = await LoadedAsync();
+        var item = viewModel.Items[0];
+
+        item.IsEnabled = false;
+        await viewModel.ApplyAsync(item, CancellationToken.None);
+        await viewModel.ApplyAsync(item, CancellationToken.None);
+
+        Assert.True(item.IsEnabled);
+        Assert.Single(_elevation.SentRequests);
+    }
+
+    [Fact]
     public async Task EndSessionAsync_ClosesTheSessionForHistory()
     {
         _scanner.Services.Add(Curated());
         var viewModel = await LoadedAsync();
+        viewModel.Items[0].IsEnabled = false;
         await viewModel.ApplyAsync(viewModel.Items[0], CancellationToken.None);
 
         await viewModel.EndSessionAsync(CancellationToken.None);

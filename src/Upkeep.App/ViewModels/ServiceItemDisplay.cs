@@ -17,6 +17,7 @@ public sealed partial class ServiceItemDisplay : ObservableObject
         StateLabel = stateLabel;
         WhatBreaks = whatBreaks;
         IsEnabled = !string.Equals(item.StartType, "Disabled", StringComparison.OrdinalIgnoreCase);
+        AppliedEnabled = IsEnabled;
     }
 
     public ServiceInfo Item { get; }
@@ -52,4 +53,7 @@ public sealed partial class ServiceItemDisplay : ObservableObject
     /// </summary>
     [ObservableProperty]
     public partial bool IsEnabled { get; set; }
+
+    /// <summary>Where the service actually is now, on or off. The switch is compared against this.</summary>
+    public bool AppliedEnabled { get; set; }
 }

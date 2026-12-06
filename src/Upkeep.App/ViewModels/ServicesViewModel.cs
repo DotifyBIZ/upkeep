@@ -133,6 +133,13 @@ public sealed partial class ServicesViewModel : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(display);
 
+        // The switch moving to where Windows already is: Upkeep moved it, not the person. That is
+        // a revert below, or a list row reused for another service and bound to its state.
+        if (display.IsEnabled == display.AppliedEnabled)
+        {
+            return;
+        }
+
         if (!display.CanToggle)
         {
             // The switch is disabled in the UI; this is the belt to that pair of braces.
@@ -172,6 +179,7 @@ public sealed partial class ServicesViewModel : ObservableObject
 
             if (succeeded)
             {
+                display.AppliedEnabled = display.IsEnabled;
                 StatusMessage = null;
                 return;
             }
@@ -271,7 +279,7 @@ public sealed partial class ServicesViewModel : ObservableObject
     }
 
     /// <summary>Puts the switch back where it was, after the change did not happen.</summary>
-    private static void RevertSwitch(ServiceItemDisplay display) => display.IsEnabled = !display.IsEnabled;
+    private static void RevertSwitch(ServiceItemDisplay display) => display.IsEnabled = display.AppliedEnabled;
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
 
