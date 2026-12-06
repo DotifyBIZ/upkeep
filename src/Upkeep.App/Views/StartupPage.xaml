@@ -31,14 +31,14 @@
 
                 <!--  What Windows measured, with the reason in a tooltip — including why a row is "Not timed".  -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Background="Transparent" ToolTipService.ToolTip="{x:Bind TimingTooltip, Mode=OneWay}">
-                    <Border Width="72" Height="6" CornerRadius="{StaticResource DotifyRadiusFull}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
-                        <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="{StaticResource DotifyRadiusFull}" Background="{ThemeResource DotifyColorSecondaryBrush}" />
+                    <Border Width="72" Height="6" CornerRadius="3" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
+                        <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="3" Background="{ThemeResource DotifyColorSecondaryBrush}" />
                     </Border>
                     <TextBlock Text="{x:Bind TimingDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <Grid Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left">
-                    <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="{StaticResource DotifyRadiusFull}" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
+                    <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
                         <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
                     </Border>
                     <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" Visibility="{x:Bind IsRecent, Mode=OneWay}" />
@@ -94,15 +94,15 @@
 
                         <TextBlock Grid.Row="0" x:Uid="StartupColumnTiming" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
                         <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="8" Background="Transparent" ToolTipService.ToolTip="{x:Bind TimingTooltip, Mode=OneWay}">
-                            <Border Width="72" Height="6" CornerRadius="{StaticResource DotifyRadiusFull}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
-                                <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="{StaticResource DotifyRadiusFull}" Background="{ThemeResource DotifyColorSecondaryBrush}" />
+                            <Border Width="72" Height="6" CornerRadius="3" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
+                                <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="3" Background="{ThemeResource DotifyColorSecondaryBrush}" />
                             </Border>
                             <TextBlock Text="{x:Bind TimingDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" VerticalAlignment="Center" />
                         </StackPanel>
 
                         <TextBlock Grid.Row="1" x:Uid="StartupColumnLastStarted" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
                         <Grid Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="{StaticResource DotifyRadiusFull}" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
+                            <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
                                 <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
                             </Border>
                             <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" Visibility="{x:Bind IsRecent, Mode=OneWay}" />
@@ -199,7 +199,7 @@
                     <!--  After a change and a restart: what Windows measured, before against after.  -->
                     <Border Style="{StaticResource DotifyCardStyle}" Visibility="{x:Bind SpeedCheck.HasComparison, Mode=OneWay}">
                         <StackPanel Spacing="8">
-                            <Border Background="{ThemeResource DotifyColorSuccessLightBrush}" CornerRadius="{StaticResource DotifyRadiusFull}" Padding="10,2" HorizontalAlignment="Left">
+                            <Border Background="{ThemeResource DotifyColorSuccessLightBrush}" CornerRadius="10" Padding="10,2" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" />
                                     <TextBlock x:Uid="SpeedCheckMeasuredByWindows" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" />
@@ -283,7 +283,7 @@
                                                 <TextBlock Text="{x:Bind Title}" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
                                                 <TextBlock Text="{x:Bind Detail}" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                             </StackPanel>
-                                            <Border Grid.Column="1" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="{StaticResource DotifyRadiusFull}" Padding="10,2" VerticalAlignment="Center">
+                                            <Border Grid.Column="1" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="10" Padding="10,2" VerticalAlignment="Center">
                                                 <TextBlock Text="{x:Bind Badge}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
                                             </Border>
                                             <Button Grid.Column="2" x:Uid="SpeedCheckReviewButton" Tag="{x:Bind TargetTab}" Click="OnRecommendationClicked" VerticalAlignment="Center" />
@@ -316,7 +316,7 @@
                         </Grid>
                     </Border>
 
-                    <Border Background="{ThemeResource DotifyColorPrimaryLightBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="1" CornerRadius="{StaticResource DotifyRadius}" Padding="20,16" Visibility="{x:Bind ViewModel.HasSuggestions, Mode=OneWay}">
+                    <Border Background="{ThemeResource DotifyColorPrimaryLightBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="1" CornerRadius="16" Padding="20,16" Visibility="{x:Bind ViewModel.HasSuggestions, Mode=OneWay}">
                         <Grid ColumnSpacing="16">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />

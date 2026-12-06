@@ -92,7 +92,7 @@
                                 Grid.Column="0"
                                 Width="32"
                                 Height="32"
-                                CornerRadius="{StaticResource DotifyRadiusFull}"
+                                CornerRadius="8"
                                 Background="{x:Bind Tint, Converter={StaticResource HexBrush}}">
                                 <TextBlock
                                     Text="{x:Bind Initial}"

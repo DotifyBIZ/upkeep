@@ -165,7 +165,7 @@
                 <Border
                     Width="52"
                     Height="52"
-                    CornerRadius="{StaticResource DotifyRadius}"
+                    CornerRadius="12"
                     Background="{ThemeResource DotifyColorPrimaryLightBrush}"
                     HorizontalAlignment="Left">
                     <FontIcon
