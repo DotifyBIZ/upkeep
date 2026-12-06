@@ -115,15 +115,15 @@
 
             <StackPanel Grid.Row="4" Margin="0,32,0,0" Spacing="14">
                 <TextBlock x:Uid="HomeDrivesHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Drives}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" Spacing="8" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
+                <!--  Wraps rather than scrolls: the page cannot scroll sideways, so a fixed row of cards
+                      cut the last drive off in a narrow window with no way to reach it.  -->
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Drives}">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout MinItemWidth="280" MinColumnSpacing="8" MinRowSpacing="8" ItemsStretch="Fill" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:DriveDisplay">
-                            <Border Style="{StaticResource DotifyCardStyle}" Padding="20" Width="320">
+                            <Border Style="{StaticResource DotifyCardStyle}" Padding="20">
                                 <StackPanel Spacing="10">
                                     <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextBase}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
                                     <ProgressBar Value="{x:Bind UsedFraction}" Maximum="1" Height="6" CornerRadius="3" Foreground="{ThemeResource DotifyColorSecondaryBrush}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" />
@@ -131,8 +131,8 @@
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
             </StackPanel>
 
             <StackPanel Grid.Row="5" Margin="0,32,0,0" Spacing="14">
