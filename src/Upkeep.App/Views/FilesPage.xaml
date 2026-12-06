@@ -316,12 +316,12 @@
                     IsChecked="{x:Bind ViewModel.DeletePermanently, Mode=TwoWay}"
                     VerticalAlignment="Center" />
 
-                <Button
+                <Button AutomationProperties.LabeledBy="{Binding ElementName=FilesQuarantineLabel}"
                     Grid.Column="2"
                     Style="{StaticResource DotifyPrimaryButtonStyle}"
                     IsEnabled="{x:Bind ViewModel.CanRemove, Mode=OneWay}"
                     Click="Remove_Click">
-                    <TextBlock x:Uid="FilesQuarantineButtonLabel" FontWeight="SemiBold" />
+                    <TextBlock x:Name="FilesQuarantineLabel" x:Uid="FilesQuarantineButtonLabel" FontWeight="SemiBold" />
                 </Button>
             </Grid>
         </Border>

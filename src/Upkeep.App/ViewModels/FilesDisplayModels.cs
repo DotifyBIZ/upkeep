@@ -21,6 +21,9 @@ public sealed partial class DuplicateFileDisplay : ObservableObject
 
     public string Path => File.Path;
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Path;
+
     /// <summary>True for the copy Upkeep suggests keeping — the oldest one.</summary>
     public bool IsKeeper { get; }
 
@@ -67,6 +70,9 @@ public sealed partial class LargeFileDisplay : ObservableObject
     public LargeFileResult Result { get; }
 
     public string Path => Result.File.Path;
+
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Path;
 
     public string Name => Result.File.Name;
 

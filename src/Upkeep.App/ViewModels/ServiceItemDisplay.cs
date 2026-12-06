@@ -30,6 +30,9 @@ public sealed partial class ServiceItemDisplay : ObservableObject
     /// <summary>What Windows calls it in Services.msc — the name someone will recognize.</summary>
     public string DisplayName => Item.DisplayName;
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => DisplayName;
+
     /// <summary>Localized tier name: commonly safe, third-party, leave alone, locked.</summary>
     public string TierLabel { get; }
 

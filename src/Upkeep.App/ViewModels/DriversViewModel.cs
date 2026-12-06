@@ -28,6 +28,9 @@ public sealed partial class DriverDisplay : ObservableObject
 
     public string DeviceName => Driver.DeviceName;
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => DeviceName;
+
     /// <summary>Publisher where Windows recorded one — enough to recognize a cryptic device.</summary>
     public string Subtitle => Driver.Manufacturer ?? Driver.DeviceClass ?? string.Empty;
 

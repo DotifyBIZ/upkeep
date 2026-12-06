@@ -58,6 +58,18 @@ public class AppsViewModelTests
     }
 
     [Fact]
+    public async Task Row_IsAnnouncedByTheAppName()
+    {
+        // A list names its rows by ToString, so this is what Narrator reads, not the record's fields.
+        _scanner.Apps.Add(App());
+        var viewModel = CreateViewModel();
+
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.Equal("Zoom Workplace", viewModel.Apps[0].ToString());
+    }
+
+    [Fact]
     public async Task LoadAsync_AppWithNoRecordedSize_SaysSoRatherThanShowingZero()
     {
         _scanner.Apps.Add(App(sizeBytes: null));

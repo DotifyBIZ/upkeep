@@ -46,14 +46,14 @@
                     <TextBlock x:Uid="HomeSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" Margin="0,4,0,0" MaxWidth="520" HorizontalAlignment="Left" />
                 </StackPanel>
 
-                <Button
+                <Button AutomationProperties.LabeledBy="{Binding ElementName=HomeScanLabel}"
                     Grid.Column="1"
                     VerticalAlignment="Top"
                     Style="{StaticResource DotifyPrimaryButtonStyle}"
                     Click="ScanThisPc_Click">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE721;" FontSize="14" />
-                        <TextBlock x:Uid="HomeScanButtonLabel" FontWeight="SemiBold" />
+                        <TextBlock x:Name="HomeScanLabel" x:Uid="HomeScanButtonLabel" FontWeight="SemiBold" />
                     </StackPanel>
                 </Button>
             </Grid>

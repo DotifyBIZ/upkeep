@@ -24,6 +24,9 @@ public sealed partial class BackgroundAppDisplay : ObservableObject
 
     public string Name { get; }
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Name;
+
     /// <summary>What Settings would call the current state: Always, Power optimized or Never.</summary>
     [ObservableProperty]
     public partial string AccessLabel { get; set; }

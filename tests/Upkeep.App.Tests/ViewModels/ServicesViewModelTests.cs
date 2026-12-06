@@ -88,6 +88,17 @@ public class ServicesViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task Row_IsAnnouncedByTheNameWindowsShows()
+    {
+        // A list names its rows by ToString, so this is what Narrator reads.
+        _scanner.Services.Add(Curated());
+
+        var viewModel = await LoadedAsync();
+
+        Assert.Equal("DiagTrack display name", viewModel.Items[0].ToString());
+    }
+
+    [Fact]
     public async Task LoadAsync_ShowsStartTypeAndWhetherItIsRunning()
     {
         _scanner.Services.Add(Curated(startType: "Automatic", isRunning: true));

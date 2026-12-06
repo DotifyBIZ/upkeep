@@ -187,10 +187,10 @@
                     <Border Style="{StaticResource DotifyCardStyle}" HorizontalAlignment="Left" Visibility="{x:Bind SpeedCheck.NeedsMeasurement, Mode=OneWay}">
                         <StackPanel Spacing="12" HorizontalAlignment="Left">
                             <TextBlock x:Uid="SpeedCheckIntro" Style="{StaticResource DotifyBodySmTextStyle}" MaxWidth="560" TextWrapping="Wrap" />
-                            <Button Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnSpeedCheckMeasureClicked" IsEnabled="{x:Bind SpeedCheck.IsNotMeasuring, Mode=OneWay}" HorizontalAlignment="Left">
+                            <Button AutomationProperties.LabeledBy="{Binding ElementName=SpeedCheckMeasureLabel}" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnSpeedCheckMeasureClicked" IsEnabled="{x:Bind SpeedCheck.IsNotMeasuring, Mode=OneWay}" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xEA18;" FontSize="14" />
-                                    <TextBlock x:Uid="SpeedCheckMeasureButton" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="SpeedCheckMeasureLabel" x:Uid="SpeedCheckMeasureButton" FontWeight="SemiBold" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -307,10 +307,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" x:Uid="StartupMeasurePrompt" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                            <Button Grid.Column="1" Click="OnStartupMeasureClicked" VerticalAlignment="Center">
+                            <Button AutomationProperties.LabeledBy="{Binding ElementName=StartupMeasureLabel}" Grid.Column="1" Click="OnStartupMeasureClicked" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xEA18;" FontSize="14" Foreground="{ThemeResource DotifyColorSecondaryBrush}" />
-                                    <TextBlock x:Uid="StartupMeasureButton" />
+                                    <TextBlock x:Name="StartupMeasureLabel" x:Uid="StartupMeasureButton" />
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -326,8 +326,8 @@
                                 <TextBlock Text="{x:Bind ViewModel.SuggestionHeadline, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="StartupSuggestionBody" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                             </StackPanel>
-                            <Button Grid.Column="1" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnPreviewPlanClicked" VerticalAlignment="Center">
-                                <TextBlock x:Uid="StartupPreviewPlanButton" FontWeight="SemiBold" />
+                            <Button AutomationProperties.LabeledBy="{Binding ElementName=StartupPreviewPlanLabel}" Grid.Column="1" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnPreviewPlanClicked" VerticalAlignment="Center">
+                                <TextBlock x:Name="StartupPreviewPlanLabel" x:Uid="StartupPreviewPlanButton" FontWeight="SemiBold" />
                             </Button>
                         </Grid>
                     </Border>
