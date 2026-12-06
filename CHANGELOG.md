@@ -1,3 +1,35 @@
+# [1.4.0](https://github.com/DotifyBIZ/upkeep/compare/v1.3.0...v1.4.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **a11y:** make row lists real lists for Narrator and the keyboard ([27450b7](https://github.com/DotifyBIZ/upkeep/commit/27450b74056758771c294e2255fa32c1735d7fea))
+* **a11y:** name every checkbox, switch and field for screen readers ([2b073df](https://github.com/DotifyBIZ/upkeep/commit/2b073df442557ec4475a9a20ad244637251e9dec))
+* **a11y:** name list rows and icon buttons for Narrator ([f596980](https://github.com/DotifyBIZ/upkeep/commit/f596980af80681dd158568640c75c95d3d17362d))
+* **home:** wrap drive cards instead of clipping them in narrow windows ([ae42600](https://github.com/DotifyBIZ/upkeep/commit/ae4260015a484a12bd3f2e45ed27ceb85f1367c2))
+* **services:** ignore a switch that only moved to the current state ([725c94e](https://github.com/DotifyBIZ/upkeep/commit/725c94e42fd635c768c175a780896682d9927526))
+* **startup:** stack startup rows on narrow pages ([269b6af](https://github.com/DotifyBIZ/upkeep/commit/269b6af16537ee50cac98cb83398641c9ceeb65f))
+* **ui:** restore the corner radii the token pass changed ([f63db1d](https://github.com/DotifyBIZ/upkeep/commit/f63db1d194d479c622b7ca8c3571901a40e2ef40))
+
+
+### Features
+
+* **apps:** add a came-with-windows filter for inbox store apps ([db356eb](https://github.com/DotifyBIZ/upkeep/commit/db356ebf3570ceae28ff51c355121a878cc482ab))
+* **cleanup:** switch storage sense on or off, journaled ([9d4f654](https://github.com/DotifyBIZ/upkeep/commit/9d4f6545c60af96897f8f1a38a02d9539caf9152))
+* **home:** add drive, restart, security and battery checks ([44abaa9](https://github.com/DotifyBIZ/upkeep/commit/44abaa9cfa745bebb31ae13a9782abe9b01c9838))
+* **home:** health checks, privacy section and maintenance reminders ([ef4f41a](https://github.com/DotifyBIZ/upkeep/commit/ef4f41ac4b0d9b8fd5bbb5be585fe25970e15ea6)), closes [#30](https://github.com/DotifyBIZ/upkeep/issues/30)
+* **home:** replace the health banner with five honest checks ([134994c](https://github.com/DotifyBIZ/upkeep/commit/134994cfe486d53b9c4a90f53c58f63b2b552e8d))
+* **performance:** read windows' own slow-start flag from boot events ([5aba3aa](https://github.com/DotifyBIZ/upkeep/commit/5aba3aafd37a160bb80db72e86dab5481cf33512))
+* **privacy:** add a privacy section with windows' sharing switches ([f3214fe](https://github.com/DotifyBIZ/upkeep/commit/f3214fe14ab00b10b6f45aca819ebc5d8210579c))
+* **privacy:** clear recent lists into quarantine, revertable ([0f0f884](https://github.com/DotifyBIZ/upkeep/commit/0f0f884be3aa4af347ae0f7822f322b8efed46d2))
+* **quarantine:** offer expired sessions for deletion with a preview ([9624c68](https://github.com/DotifyBIZ/upkeep/commit/9624c68a50887d265a76a761d20b403d5aa947ab))
+* **settings:** add an opt-in monthly reminder via task scheduler ([de3edf0](https://github.com/DotifyBIZ/upkeep/commit/de3edf0d8dfdfba4648bae69b91faa2fb08bbf35))
+
+
+### Performance Improvements
+
+* **shell:** keep pages between visits and refresh them in place ([55d7dd7](https://github.com/DotifyBIZ/upkeep/commit/55d7dd7c974a16f154f3bee89285766057b2c350))
+
 # [1.3.0](https://github.com/DotifyBIZ/upkeep/compare/v1.2.0...v1.3.0) (2026-11-02)
 
 
