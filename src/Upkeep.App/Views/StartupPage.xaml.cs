@@ -97,6 +97,18 @@ public sealed partial class StartupPage : Page
         }
     }
 
+    /// <summary>
+    /// The page width under which the startup table switches to compact rows: the 684 px of pinned
+    /// columns, their spacing and padding, the page's own padding, and about 200 px left for the name.
+    /// </summary>
+    private const double CompactRowsBelowWidth = 1000;
+
+    private void StartupPage_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        string state = e.NewSize.Width < CompactRowsBelowWidth ? "CompactRows" : "WideRows";
+        VisualStateManager.GoToState(this, state, false);
+    }
+
     private async void Tabs_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
     {
         string tab = SelectedTab;
