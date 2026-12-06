@@ -3,6 +3,7 @@ using Upkeep.App.Core.Elevation;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Platform;
+using Upkeep.App.Core.Privacy;
 using Upkeep.App.Core.Quarantine;
 using Upkeep.App.Core.Services;
 using Upkeep.App.Core.Sessions;
@@ -64,6 +65,7 @@ public class SessionReverterTests : IDisposable
         _powerMode,
         _backgroundApps,
         new StorageSenseSettings(_registry),
+        new PrivacySettings(_registry),
         _journal,
         _logger,
         new FixedTimeProvider(Now));
@@ -138,6 +140,28 @@ public class SessionReverterTests : IDisposable
     public async Task RevertAsync_StorageSenseWithAMangledValue_FailsRatherThanGuesses()
     {
         var session = Session(new SystemSettingChangedEntry(StorageSenseSettingIds.Enabled, "maybe", "True") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.FailedCount);
+    }
+
+    [Fact]
+    public async Task RevertAsync_PrivacySwitch_IsSwitchedBack()
+    {
+        var known = PrivacySettings.Switches.Single(item => item.Id == PrivacySettings.AdvertisingId);
+        var session = Session(new SystemSettingChangedEntry(PrivacySettings.AdvertisingId, "True", "False") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.RevertedCount);
+        Assert.Equal(1, _registry.GetInt32Value(RegistryHiveName.CurrentUser, known.KeyPath, known.ValueNames[0]));
+    }
+
+    [Fact]
+    public async Task RevertAsync_UnknownPrivacyId_FailsRatherThanGuesses()
+    {
+        var session = Session(new SystemSettingChangedEntry("privacy-made-up", "True", "False") { Completed = true });
 
         (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
 

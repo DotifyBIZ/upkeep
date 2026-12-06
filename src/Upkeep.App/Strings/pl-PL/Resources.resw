@@ -1598,4 +1598,58 @@
   <data name="ReminderNotificationBody">
     <value>W tym miesiącu nic nie zostało wyczyszczone ani sprawdzone. Otwórz Upkeep i zobacz, co wymaga uwagi.</value>
   </data>
+  <data name="NavPrivacy.Content">
+    <value>Prywatność</value>
+  </data>
+  <data name="PrivacyTitle.Text">
+    <value>Prywatność</value>
+  </data>
+  <data name="PrivacySubtitle.Text">
+    <value>Co Windows udostępnia o Tobie. Każdą zmianę można cofnąć w Historii.</value>
+  </data>
+  <data name="PrivacySharesHeader.Text">
+    <value>Co udostępnia Windows</value>
+  </data>
+  <data name="PrivacySharesNote.Text">
+    <value>Te same przełączniki co w Ustawieniach › Prywatność i zabezpieczenia › Ogólne, tylko dla Twojego konta.</value>
+  </data>
+  <data name="PrivacyManagedByPolicy.Text">
+    <value>Ustawione przez Twoją organizację</value>
+  </data>
+  <data name="PrivacyAdvertisingId">
+    <value>Identyfikator reklamowy</value>
+  </data>
+  <data name="PrivacyAdvertisingIdDetail">
+    <value>Aplikacje mogą pokazywać reklamy na podstawie Twojej aktywności w innych aplikacjach.</value>
+  </data>
+  <data name="PrivacyTailoredExperiences">
+    <value>Dostosowane środowiska</value>
+  </data>
+  <data name="PrivacyTailoredExperiencesDetail">
+    <value>Dane diagnostyczne służą do porad, reklam i rekomendacji.</value>
+  </data>
+  <data name="PrivacySuggestedContent">
+    <value>Sugerowana zawartość w Ustawieniach</value>
+  </data>
+  <data name="PrivacySuggestedContentDetail">
+    <value>Promocje i sugestie w aplikacji Ustawienia.</value>
+  </data>
+  <data name="PrivacyLanguageList">
+    <value>Lista języków dla witryn</value>
+  </data>
+  <data name="PrivacyLanguageListDetail">
+    <value>Witryny mogą odczytać Twoje języki, by pokazać lokalne treści.</value>
+  </data>
+  <data name="PrivacyTrackAppLaunches">
+    <value>Śledzenie uruchomień aplikacji</value>
+  </data>
+  <data name="PrivacyTrackAppLaunchesDetail">
+    <value>Ulepsza menu Start i wyszukiwanie. Kolumna „Ostatnio uruchomione przez Ciebie” w Teście szybkości wymaga włączenia.</value>
+  </data>
+  <data name="PrivacyChangeRefusedFormat">
+    <value>Windows nie zmienił ustawienia „{0}”. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="HistoryKindPrivacy">
+    <value>Prywatność</value>
+  </data>
 </root>

@@ -17,6 +17,7 @@ using Upkeep.App.Core.Services;
 using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Settings;
 using Upkeep.App.Core.Startup;
+using Upkeep.App.Core.Privacy;
 using Upkeep.App.Core.Reminders;
 using Upkeep.App.Core.Storage;
 using Upkeep.App.Services;
@@ -149,6 +150,7 @@ public partial class App : Application
         services.AddSingleton<IWindowsUiLauncher, WindowsUiLauncher>();
         services.AddSingleton<IMachineHealthReader, MachineHealthReader>();
         services.AddSingleton<IStorageSenseSettings, StorageSenseSettings>();
+        services.AddSingleton<IPrivacySettings, PrivacySettings>();
         services.AddSingleton<IReminderSchedule, ReminderSchedule>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
         services.AddSingleton<DriverUpdateStatus>();
@@ -160,6 +162,7 @@ public partial class App : Application
         services.AddTransient<HomeViewModel>();
         services.AddTransient<CleanupViewModel>();
         services.AddTransient<StorageSenseViewModel>();
+        services.AddTransient<PrivacyViewModel>();
         services.AddTransient<ReminderViewModel>();
         services.AddTransient<FilesViewModel>();
         services.AddTransient<AppsViewModel>();

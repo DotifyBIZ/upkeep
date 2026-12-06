@@ -18,3 +18,4 @@ This directory records significant architectural decisions for Upkeep — the "w
 | [0010](0010-measured-speed-and-where-the-numbers-come-from.md) | Measured speed — where the numbers come from, and the undocumented sources we accept | Accepted |
 | [0011](0011-quarantine-expiry-offered-not-automatic.md) | Quarantine expiry is offered with a preview, not run automatically | Accepted |
 | [0012](0012-monthly-reminder-scheduled-task.md) | The monthly reminder is a scheduled task the person switches on | Accepted |
+| [0013](0013-privacy-section-switches-and-recent-lists.md) | A Privacy section for Windows' sharing switches and recent lists | Accepted |

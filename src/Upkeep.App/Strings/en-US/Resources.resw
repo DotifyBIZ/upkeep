@@ -1598,4 +1598,58 @@
   <data name="ReminderNotificationBody">
     <value>Nothing has been cleaned or checked this month. Open Upkeep to see what needs attention.</value>
   </data>
+  <data name="NavPrivacy.Content">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacyTitle.Text">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacySubtitle.Text">
+    <value>What Windows shares about you. Every change can be undone from History.</value>
+  </data>
+  <data name="PrivacySharesHeader.Text">
+    <value>What Windows shares</value>
+  </data>
+  <data name="PrivacySharesNote.Text">
+    <value>The same switches as Settings › Privacy &amp; security › General, for your account only.</value>
+  </data>
+  <data name="PrivacyManagedByPolicy.Text">
+    <value>Set by your organization</value>
+  </data>
+  <data name="PrivacyAdvertisingId">
+    <value>Advertising ID</value>
+  </data>
+  <data name="PrivacyAdvertisingIdDetail">
+    <value>Lets apps show ads based on what you do across apps.</value>
+  </data>
+  <data name="PrivacyTailoredExperiences">
+    <value>Tailored experiences</value>
+  </data>
+  <data name="PrivacyTailoredExperiencesDetail">
+    <value>Uses diagnostic data for tips, ads and recommendations.</value>
+  </data>
+  <data name="PrivacySuggestedContent">
+    <value>Suggested content in Settings</value>
+  </data>
+  <data name="PrivacySuggestedContentDetail">
+    <value>Promotions and suggestions inside the Settings app.</value>
+  </data>
+  <data name="PrivacyLanguageList">
+    <value>Language list for websites</value>
+  </data>
+  <data name="PrivacyLanguageListDetail">
+    <value>Sites can read your languages to show local content.</value>
+  </data>
+  <data name="PrivacyTrackAppLaunches">
+    <value>Track app launches</value>
+  </data>
+  <data name="PrivacyTrackAppLaunchesDetail">
+    <value>Improves Start and search. Speed check's "last started by you" needs it on.</value>
+  </data>
+  <data name="PrivacyChangeRefusedFormat">
+    <value>Windows didn't change "{0}". The log has the details.</value>
+  </data>
+  <data name="HistoryKindPrivacy">
+    <value>Privacy</value>
+  </data>
 </root>
