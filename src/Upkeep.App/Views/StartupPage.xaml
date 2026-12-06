@@ -7,9 +7,150 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     mc:Ignorable="d"
-    Background="{ThemeResource DotifyColorSurfaceBrush}">
+    NavigationCacheMode="Required"
+    Background="{ThemeResource DotifyColorSurfaceBrush}"
+    SizeChanged="StartupPage_SizeChanged">
+
+    <Page.Resources>
+        <!--  A table row: name, then four pinned columns. Widths must match StartupHeaderRow.  -->
+        <DataTemplate x:Key="StartupItemWideTemplate" x:DataType="viewmodels:StartupItemDisplay">
+            <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="260" />
+                    <ColumnDefinition Width="154" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind DisabledAtDisplay}" Style="{StaticResource DotifyHintTextStyle}" />
+                </StackPanel>
+
+                <!--  What Windows measured, with the reason in a tooltip — including why a row is "Not timed".  -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Background="Transparent" ToolTipService.ToolTip="{x:Bind TimingTooltip, Mode=OneWay}">
+                    <Border Width="72" Height="6" CornerRadius="3" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
+                        <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="3" Background="{ThemeResource DotifyColorSecondaryBrush}" />
+                    </Border>
+                    <TextBlock Text="{x:Bind TimingDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <Grid Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
+                        <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
+                    </Border>
+                    <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" Visibility="{x:Bind IsRecent, Mode=OneWay}" />
+                </Grid>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Bind SourceLabel}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" TextWrapping="Wrap" />
+                    <FontIcon
+                        Glyph="&#xE72E;"
+                        FontSize="12"
+                        Foreground="{ThemeResource DotifyColorSecondaryBrush}"
+                        Visibility="{x:Bind RequiresElevation}"
+                        VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!--  The column owns the width; the switch sits in it at its natural size.  -->
+                <ToggleSwitch
+                    Grid.Column="4"
+                    OnContent=""
+                    OffContent=""
+                    AutomationProperties.Name="{x:Bind Name}"
+                    IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
+                    IsEnabled="{x:Bind CanToggle}"
+                    Toggled="OnStartupItemToggled"
+                    VerticalAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+
+        <!--  A narrow page: the name keeps the full width and the three facts sit labelled underneath,
+              because without the header row a bare "1.2 s" says nothing. The labels reuse the header's keys.  -->
+        <DataTemplate x:Key="StartupItemCompactTemplate" x:DataType="viewmodels:StartupItemDisplay">
+            <Grid Padding="20,12" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind DisabledAtDisplay}" Style="{StaticResource DotifyHintTextStyle}" />
+
+                    <Grid Margin="0,6,0,0" ColumnSpacing="12" RowSpacing="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" x:Uid="StartupColumnTiming" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="8" Background="Transparent" ToolTipService.ToolTip="{x:Bind TimingTooltip, Mode=OneWay}">
+                            <Border Width="72" Height="6" CornerRadius="3" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
+                                <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="3" Background="{ThemeResource DotifyColorSecondaryBrush}" />
+                            </Border>
+                            <TextBlock Text="{x:Bind TimingDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="1" x:Uid="StartupColumnLastStarted" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
+                        <Grid Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
+                            </Border>
+                            <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" Visibility="{x:Bind IsRecent, Mode=OneWay}" />
+                        </Grid>
+
+                        <TextBlock Grid.Row="2" x:Uid="StartupColumnSource" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{x:Bind SourceLabel}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="{StaticResource DotifyTextXs}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <FontIcon
+                                Glyph="&#xE72E;"
+                                FontSize="12"
+                                Foreground="{ThemeResource DotifyColorSecondaryBrush}"
+                                Visibility="{x:Bind RequiresElevation}"
+                                VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <ToggleSwitch
+                    Grid.Column="1"
+                    OnContent=""
+                    OffContent=""
+                    MinWidth="0"
+                    AutomationProperties.Name="{x:Bind Name}"
+                    IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
+                    IsEnabled="{x:Bind CanToggle}"
+                    Toggled="OnStartupItemToggled"
+                    VerticalAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
 
     <Grid Padding="32,24" RowSpacing="16">
+        <!--  Below CompactRowsBelowWidth the startup table's four pinned columns (684 px) leave the name
+              column nothing, so each row becomes a name with labelled facts underneath. Driven from
+              SizeChanged on the page's own width, which, unlike the window's, excludes the nav pane.  -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="RowLayout">
+                <VisualState x:Name="WideRows" />
+                <VisualState x:Name="CompactRows">
+                    <VisualState.Setters>
+                        <Setter Target="StartupHeaderRow.Visibility" Value="Collapsed" />
+                        <Setter Target="StartupItemsList.ItemTemplate" Value="{StaticResource StartupItemCompactTemplate}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -46,10 +187,10 @@
                     <Border Style="{StaticResource DotifyCardStyle}" HorizontalAlignment="Left" Visibility="{x:Bind SpeedCheck.NeedsMeasurement, Mode=OneWay}">
                         <StackPanel Spacing="12" HorizontalAlignment="Left">
                             <TextBlock x:Uid="SpeedCheckIntro" Style="{StaticResource DotifyBodySmTextStyle}" MaxWidth="560" TextWrapping="Wrap" />
-                            <Button Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnSpeedCheckMeasureClicked" IsEnabled="{x:Bind SpeedCheck.IsNotMeasuring, Mode=OneWay}" HorizontalAlignment="Left">
+                            <Button AutomationProperties.LabeledBy="{Binding ElementName=SpeedCheckMeasureLabel}" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnSpeedCheckMeasureClicked" IsEnabled="{x:Bind SpeedCheck.IsNotMeasuring, Mode=OneWay}" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xEA18;" FontSize="14" />
-                                    <TextBlock x:Uid="SpeedCheckMeasureButton" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="SpeedCheckMeasureLabel" x:Uid="SpeedCheckMeasureButton" FontWeight="SemiBold" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -129,8 +270,8 @@
                     <Border Style="{StaticResource DotifyCardStyle}" Padding="0" Visibility="{x:Bind SpeedCheck.HasRecommendations, Mode=OneWay}">
                         <StackPanel>
                             <TextBlock x:Uid="SpeedCheckRecommendationsHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" Margin="20,16,20,8" />
-                            <ItemsControl ItemsSource="{x:Bind SpeedCheck.Recommendations}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind SpeedCheck.Recommendations}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:SpeedRecommendation">
                                         <Grid Padding="20,12" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,1,0,0">
                                             <Grid.ColumnDefinitions>
@@ -148,8 +289,8 @@
                                             <Button Grid.Column="2" x:Uid="SpeedCheckReviewButton" Tag="{x:Bind TargetTab}" Click="OnRecommendationClicked" VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
@@ -166,10 +307,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" x:Uid="StartupMeasurePrompt" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                            <Button Grid.Column="1" Click="OnStartupMeasureClicked" VerticalAlignment="Center">
+                            <Button AutomationProperties.LabeledBy="{Binding ElementName=StartupMeasureLabel}" Grid.Column="1" Click="OnStartupMeasureClicked" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xEA18;" FontSize="14" Foreground="{ThemeResource DotifyColorSecondaryBrush}" />
-                                    <TextBlock x:Uid="StartupMeasureButton" />
+                                    <TextBlock x:Name="StartupMeasureLabel" x:Uid="StartupMeasureButton" />
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -185,8 +326,8 @@
                                 <TextBlock Text="{x:Bind ViewModel.SuggestionHeadline, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
                                 <TextBlock x:Uid="StartupSuggestionBody" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                             </StackPanel>
-                            <Button Grid.Column="1" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnPreviewPlanClicked" VerticalAlignment="Center">
-                                <TextBlock x:Uid="StartupPreviewPlanButton" FontWeight="SemiBold" />
+                            <Button AutomationProperties.LabeledBy="{Binding ElementName=StartupPreviewPlanLabel}" Grid.Column="1" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnPreviewPlanClicked" VerticalAlignment="Center">
+                                <TextBlock x:Name="StartupPreviewPlanLabel" x:Uid="StartupPreviewPlanButton" FontWeight="SemiBold" />
                             </Button>
                         </Grid>
                     </Border>
@@ -199,7 +340,7 @@
                               own template minimum and comes out wider. The widths below are declared on the
                               ColumnDefinitions of both grids so neither depends on what its children want. Change
                               one and change the other.  -->
-                        <Grid Padding="20,12" ColumnSpacing="16" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
+                        <Grid x:Name="StartupHeaderRow" Padding="20,12" ColumnSpacing="16" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="140" />
@@ -220,63 +361,8 @@
                             Margin="20,16"
                             Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
-                        <ItemsControl ItemsSource="{x:Bind ViewModel.Items}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="viewmodels:StartupItemDisplay">
-                                    <!--  Widths must match the header grid above.  -->
-                                    <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="140" />
-                                            <ColumnDefinition Width="130" />
-                                            <ColumnDefinition Width="260" />
-                                            <ColumnDefinition Width="154" />
-                                        </Grid.ColumnDefinitions>
-
-                                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                                            <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{x:Bind DisabledAtDisplay}" Style="{StaticResource DotifyHintTextStyle}" />
-                                        </StackPanel>
-
-                                        <!--  What Windows measured, with the reason in a tooltip — including why a row is "Not timed".  -->
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Background="Transparent" ToolTipService.ToolTip="{x:Bind TimingTooltip, Mode=OneWay}">
-                                            <Border Width="72" Height="6" CornerRadius="3" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" VerticalAlignment="Center">
-                                                <Border HorizontalAlignment="Left" Width="{x:Bind TimingBarWidth, Mode=OneWay}" CornerRadius="3" Background="{ThemeResource DotifyColorSecondaryBrush}" />
-                                            </Border>
-                                            <TextBlock Text="{x:Bind TimingDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="13" VerticalAlignment="Center" />
-                                        </StackPanel>
-
-                                        <Grid Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left">
-                                            <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="8,1" Visibility="{x:Bind IsStale, Mode=OneWay}">
-                                                <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
-                                            </Border>
-                                            <TextBlock Text="{x:Bind LastStartedDisplay, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="13" Visibility="{x:Bind IsRecent, Mode=OneWay}" />
-                                        </Grid>
-
-                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                            <TextBlock Text="{x:Bind SourceLabel}" Style="{StaticResource DotifyBodySmTextStyle}" FontSize="13" TextWrapping="Wrap" />
-                                            <FontIcon
-                                                Glyph="&#xE72E;"
-                                                FontSize="12"
-                                                Foreground="{ThemeResource DotifyColorSecondaryBrush}"
-                                                Visibility="{x:Bind RequiresElevation}"
-                                                VerticalAlignment="Center" />
-                                        </StackPanel>
-
-                                        <!--  The column owns the width; the switch sits in it at its natural size.  -->
-                                        <ToggleSwitch
-                                            Grid.Column="4"
-                                            OnContent=""
-                                            OffContent=""
-                                            IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
-                                            IsEnabled="{x:Bind CanToggle}"
-                                            Toggled="OnStartupItemToggled"
-                                            VerticalAlignment="Center" />
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <!--  The template is swapped by the RowLayout visual states at the top of the page.  -->
+                        <ListView Style="{StaticResource UpkeepRowListStyle}" x:Name="StartupItemsList" ItemsSource="{x:Bind ViewModel.Items}" ItemTemplate="{StaticResource StartupItemWideTemplate}" />
                     </StackPanel>
                 </Border>
                 </StackPanel>
@@ -324,8 +410,8 @@
                                 Margin="20,16"
                                 Visibility="{x:Bind Services.IsEmpty, Mode=OneWay}" />
 
-                            <ItemsControl ItemsSource="{x:Bind Services.Items}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind Services.Items}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:ServiceItemDisplay">
                                         <!--  Widths must match the header grid above.  -->
                                         <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
@@ -351,7 +437,7 @@
                                                 Grid.Column="1"
                                                 Text="{x:Bind TierLabel}"
                                                 Style="{StaticResource DotifyBodySmTextStyle}"
-                                                FontSize="13"
+                                                FontSize="{StaticResource DotifyTextXs}"
                                                 TextWrapping="Wrap"
                                                 VerticalAlignment="Center" />
 
@@ -360,14 +446,15 @@
                                                 Grid.Column="2"
                                                 OnContent=""
                                                 OffContent=""
+                                                AutomationProperties.Name="{x:Bind DisplayName}"
                                                 IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
                                                 IsEnabled="{x:Bind CanToggle}"
                                                 Toggled="OnServiceToggled"
                                                 VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
@@ -400,13 +487,14 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
-                                    <TextBlock x:Uid="PerformanceAnimations" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                    <TextBlock x:Name="AnimationsLabel" x:Uid="PerformanceAnimations" Style="{StaticResource DotifyBodySmTextStyle}" />
                                     <TextBlock x:Uid="PerformanceAnimationsNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
                                     OnContent=""
                                     OffContent=""
+                                    AutomationProperties.LabeledBy="{Binding ElementName=AnimationsLabel}"
                                     IsOn="{x:Bind Performance.AnimationsEnabled, Mode=TwoWay}"
                                     Toggled="OnAnimationsToggled"
                                     VerticalAlignment="Center" />
@@ -418,13 +506,14 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
-                                    <TextBlock x:Uid="PerformanceTransparency" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                    <TextBlock x:Name="TransparencyLabel" x:Uid="PerformanceTransparency" Style="{StaticResource DotifyBodySmTextStyle}" />
                                     <TextBlock x:Uid="PerformanceTransparencyNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
                                     OnContent=""
                                     OffContent=""
+                                    AutomationProperties.LabeledBy="{Binding ElementName=TransparencyLabel}"
                                     IsOn="{x:Bind Performance.TransparencyEnabled, Mode=TwoWay}"
                                     Toggled="OnTransparencyToggled"
                                     VerticalAlignment="Center" />
@@ -446,9 +535,10 @@
                             <InfoBar x:Uid="PerformancePowerModeInert" IsOpen="{x:Bind Performance.PowerModeIsInert, Mode=OneWay}" Severity="Informational" IsClosable="False" />
 
                             <StackPanel Orientation="Horizontal" Spacing="16">
-                                <TextBlock x:Uid="PerformancePowerModePluggedIn" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PluggedInModeLabel" x:Uid="PerformancePowerModePluggedIn" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
                                 <ComboBox
                                     MinWidth="240"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=PluggedInModeLabel}"
                                     SelectedIndex="{x:Bind Performance.PluggedInModeIndex, Mode=TwoWay}"
                                     IsEnabled="{x:Bind Performance.PowerModeApplies, Mode=OneWay}"
                                     SelectionChanged="OnPluggedInModeChanged">
@@ -459,9 +549,10 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Spacing="16" Visibility="{x:Bind Performance.HasBattery, Mode=OneWay}">
-                                <TextBlock x:Uid="PerformancePowerModeOnBattery" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
+                                <TextBlock x:Name="OnBatteryModeLabel" x:Uid="PerformancePowerModeOnBattery" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
                                 <ComboBox
                                     MinWidth="240"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=OnBatteryModeLabel}"
                                     SelectedIndex="{x:Bind Performance.OnBatteryModeIndex, Mode=TwoWay}"
                                     IsEnabled="{x:Bind Performance.PowerModeApplies, Mode=OneWay}"
                                     SelectionChanged="OnOnBatteryModeChanged">
@@ -480,8 +571,8 @@
                                 <TextBlock x:Uid="PerformanceBackgroundHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
                                 <TextBlock x:Uid="PerformanceBackgroundNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left" />
                             </StackPanel>
-                            <ItemsControl ItemsSource="{x:Bind Performance.BackgroundApps}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind Performance.BackgroundApps}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:BackgroundAppDisplay">
                                         <Grid Padding="20,8" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,1,0,0">
                                             <Grid.ColumnDefinitions>
@@ -496,22 +587,24 @@
                                                 Grid.Column="1"
                                                 OnContent=""
                                                 OffContent=""
+                                                AutomationProperties.Name="{x:Bind Name}"
                                                 IsOn="{x:Bind IsAllowed, Mode=TwoWay}"
                                                 Toggled="OnBackgroundAppToggled"
                                                 VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
                     <Border Style="{StaticResource DotifyCardStyle}">
                         <StackPanel Spacing="12">
-                            <TextBlock x:Uid="PerformancePowerPlanHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                            <TextBlock x:Name="PowerPlanLabel" x:Uid="PerformancePowerPlanHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
 
                             <ComboBox
                                 x:Name="PowerPlanBox"
+                                AutomationProperties.LabeledBy="{Binding ElementName=PowerPlanLabel}"
                                 MinWidth="320"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Name"
@@ -535,13 +628,14 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
-                                    <TextBlock x:Uid="PerformanceIndexingLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                    <TextBlock x:Name="IndexingLabel" x:Uid="PerformanceIndexingLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
                                     <TextBlock x:Uid="PerformanceIndexingNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
                                     OnContent=""
                                     OffContent=""
+                                    AutomationProperties.LabeledBy="{Binding ElementName=IndexingLabel}"
                                     IsOn="{x:Bind Performance.IndexingEnabled, Mode=TwoWay}"
                                     Toggled="OnIndexingToggled"
                                     VerticalAlignment="Center" />

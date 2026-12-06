@@ -22,6 +22,7 @@ public sealed partial class CommandPaletteViewModel : ObservableObject
     [
         ("Home", "NavHome.Content"),
         ("Cleanup", "NavCleanup.Content"),
+        ("Privacy", "NavPrivacy.Content"),
         ("Files", "NavFiles.Content"),
         ("Apps", "NavApps.Content"),
         ("Startup", "NavStartup.Content"),

@@ -45,6 +45,7 @@ public sealed partial class MainPage : Page
     {
         "Home" => typeof(HomePage),
         "Cleanup" => typeof(CleanupPage),
+        "Privacy" => typeof(PrivacyPage),
         "Files" => typeof(FilesPage),
         "Apps" => typeof(AppsPage),
         "Startup" => typeof(StartupPage),
@@ -225,6 +226,7 @@ public sealed partial class MainPage : Page
         {
             var type when type == typeof(HomePage) => "Home",
             var type when type == typeof(CleanupPage) => "Cleanup",
+            var type when type == typeof(PrivacyPage) => "Privacy",
             var type when type == typeof(FilesPage) => "Files",
             var type when type == typeof(AppsPage) => "Apps",
             var type when type == typeof(StartupPage) => "Startup",

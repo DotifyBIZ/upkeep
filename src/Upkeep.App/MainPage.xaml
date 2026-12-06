@@ -47,6 +47,11 @@
                         <FontIcon Glyph="&#xE75C;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavPrivacy" Tag="Privacy">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE72E;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Uid="NavFiles" Tag="Files">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE8B7;" />
@@ -177,7 +182,7 @@
                 <TextBlock
                     Text="{x:Bind WelcomeViewModel.Current.Title, Mode=OneWay}"
                     Style="{StaticResource DotifyPageTitleTextStyle}"
-                    FontSize="18"
+                    FontSize="{StaticResource DotifyTextLg}"
                     TextWrapping="Wrap" />
 
                 <TextBlock

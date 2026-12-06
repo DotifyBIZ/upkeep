@@ -43,6 +43,27 @@ public class AppsViewModelTests
     }
 
     [Fact]
+    public async Task ShowOnlyPreinstalled_ListsJustTheInboxStoreApps()
+    {
+        _scanner.Apps.Add(App());
+        _scanner.Apps.Add(App("Clipchamp", "Microsoft", AppSource.Store) with { PackageFullName = "Clipchamp.Clipchamp_4.2.0.0_neutral__yxz26nhyzhsrt", Uninstall = null });
+        _scanner.Apps.Add(App("Spotify", "Spotify AB", AppSource.Store) with { PackageFullName = "Spotify.Spotify_1.2.0.0_x86__zpdnekdrzrea0", Uninstall = null });
+        var viewModel = CreateViewModel();
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.Equal("AppsPreinstalledFilterFormat(1)", viewModel.PreinstalledFilterLabel);
+
+        viewModel.ShowOnlyPreinstalled = true;
+
+        var only = Assert.Single(viewModel.Apps);
+        Assert.Equal("Clipchamp", only.Name);
+        Assert.Equal("AppsSourcePreinstalled", only.SourceLabel);
+
+        viewModel.ShowOnlyPreinstalled = false;
+        Assert.Equal(3, viewModel.Apps.Count);
+    }
+
+    [Fact]
     public async Task LoadAsync_FormatsWhatEachRowShows()
     {
         _scanner.Apps.Add(App());
@@ -55,6 +76,18 @@ public class AppsViewModelTests
         Assert.Contains("Zoom Communications", row.Subtitle, StringComparison.Ordinal);
         Assert.Contains("6.5.3", row.Subtitle, StringComparison.Ordinal);
         Assert.Equal("Z", row.Initial);
+    }
+
+    [Fact]
+    public async Task Row_IsAnnouncedByTheAppName()
+    {
+        // A list names its rows by ToString, so this is what Narrator reads, not the record's fields.
+        _scanner.Apps.Add(App());
+        var viewModel = CreateViewModel();
+
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.Equal("Zoom Workplace", viewModel.Apps[0].ToString());
     }
 
     [Fact]
@@ -85,6 +118,22 @@ public class AppsViewModelTests
 
         viewModel.Filter("");
         Assert.Equal(3, viewModel.Apps.Count);
+    }
+
+    [Fact]
+    public async Task LoadAsync_Refresh_KeepsTheSearchTheUserTyped()
+    {
+        // The page is kept between visits and re-reads on return; the search box still shows what
+        // was typed, so the list must still match it.
+        _scanner.Apps.Add(App());
+        _scanner.Apps.Add(App("Discord", "Discord Inc."));
+        var viewModel = CreateViewModel();
+        await viewModel.LoadAsync(CancellationToken.None);
+        viewModel.Filter("zoom");
+
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.Equal("Zoom Workplace", Assert.Single(viewModel.Apps).Name);
     }
 
     [Fact]

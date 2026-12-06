@@ -50,6 +50,9 @@ public sealed class HistorySessionDisplay
 
     public bool HasFreedDisplay => !string.IsNullOrEmpty(FreedDisplay);
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => $"{KindLabel}, {WhenDisplay}";
+
     /// <summary>Whether a restore point covers this session, and whether it was made or reused.</summary>
     public string? RestorePointNote { get; }
 

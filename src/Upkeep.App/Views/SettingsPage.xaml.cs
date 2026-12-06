@@ -15,11 +15,33 @@ public sealed partial class SettingsPage : Page
     public SettingsPage()
     {
         ViewModel = App.Services.GetRequiredService<SettingsViewModel>();
+        Reminder = App.Services.GetRequiredService<ReminderViewModel>();
         InitializeComponent();
         Loaded += SettingsPage_Loaded;
     }
 
     public SettingsViewModel ViewModel { get; }
+
+    public ReminderViewModel Reminder { get; }
+
+    // IsLoaded: the binding sets the switch while the page loads, which is not the person asking.
+    private async void Reminder_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (sender is not ToggleSwitch { IsLoaded: true } toggle || toggle.IsOn == Reminder.IsEnabled)
+        {
+            return;
+        }
+
+        try
+        {
+            await Reminder.SetEnabledAsync(toggle.IsOn, CancellationToken.None);
+            toggle.IsOn = Reminder.IsEnabled;
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Switching the monthly reminder failed.", ex);
+        }
+    }
 
     private async void SettingsPage_Loaded(object sender, RoutedEventArgs e)
     {
@@ -27,6 +49,7 @@ public sealed partial class SettingsPage : Page
         try
         {
             await ViewModel.LoadAsync(CancellationToken.None);
+            await Reminder.LoadAsync(CancellationToken.None);
         }
         catch (Exception ex)
         {
@@ -73,6 +96,18 @@ public sealed partial class SettingsPage : Page
     }
 
     private void EmptyQuarantine_Click(object sender, RoutedEventArgs e) => ViewModel.EmptyQuarantineNow();
+
+    private async void DeleteExpired_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await ViewModel.DeleteExpiredAsync(CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Deleting expired quarantine failed.", ex);
+        }
+    }
 
     private async void LogViewer_Expanding(Expander sender, ExpanderExpandingEventArgs args)
     {

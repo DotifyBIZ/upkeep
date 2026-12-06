@@ -1,6 +1,7 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Upkeep.App.Core.Elevation;
+using Upkeep.App.Core.Reminders;
 using Upkeep.App.Services;
 
 namespace Upkeep.App;
@@ -25,6 +26,18 @@ public static class Program
         if (args.Length > 0 && string.Equals(args[0], ElevatedHelperSwitch, StringComparison.Ordinal))
         {
             return HelperHost.Run(args);
+        }
+
+        // The monthly reminder (ADR-0012): Task Scheduler and the uninstaller start these. Like the
+        // helper, they never load WinUI.
+        if (args.Length > 0 && string.Equals(args[0], ReminderSchedule.ReminderSwitch, StringComparison.Ordinal))
+        {
+            return MonthlyReminderEntry.Remind();
+        }
+
+        if (args.Length > 0 && string.Equals(args[0], MonthlyReminderEntry.RemoveSwitch, StringComparison.Ordinal))
+        {
+            return MonthlyReminderEntry.Remove();
         }
 
         // Before any window exists: XAML resolves x:Uid against the resource context in place when

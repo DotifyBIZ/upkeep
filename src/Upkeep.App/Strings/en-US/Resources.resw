@@ -112,9 +112,6 @@
   <data name="HomeUpdateActionButton.Content">
     <value>View release</value>
   </data>
-  <data name="HomeNextActionButton.Content">
-    <value>Review files</value>
-  </data>
 
   <!-- Home, built in code -->
   <data name="HomeGreetingMorning">
@@ -132,29 +129,149 @@
   <data name="HomeUpdateAvailableFormat">
     <value>Upkeep {0} is available.</value>
   </data>
-  <data name="HomeHealthGoodHeadline">
-    <value>Looking good</value>
+  <data name="HomeChecksNote.Text">
+    <value>Read from what's already on this PC when you open Home. Nothing is scanned or changed.</value>
   </data>
-  <data name="HomeHealthAttentionHeadline">
-    <value>Time for a cleanup</value>
+  <data name="HomeFirstRunTitle.Text">
+    <value>Nothing to go on yet</value>
   </data>
-  <data name="HomeHealthGoodFormat">
-    <value>Last cleaned {0}.</value>
+  <data name="HomeFirstRunDetail.Text">
+    <value>Upkeep hasn't looked at this PC yet. Run a scan and these checks fill in. The scan only reads; you choose what changes.</value>
   </data>
-  <data name="HomeHealthGoodWithFreedFormat">
-    <value>Last cleaned {0} — freed {1}.</value>
+  <data name="HomeScoreFormat">
+    <value>{0} of {1} checks look good</value>
   </data>
-  <data name="HomeHealthNeverCleanedDetail">
-    <value>You haven't run a cleanup scan yet.</value>
+  <data name="HomeStatusGood">
+    <value>Good</value>
   </data>
-  <data name="HomeHealthStaleFormat">
-    <value>Your last cleanup was on {0}.</value>
+  <data name="HomeStatusAttention">
+    <value>Worth a look</value>
   </data>
-  <data name="HomeNextActionLowDiskTitleFormat">
-    <value>{0} is {1}% full</value>
+  <data name="HomeStatusNotChecked">
+    <value>Not checked</value>
   </data>
-  <data name="HomeNextActionLowDiskDetail">
-    <value>Large and duplicate files might be worth a look.</value>
+  <data name="HomeCheckNotCheckedDetail">
+    <value>Not checked yet</value>
+  </data>
+  <data name="HomeCheckDisk">
+    <value>Disk space</value>
+  </data>
+  <data name="HomeCheckDiskFormat">
+    <value>{0} {1} free of {2}</value>
+  </data>
+  <data name="HomeCheckCleanup">
+    <value>Last cleanup</value>
+  </data>
+  <data name="HomeCheckNeverCleaned">
+    <value>No cleanup yet</value>
+  </data>
+  <data name="HomeCheckCleanupFreedFormat">
+    <value>{0}, {1} freed</value>
+  </data>
+  <data name="HomeCheckStartup">
+    <value>Startup time</value>
+  </data>
+  <data name="HomeCheckStartupNotMeasured">
+    <value>Not measured yet</value>
+  </data>
+  <data name="HomeCheckStartupNoTimings">
+    <value>Windows hasn't timed a start yet</value>
+  </data>
+  <data name="HomeCheckStartupFormat">
+    <value>{0} at the last start, measured by Windows</value>
+  </data>
+  <data name="HomeCheckDrivers">
+    <value>Drivers</value>
+  </data>
+  <data name="HomeCheckDriversUpToDate">
+    <value>No updates offered by Windows Update</value>
+  </data>
+  <data name="HomeCheckDriversFoundFormat">
+    <value>Updates offered by Windows Update: {0}</value>
+  </data>
+  <data name="HomeCheckWindowsUpdate">
+    <value>Windows Update</value>
+  </data>
+  <data name="HomeCheckUpdatesOn">
+    <value>On, not paused</value>
+  </data>
+  <data name="HomeCheckUpdatesPausedFormat">
+    <value>Paused until {0}</value>
+  </data>
+  <data name="HomeActionFindLargeFiles">
+    <value>Find large files</value>
+  </data>
+  <data name="HomeActionCleanUp">
+    <value>Clean up</value>
+  </data>
+  <data name="HomeActionOpenSpeedCheck">
+    <value>Open Speed check</value>
+  </data>
+  <data name="HomeActionReviewStartup">
+    <value>Review startup</value>
+  </data>
+  <data name="HomeActionCheck">
+    <value>Check</value>
+  </data>
+  <data name="HomeActionReviewDrivers">
+    <value>Review drivers</value>
+  </data>
+  <data name="HomeActionReviewUpdates">
+    <value>Review updates</value>
+  </data>
+  <data name="HomeShowGoodChecksFormat">
+    <value>Show the {0} that look good</value>
+  </data>
+  <data name="HomeHideGoodChecksFormat">
+    <value>Hide the {0} that look good</value>
+  </data>
+  <data name="HomeCheckRestart">
+    <value>Restart</value>
+  </data>
+  <data name="HomeCheckRestartPending">
+    <value>Windows is waiting for a restart to finish updating</value>
+  </data>
+  <data name="HomeCheckRestartNone">
+    <value>No restart needed</value>
+  </data>
+  <data name="HomeActionOpenWindowsUpdate">
+    <value>Open Windows Update</value>
+  </data>
+  <data name="HomeCheckDriveHealth">
+    <value>Drive health</value>
+  </data>
+  <data name="HomeCheckDriveHealthGood">
+    <value>Every drive reports healthy</value>
+  </data>
+  <data name="HomeCheckDriveHealthUnknown">
+    <value>Drives don't report their health</value>
+  </data>
+  <data name="HomeCheckDriveHealthProblemFormat">
+    <value>{0} reports a problem. Back up your files.</value>
+  </data>
+  <data name="HomeCheckSecurity">
+    <value>Security</value>
+  </data>
+  <data name="HomeCheckSecurityAntivirusOff">
+    <value>Antivirus is off</value>
+  </data>
+  <data name="HomeCheckSecurityDefinitionsOld">
+    <value>Virus definitions are out of date</value>
+  </data>
+  <data name="HomeCheckSecurityFirewallOff">
+    <value>Firewall is off</value>
+  </data>
+  <data name="HomeCheckSecurityGood">
+    <value>Antivirus and firewall are on</value>
+  </data>
+  <data name="HomeActionOpenWindowsSecurity">
+    <value>Open Windows Security</value>
+  </data>
+  <data name="HomeCheckBattery">
+    <value>Battery</value>
+  </data>
+  <data name="HomeCheckBatteryFormat">
+    <value>Holds {0}% of its original capacity</value>
   </data>
   <data name="DriveFreeOfTotalFormat">
     <value>{0} free of {1}</value>
@@ -886,7 +1003,19 @@
     <value>Quarantine</value>
   </data>
   <data name="SettingsQuarantineNote.Text">
-    <value>Files Upkeep moved aside instead of deleting. They are deleted for good once the retention period passes.</value>
+    <value>Files Upkeep moved aside instead of deleting. Once the retention period passes, they're listed here for you to delete for good.</value>
+  </data>
+  <data name="SettingsQuarantineExpiredFormat">
+    <value>{0} sessions older than {1} days hold {2}</value>
+  </data>
+  <data name="SettingsQuarantineSessionFormat">
+    <value>Quarantined {0}</value>
+  </data>
+  <data name="SettingsQuarantineExpiredWarning.Text">
+    <value>Deleting is permanent: History can no longer put these files back.</value>
+  </data>
+  <data name="SettingsQuarantineDeleteExpired.Content">
+    <value>Delete these permanently</value>
   </data>
   <data name="SettingsQuarantineHoldingFormat">
     <value>Holding {0}</value>
@@ -1426,5 +1555,167 @@
   </data>
   <data name="MilestoneSixMonthsDetail">
     <value>Six months in a row.</value>
+  </data>
+  <data name="CleanupStorageSenseLabel.Text">
+    <value>Storage Sense</value>
+  </data>
+  <data name="CleanupStorageSenseOff">
+    <value>Off. Turn it on and Windows clears temporary files and the Recycle Bin on its own.</value>
+  </data>
+  <data name="CleanupStorageSenseDaily">
+    <value>On. Windows cleans up every day.</value>
+  </data>
+  <data name="CleanupStorageSenseWeekly">
+    <value>On. Windows cleans up every week.</value>
+  </data>
+  <data name="CleanupStorageSenseMonthly">
+    <value>On. Windows cleans up every month.</value>
+  </data>
+  <data name="CleanupStorageSenseLowSpace">
+    <value>On. Windows cleans up when disk space runs low.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOn">
+    <value>On, set by your organization.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOff">
+    <value>Off, set by your organization.</value>
+  </data>
+  <data name="CleanupStorageSenseRefused">
+    <value>Windows didn't change Storage Sense. The log has the details.</value>
+  </data>
+  <data name="SettingsReminderLabel.Text">
+    <value>Monthly reminder</value>
+  </data>
+  <data name="SettingsReminderNote.Text">
+    <value>On the 20th of each month, Windows shows one notification if you haven't run Upkeep that month. It's a task named “Upkeep monthly reminder” in Task Scheduler, and it never cleans or changes anything.</value>
+  </data>
+  <data name="SettingsReminderRefused">
+    <value>Task Scheduler didn't make the change. The log has the details.</value>
+  </data>
+  <data name="ReminderNotificationTitle">
+    <value>Time for this month's upkeep</value>
+  </data>
+  <data name="ReminderNotificationBody">
+    <value>Nothing has been cleaned or checked this month. Open Upkeep to see what needs attention.</value>
+  </data>
+  <data name="NavPrivacy.Content">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacyTitle.Text">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacySubtitle.Text">
+    <value>What Windows shares about you. Every change can be undone from History.</value>
+  </data>
+  <data name="PrivacySharesHeader.Text">
+    <value>What Windows shares</value>
+  </data>
+  <data name="PrivacySharesNote.Text">
+    <value>The same switches as Settings › Privacy &amp; security › General, for your account only.</value>
+  </data>
+  <data name="PrivacyManagedByPolicy.Text">
+    <value>Set by your organization</value>
+  </data>
+  <data name="PrivacyAdvertisingId">
+    <value>Advertising ID</value>
+  </data>
+  <data name="PrivacyAdvertisingIdDetail">
+    <value>Lets apps show ads based on what you do across apps.</value>
+  </data>
+  <data name="PrivacyTailoredExperiences">
+    <value>Tailored experiences</value>
+  </data>
+  <data name="PrivacyTailoredExperiencesDetail">
+    <value>Uses diagnostic data for tips, ads and recommendations.</value>
+  </data>
+  <data name="PrivacySuggestedContent">
+    <value>Suggested content in Settings</value>
+  </data>
+  <data name="PrivacySuggestedContentDetail">
+    <value>Promotions and suggestions inside the Settings app.</value>
+  </data>
+  <data name="PrivacyLanguageList">
+    <value>Language list for websites</value>
+  </data>
+  <data name="PrivacyLanguageListDetail">
+    <value>Sites can read your languages to show local content.</value>
+  </data>
+  <data name="PrivacyTrackAppLaunches">
+    <value>Track app launches</value>
+  </data>
+  <data name="PrivacyTrackAppLaunchesDetail">
+    <value>Improves Start and search. Speed check's "last started by you" needs it on.</value>
+  </data>
+  <data name="PrivacyChangeRefusedFormat">
+    <value>Windows didn't change "{0}". The log has the details.</value>
+  </data>
+  <data name="HistoryKindPrivacy">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacyRecentHeader.Text">
+    <value>Recent lists</value>
+  </data>
+  <data name="PrivacyRecentNote.Text">
+    <value>What Windows remembers you opened or typed. Browser caches are in Cleanup; history, cookies and passwords are never touched.</value>
+  </data>
+  <data name="PrivacyRecentRecentFiles">
+    <value>Recent files</value>
+  </data>
+  <data name="PrivacyRecentRecentFilesDetail">
+    <value>Quick access and File Explorer's Recent.</value>
+  </data>
+  <data name="PrivacyRecentJumpLists">
+    <value>Jump lists</value>
+  </data>
+  <data name="PrivacyRecentJumpListsDetail">
+    <value>Recent items when you right-click a taskbar app. Pinned items go too.</value>
+  </data>
+  <data name="PrivacyRecentTypedPaths">
+    <value>Typed paths in File Explorer</value>
+  </data>
+  <data name="PrivacyRecentTypedPathsDetail">
+    <value>The address bar's drop-down.</value>
+  </data>
+  <data name="PrivacyRecentRunHistory">
+    <value>Run box history</value>
+  </data>
+  <data name="PrivacyRecentRunHistoryDetail">
+    <value>What you typed in Win+R.</value>
+  </data>
+  <data name="PrivacyRecentCountFormat">
+    <value>{0} items</value>
+  </data>
+  <data name="PrivacyRecentUndoNote.Text">
+    <value>Files go to quarantine and lists are saved first, so History can put everything back.</value>
+  </data>
+  <data name="PrivacyRecentClearButton.Content">
+    <value>Review and clear…</value>
+  </data>
+  <data name="PrivacyRecentNothingChosen">
+    <value>Nothing to clear: the lists you chose are already empty.</value>
+  </data>
+  <data name="PrivacyRecentConfirmTitle">
+    <value>Clear these lists?</value>
+  </data>
+  <data name="PrivacyRecentConfirmUndo">
+    <value>Files go to quarantine and the lists are saved first. Undo it from History.</value>
+  </data>
+  <data name="PrivacyRecentConfirmPrimary">
+    <value>Clear</value>
+  </data>
+  <data name="PrivacyRecentConfirmCancel">
+    <value>Cancel</value>
+  </data>
+  <data name="PrivacyRecentClearedFormat">
+    <value>Cleared {0} items. You can undo it from History.</value>
+  </data>
+  <data name="PrivacyRecentClearedSomeFailedFormat">
+    <value>Cleared {0} items. {1} were in use and were left alone; you can undo the rest from History.</value>
+  </data>
+  <data name="AppsPreinstalledFilterFormat">
+    <value>Came with Windows ({0})</value>
+  </data>
+  <data name="AppsSourcePreinstalled">
+    <value>Came with Windows</value>
   </data>
 </root>

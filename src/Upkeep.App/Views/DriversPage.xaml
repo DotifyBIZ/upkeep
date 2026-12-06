@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
     <Grid Padding="32,24" RowSpacing="16">
@@ -64,8 +65,8 @@
                                 Margin="20,16"
                                 Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.Drivers}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.Drivers}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:DriverDisplay">
                                         <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
                                             <Grid.ColumnDefinitions>
@@ -83,7 +84,7 @@
                                                 Grid.Column="1"
                                                 Text="{x:Bind VersionDisplay}"
                                                 Style="{StaticResource DotifyBodySmTextStyle}"
-                                                FontSize="13"
+                                                FontSize="{StaticResource DotifyTextXs}"
                                                 Width="220"
                                                 VerticalAlignment="Center"
                                                 TextTrimming="CharacterEllipsis" />
@@ -96,8 +97,8 @@
                                                 VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
@@ -118,9 +119,10 @@
                             <TextBlock x:Uid="UpdatesPauseHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
 
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Uid="UpdatesPauseLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PauseDaysLabel" x:Uid="UpdatesPauseLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                                 <NumberBox
                                     x:Name="PauseDaysBox"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=PauseDaysLabel}"
                                     Minimum="1"
                                     Maximum="35"
                                     SpinButtonPlacementMode="Compact"
@@ -143,21 +145,23 @@
                             <TextBlock x:Uid="UpdatesDeferHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
 
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Uid="UpdatesDeferFeatureLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="FeatureDeferralLabel" x:Uid="UpdatesDeferFeatureLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                                 <NumberBox
                                     Minimum="0"
                                     Maximum="365"
                                     SpinButtonPlacementMode="Compact"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=FeatureDeferralLabel}"
                                     Value="{x:Bind ViewModel.FeatureDeferralDays, Mode=TwoWay}"
                                     Width="140" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Uid="UpdatesDeferQualityLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="QualityDeferralLabel" x:Uid="UpdatesDeferQualityLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                                 <NumberBox
                                     Minimum="0"
                                     Maximum="30"
                                     SpinButtonPlacementMode="Compact"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=QualityDeferralLabel}"
                                     Value="{x:Bind ViewModel.QualityDeferralDays, Mode=TwoWay}"
                                     Width="140" />
                             </StackPanel>

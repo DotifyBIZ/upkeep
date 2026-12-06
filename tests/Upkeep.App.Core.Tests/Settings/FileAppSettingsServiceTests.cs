@@ -31,7 +31,7 @@ public class FileAppSettingsServiceTests : IDisposable
 
         Assert.True(settings.CheckForUpdatesEnabled);
         Assert.Equal(string.Empty, settings.LanguageOverride);
-        Assert.Equal(7, settings.QuarantineRetentionDays);
+        Assert.Equal(30, settings.QuarantineRetentionDays);
     }
 
     [Fact]

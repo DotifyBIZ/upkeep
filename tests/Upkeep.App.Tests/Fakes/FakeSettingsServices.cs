@@ -64,7 +64,20 @@ public sealed class FakeQuarantineStore : IQuarantineStore
 
     public long GetTotalBytes() => TotalBytes;
 
-    public long Purge(TimeSpan retention, DateTimeOffset now) => PurgeAll();
+    /// <summary>What ListExpired reports; PurgeExpired deletes the ones asked for.</summary>
+    public List<QuarantinedSession> Expired { get; } = [];
+
+    public List<string> PurgedSessions { get; } = [];
+
+    public IReadOnlyList<QuarantinedSession> ListExpired(TimeSpan retention, DateTimeOffset now) => [.. Expired];
+
+    public long PurgeExpired(IReadOnlyCollection<string> sessionIds, TimeSpan retention, DateTimeOffset now)
+    {
+        var purged = Expired.Where(session => sessionIds.Contains(session.SessionId)).ToList();
+        PurgedSessions.AddRange(purged.Select(session => session.SessionId));
+        Expired.RemoveAll(purged.Contains);
+        return purged.Sum(session => session.SizeBytes);
+    }
 
     public long PurgeAll()
     {

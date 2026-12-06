@@ -20,7 +20,11 @@ public sealed record BootBar(double Height, string Tooltip, bool IsLatest)
 /// <param name="Detail">What changing it does — including when the effect is small.</param>
 /// <param name="Badge">How much difference to expect, in words rather than an invented number.</param>
 /// <param name="TargetTab">The tab on this page where the change is made.</param>
-public sealed record SpeedRecommendation(string Title, string Detail, string Badge, string TargetTab);
+public sealed record SpeedRecommendation(string Title, string Detail, string Badge, string TargetTab)
+{
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Title;
+}
 
 /// <summary>
 /// The Speed check tab: how long Windows takes to start, what would make it faster, and — once

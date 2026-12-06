@@ -6,6 +6,8 @@ using Upkeep.App.Core.Platform;
 using Upkeep.App.Core.Quarantine;
 using Upkeep.App.Core.Services;
 using Upkeep.App.Core.Startup;
+using Upkeep.App.Core.Privacy;
+using Upkeep.App.Core.Storage;
 using Upkeep.App.Core.Updates;
 
 namespace Upkeep.App.Core.Sessions;
@@ -51,6 +53,8 @@ public sealed class SessionReverter : ISessionReverter
     private readonly IPerformanceSettings _performance;
     private readonly IPowerModeSettings _powerMode;
     private readonly IBackgroundAppSettings _backgroundApps;
+    private readonly IStorageSenseSettings _storageSense;
+    private readonly IPrivacySettings _privacy;
     private readonly ISessionJournal _journal;
     private readonly IAppLogger _logger;
     private readonly TimeProvider _timeProvider;
@@ -64,6 +68,8 @@ public sealed class SessionReverter : ISessionReverter
         IPerformanceSettings performance,
         IPowerModeSettings powerMode,
         IBackgroundAppSettings backgroundApps,
+        IStorageSenseSettings storageSense,
+        IPrivacySettings privacy,
         ISessionJournal journal,
         IAppLogger logger,
         TimeProvider? timeProvider = null)
@@ -76,6 +82,8 @@ public sealed class SessionReverter : ISessionReverter
         _performance = performance;
         _powerMode = powerMode;
         _backgroundApps = backgroundApps;
+        _storageSense = storageSense;
+        _privacy = privacy;
         _journal = journal;
         _logger = logger;
         _timeProvider = timeProvider ?? TimeProvider.System;
@@ -274,6 +282,15 @@ public sealed class SessionReverter : ISessionReverter
                 return Enum.TryParse(entry.PreviousValue, out PowerMode onBattery)
                     && Enum.IsDefined(onBattery)
                     && _powerMode.SetMode(PowerSource.OnBattery, onBattery, out _);
+
+            case StorageSenseSettingIds.Enabled:
+                return bool.TryParse(entry.PreviousValue, out bool storageSense)
+                    && _storageSense.SetEnabled(storageSense, out _);
+
+            // PrivacySettings refuses any id it does not know, so the prefix only routes.
+            case string id when id.StartsWith("privacy-", StringComparison.Ordinal):
+                return bool.TryParse(entry.PreviousValue, out bool privacyOn)
+                    && _privacy.SetEnabled(id, privacyOn, out _);
 
             case UpdateSettingIds.Pause:
                 return await RestoreUpdatePauseAsync(entry, cancellationToken);

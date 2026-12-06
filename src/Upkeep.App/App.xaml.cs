@@ -7,6 +7,7 @@ using Upkeep.App.Core.Cleanup;
 using Upkeep.App.Core.Drivers;
 using Upkeep.App.Core.Elevation;
 using Upkeep.App.Core.Files;
+using Upkeep.App.Core.Health;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Platform;
@@ -16,6 +17,8 @@ using Upkeep.App.Core.Services;
 using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Settings;
 using Upkeep.App.Core.Startup;
+using Upkeep.App.Core.Privacy;
+using Upkeep.App.Core.Reminders;
 using Upkeep.App.Core.Storage;
 using Upkeep.App.Services;
 using Upkeep.App.ViewModels;
@@ -145,7 +148,13 @@ public partial class App : Application
         services.AddSingleton<IBootPerformanceSource, BootPerformanceSource>();
         services.AddTransient<ILaunchHistory, UserAssistLaunchHistory>();
         services.AddSingleton<IWindowsUiLauncher, WindowsUiLauncher>();
+        services.AddSingleton<IMachineHealthReader, MachineHealthReader>();
+        services.AddSingleton<IStorageSenseSettings, StorageSenseSettings>();
+        services.AddSingleton<IPrivacySettings, PrivacySettings>();
+        services.AddSingleton<IRecentListCleaner, RecentListCleaner>();
+        services.AddSingleton<IReminderSchedule, ReminderSchedule>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
+        services.AddSingleton<DriverUpdateStatus>();
 
         // Read once: the edition cannot change while the app is running.
         services.AddSingleton(provider => new WindowsEditionProbe(provider.GetRequiredService<IRegistryProbe>()).Read());
@@ -153,6 +162,9 @@ public partial class App : Application
         // View models are transient: a fresh instance per navigation.
         services.AddTransient<HomeViewModel>();
         services.AddTransient<CleanupViewModel>();
+        services.AddTransient<StorageSenseViewModel>();
+        services.AddTransient<PrivacyViewModel>();
+        services.AddTransient<ReminderViewModel>();
         services.AddTransient<FilesViewModel>();
         services.AddTransient<AppsViewModel>();
         services.AddTransient<SpeedCheckViewModel>();

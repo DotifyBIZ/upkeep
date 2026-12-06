@@ -8,6 +8,7 @@
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     xmlns:converters="using:Upkeep.App.Converters"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
     <Page.Resources>
@@ -43,8 +44,13 @@
                 QueryIcon="Find"
                 TextChanged="Search_TextChanged" />
 
-            <TextBlock
+            <ToggleButton
                 Grid.Column="1"
+                Content="{x:Bind ViewModel.PreinstalledFilterLabel, Mode=OneWay}"
+                IsChecked="{x:Bind ViewModel.ShowOnlyPreinstalled, Mode=TwoWay}" />
+
+            <TextBlock
+                Grid.Column="2"
                 Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}"
                 Style="{StaticResource DotifyHintTextStyle}"
                 VerticalAlignment="Center" />

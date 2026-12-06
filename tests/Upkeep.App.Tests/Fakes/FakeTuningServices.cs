@@ -1,6 +1,7 @@
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Platform;
 using Upkeep.App.Core.Services;
+using Upkeep.App.Core.Storage;
 
 namespace Upkeep.App.Tests.Fakes;
 
@@ -101,5 +102,29 @@ public sealed class FakeBackgroundAppSettings : IBackgroundAppSettings
         Changes.Add($"{familyName}:restore");
         failure = null;
         return true;
+    }
+}
+
+/// <summary>Holds Storage Sense in memory and records every switch asked of it.</summary>
+public sealed class FakeStorageSenseSettings : IStorageSenseSettings
+{
+    public StorageSenseState State { get; set; } = new(false, null, false);
+
+    public bool Succeeds { get; set; } = true;
+
+    public List<bool> Changes { get; } = [];
+
+    public StorageSenseState Read() => State;
+
+    public bool SetEnabled(bool enabled, out string? failure)
+    {
+        Changes.Add(enabled);
+        failure = Succeeds ? null : "Access is denied.";
+        if (Succeeds)
+        {
+            State = State with { Enabled = enabled };
+        }
+
+        return Succeeds;
     }
 }

@@ -8,6 +8,7 @@ using Upkeep.App.Core.Formatting;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Platform;
 using Upkeep.App.Core.Quarantine;
+using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Settings;
 
 namespace Upkeep.App.ViewModels;
@@ -16,6 +17,13 @@ namespace Upkeep.App.ViewModels;
 /// One language the user can pick. The tag is what gets persisted; empty means "follow Windows".
 /// </summary>
 public sealed record LanguageChoice(string Tag, string Label);
+
+/// <summary>One quarantined session past its retention: what "Delete permanently" would remove.</summary>
+public sealed record ExpiredQuarantineDisplay(string SessionId, string Label, string SizeDisplay, long SizeBytes)
+{
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => $"{Label}, {SizeDisplay}";
+}
 
 /// <summary>
 /// The Settings tab: the handful of preferences Upkeep keeps, all of them local.
@@ -41,6 +49,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly IAppSettingsService _settings;
     private readonly IUpdateCheckService _updates;
     private readonly IQuarantineStore _quarantine;
+    private readonly ISessionJournal _journal;
+    private readonly TimeProvider _timeProvider;
     private readonly IWindowsUiLauncher _launcher;
     private readonly ILocalizationService _localization;
     private readonly IAppLogger _logger;
@@ -54,15 +64,19 @@ public sealed partial class SettingsViewModel : ObservableObject
         IAppSettingsService settings,
         IUpdateCheckService updates,
         IQuarantineStore quarantine,
+        ISessionJournal journal,
         IWindowsUiLauncher launcher,
         ILocalizationService localization,
         IAppLogger logger,
         IMessenger messenger,
-        string? productVersion = null)
+        string? productVersion = null,
+        TimeProvider? timeProvider = null)
     {
         _settings = settings;
         _updates = updates;
         _quarantine = quarantine;
+        _journal = journal;
+        _timeProvider = timeProvider ?? TimeProvider.System;
         _launcher = launcher;
         _localization = localization;
         _logger = logger;
@@ -92,6 +106,16 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string? QuarantineHolding { get; set; }
+
+    /// <summary>Sessions held longer than <see cref="RetentionDays"/>, listed before anything is deleted.</summary>
+    public ObservableCollection<ExpiredQuarantineDisplay> ExpiredQuarantine { get; } = [];
+
+    [ObservableProperty]
+    public partial bool HasExpiredQuarantine { get; set; }
+
+    /// <summary>"3 sessions older than 30 days hold 1.2 GB".</summary>
+    [ObservableProperty]
+    public partial string? ExpiredQuarantineSummary { get; set; }
 
     [ObservableProperty]
     public partial string? UpdateStatus { get; set; }
@@ -129,6 +153,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             CheckForUpdatesEnabled = _current.CheckForUpdatesEnabled;
             RetentionDays = Math.Clamp(_current.QuarantineRetentionDays, MinimumRetentionDays, MaximumRetentionDays);
             RefreshQuarantineSize();
+            await RefreshExpiredAsync(cancellationToken);
             StatusMessage = null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -161,6 +186,9 @@ public sealed partial class SettingsViewModel : ObservableObject
         try
         {
             await _settings.SaveAsync(_current, cancellationToken);
+
+            // A new retention changes what has expired; the list follows it straight away.
+            await RefreshExpiredAsync(cancellationToken);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -221,6 +249,78 @@ public sealed partial class SettingsViewModel : ObservableObject
         long freed = _quarantine.PurgeAll();
 
         RefreshQuarantineSize();
+        ExpiredQuarantine.Clear();
+        HasExpiredQuarantine = false;
+        StatusMessage = _localization.GetString("SettingsQuarantineEmptiedFormat", ByteSize.Format(freed));
+    }
+
+    /// <summary>
+    /// Lists the quarantined sessions past retention, named by the session that moved them where the
+    /// journal still has it. Nothing is deleted here: this is the preview.
+    /// </summary>
+    public async Task RefreshExpiredAsync(CancellationToken cancellationToken)
+    {
+        var retention = TimeSpan.FromDays(Math.Clamp(RetentionDays, MinimumRetentionDays, MaximumRetentionDays));
+        var now = _timeProvider.GetUtcNow();
+
+        // Sizing the folders walks them, so it stays off the UI thread.
+        var expired = await Task.Run(() => _quarantine.ListExpired(retention, now), cancellationToken);
+
+        IReadOnlyList<SessionManifest> sessions;
+        try
+        {
+            sessions = await _journal.ListAsync(cancellationToken);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Without the journal a session is named by its date alone, which is still true.
+            await _logger.LogWarningAsync($"Settings could not read session history: {ex.Message}", cancellationToken);
+            sessions = [];
+        }
+
+        var byId = sessions.ToDictionary(session => session.Id, StringComparer.OrdinalIgnoreCase);
+
+        ExpiredQuarantine.Clear();
+        foreach (var session in expired)
+        {
+            string label = byId.TryGetValue(session.SessionId, out var manifest)
+                ? HistoryViewModel.BuildDisplay(manifest, _localization).ToString()
+                : _localization.GetString(
+                    "SettingsQuarantineSessionFormat",
+                    session.QuarantinedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture));
+
+            ExpiredQuarantine.Add(new ExpiredQuarantineDisplay(session.SessionId, label, ByteSize.Format(session.SizeBytes), session.SizeBytes));
+        }
+
+        HasExpiredQuarantine = ExpiredQuarantine.Count > 0;
+        ExpiredQuarantineSummary = HasExpiredQuarantine
+            ? _localization.GetString(
+                "SettingsQuarantineExpiredFormat",
+                ExpiredQuarantine.Count,
+                retention.Days,
+                ByteSize.Format(ExpiredQuarantine.Sum(session => session.SizeBytes)))
+            : null;
+    }
+
+    /// <summary>
+    /// Deletes the sessions listed, for good. The store deletes only those still past retention when
+    /// it runs, so nothing that wasn't on the list shown can go.
+    /// </summary>
+    public async Task DeleteExpiredAsync(CancellationToken cancellationToken)
+    {
+        if (ExpiredQuarantine.Count == 0)
+        {
+            return;
+        }
+
+        string[] ids = [.. ExpiredQuarantine.Select(session => session.SessionId)];
+        var retention = TimeSpan.FromDays(Math.Clamp(RetentionDays, MinimumRetentionDays, MaximumRetentionDays));
+        var now = _timeProvider.GetUtcNow();
+
+        long freed = await Task.Run(() => _quarantine.PurgeExpired(ids, retention, now), cancellationToken);
+
+        RefreshQuarantineSize();
+        await RefreshExpiredAsync(cancellationToken);
         StatusMessage = _localization.GetString("SettingsQuarantineEmptiedFormat", ByteSize.Format(freed));
     }
 

@@ -54,28 +54,27 @@ public sealed partial class StartupPage : Page
 
     private string SelectedTab => (Tabs.SelectedItem?.Tag as string) ?? "SpeedCheck";
 
+    /// <summary>
+    /// Fires on the first visit and on every return, since the page is kept between visits. Only the
+    /// tab in front is read: the others are read when they are opened, so opening the page costs
+    /// one scan rather than four in a row.
+    /// </summary>
     private async void StartupPage_Loaded(object sender, RoutedEventArgs e)
     {
-        // async void is unavoidable on a XAML handler, so nothing escapes it.
-        try
-        {
-            await SpeedCheck.LoadAsync(CancellationToken.None);
-            await ViewModel.LoadAsync(CancellationToken.None);
-            await Services.LoadAsync(CancellationToken.None);
-            await Performance.LoadAsync(CancellationToken.None);
-        }
-        catch (Exception ex)
-        {
-            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("The Startup page failed to load.", ex);
-        }
-        finally
-        {
-            // A load that failed put its reason in StatusMessage, and the banner is refreshed by
-            // hand rather than by notification. Without this, the one message worth reading is the
-            // one message never shown.
-            RefreshStatus();
-        }
+        await LoadTabAsync(SelectedTab);
     }
+
+    /// <summary>
+    /// Reads one tab. A load that failed puts its reason in StatusMessage, and RunAsync refreshes
+    /// the banner by hand afterwards, so that message is shown rather than lost.
+    /// </summary>
+    private Task LoadTabAsync(string tab) => tab switch
+    {
+        "Startup" => RunAsync(() => ViewModel.LoadAsync(CancellationToken.None), "Reading startup items failed."),
+        "Services" => RunAsync(() => Services.LoadAsync(CancellationToken.None), "Reading services failed."),
+        "Performance" => RunAsync(() => Performance.LoadAsync(CancellationToken.None), "Reading the performance settings failed."),
+        _ => RunAsync(() => SpeedCheck.LoadAsync(CancellationToken.None), "Refreshing Speed check failed."),
+    };
 
     /// <summary>
     /// Closes every session on the way out, so History shows one finished session per tab that was
@@ -97,6 +96,18 @@ public sealed partial class StartupPage : Page
         }
     }
 
+    /// <summary>
+    /// The page width under which the startup table switches to compact rows: the 684 px of pinned
+    /// columns, their spacing and padding, the page's own padding, and about 200 px left for the name.
+    /// </summary>
+    private const double CompactRowsBelowWidth = 1000;
+
+    private void StartupPage_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        string state = e.NewSize.Width < CompactRowsBelowWidth ? "CompactRows" : "WideRows";
+        VisualStateManager.GoToState(this, state, false);
+    }
+
     private async void Tabs_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
     {
         string tab = SelectedTab;
@@ -113,10 +124,13 @@ public sealed partial class StartupPage : Page
 
         RefreshStatus();
 
-        // What would help changes as the other tabs are used, so coming back re-reads it.
-        if (tab == "SpeedCheck" && IsLoaded)
+        // Each tab is read when it comes to the front, the first time and every time after: what
+        // would help changes as the other tabs are used, and Windows may have changed meanwhile.
+        // The rows already on screen stay until the new ones replace them. Before Loaded, the
+        // page's own Loaded handler reads the tab instead.
+        if (IsLoaded)
         {
-            await RunAsync(() => SpeedCheck.LoadAsync(CancellationToken.None), "Refreshing Speed check failed.");
+            await LoadTabAsync(tab);
         }
     }
 

@@ -20,7 +20,12 @@ public sealed record InstalledAppDisplay(
 {
     public string Id => App.Id;
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Name;
+
     public bool IsStoreApp => App.Source == AppSource.Store;
+
+    public bool CameWithWindows => PreinstalledApps.IsPreinstalled(App);
 
     /// <summary>Sort key for "largest first"; apps that don't report a size sort last.</summary>
     public long SizeBytes => App.EstimatedBytes ?? 0;

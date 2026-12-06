@@ -28,6 +28,9 @@ public sealed partial class StartupItemDisplay : ObservableObject
 
     public string Name => Item.Name;
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Name;
+
     /// <summary>Publisher where Windows recorded one, otherwise the command being run — enough for
     /// someone to recognize what a cryptic entry actually is.</summary>
     public string Subtitle => Item.Publisher ?? Item.Command ?? string.Empty;

@@ -34,8 +34,27 @@ public sealed partial class HomePage : Page
     private void ScanThisPc_Click(object sender, RoutedEventArgs e) =>
         Frame.Navigate(typeof(CleanupPage));
 
-    // The only next action Home currently offers is a low-disk nudge, so this goes straight to
-    // Files rather than dispatching on a target the view model would have to name.
-    private void NextAction_Click(object sender, RoutedEventArgs e) =>
-        Frame.Navigate(typeof(FilesPage));
+    // Each check names the section that acts on it; the view model decides which, this only navigates.
+    private void CheckAction_Click(object sender, RoutedEventArgs e)
+    {
+        object? target = ((FrameworkElement)sender).Tag;
+        if (ViewModel.OpenWindowsPage(target as string))
+        {
+            return;
+        }
+
+        Type? page = target switch
+        {
+            "Files" => typeof(FilesPage),
+            "Cleanup" => typeof(CleanupPage),
+            "Startup" => typeof(StartupPage),
+            "Drivers" => typeof(DriversPage),
+            _ => null,
+        };
+
+        if (page is not null)
+        {
+            Frame.Navigate(page);
+        }
+    }
 }
