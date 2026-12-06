@@ -147,6 +147,7 @@ public partial class App : Application
         services.AddTransient<ILaunchHistory, UserAssistLaunchHistory>();
         services.AddSingleton<IWindowsUiLauncher, WindowsUiLauncher>();
         services.AddSingleton<IMachineHealthReader, MachineHealthReader>();
+        services.AddSingleton<IStorageSenseSettings, StorageSenseSettings>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
         services.AddSingleton<DriverUpdateStatus>();
 
@@ -156,6 +157,7 @@ public partial class App : Application
         // View models are transient: a fresh instance per navigation.
         services.AddTransient<HomeViewModel>();
         services.AddTransient<CleanupViewModel>();
+        services.AddTransient<StorageSenseViewModel>();
         services.AddTransient<FilesViewModel>();
         services.AddTransient<AppsViewModel>();
         services.AddTransient<SpeedCheckViewModel>();

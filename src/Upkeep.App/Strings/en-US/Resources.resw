@@ -1556,4 +1556,31 @@
   <data name="MilestoneSixMonthsDetail">
     <value>Six months in a row.</value>
   </data>
+  <data name="CleanupStorageSenseLabel.Text">
+    <value>Storage Sense</value>
+  </data>
+  <data name="CleanupStorageSenseOff">
+    <value>Off. Turn it on and Windows clears temporary files and the Recycle Bin on its own.</value>
+  </data>
+  <data name="CleanupStorageSenseDaily">
+    <value>On. Windows cleans up every day.</value>
+  </data>
+  <data name="CleanupStorageSenseWeekly">
+    <value>On. Windows cleans up every week.</value>
+  </data>
+  <data name="CleanupStorageSenseMonthly">
+    <value>On. Windows cleans up every month.</value>
+  </data>
+  <data name="CleanupStorageSenseLowSpace">
+    <value>On. Windows cleans up when disk space runs low.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOn">
+    <value>On, set by your organization.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOff">
+    <value>Off, set by your organization.</value>
+  </data>
+  <data name="CleanupStorageSenseRefused">
+    <value>Windows didn't change Storage Sense. The log has the details.</value>
+  </data>
 </root>

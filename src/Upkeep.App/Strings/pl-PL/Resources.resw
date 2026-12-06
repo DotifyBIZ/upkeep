@@ -1556,4 +1556,31 @@
   <data name="MilestoneSixMonthsDetail">
     <value>Sześć miesięcy z rzędu.</value>
   </data>
+  <data name="CleanupStorageSenseLabel.Text">
+    <value>Czujnik pamięci</value>
+  </data>
+  <data name="CleanupStorageSenseOff">
+    <value>Wyłączony. Po włączeniu Windows sam usuwa pliki tymczasowe i opróżnia Kosz.</value>
+  </data>
+  <data name="CleanupStorageSenseDaily">
+    <value>Włączony. Windows sprząta codziennie.</value>
+  </data>
+  <data name="CleanupStorageSenseWeekly">
+    <value>Włączony. Windows sprząta co tydzień.</value>
+  </data>
+  <data name="CleanupStorageSenseMonthly">
+    <value>Włączony. Windows sprząta co miesiąc.</value>
+  </data>
+  <data name="CleanupStorageSenseLowSpace">
+    <value>Włączony. Windows sprząta, gdy brakuje miejsca na dysku.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOn">
+    <value>Włączony przez Twoją organizację.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOff">
+    <value>Wyłączony przez Twoją organizację.</value>
+  </data>
+  <data name="CleanupStorageSenseRefused">
+    <value>Windows nie zmienił ustawienia Czujnika pamięci. Szczegóły są w dzienniku.</value>
+  </data>
 </root>

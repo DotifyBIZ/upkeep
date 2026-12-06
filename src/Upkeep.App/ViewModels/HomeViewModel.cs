@@ -400,7 +400,11 @@ public sealed partial class HomeViewModel : ObservableObject
             return Check("HomeCheckCleanup", _localization.GetString("HomeCheckNotCheckedDetail"), HealthStatus.NotChecked);
         }
 
-        var last = sessions.FirstOrDefault(session => session.Kind == SessionKind.Cleanup && session.CompletedAt is not null);
+        // Switching Storage Sense is journaled as a Cleanup session too, but it cleaned nothing.
+        var last = sessions.FirstOrDefault(session =>
+            session.Kind == SessionKind.Cleanup
+            && session.CompletedAt is not null
+            && !session.Entries.Any(entry => entry is SystemSettingChangedEntry));
         if (last?.CompletedAt is not DateTimeOffset completedAt)
         {
             return Check("HomeCheckCleanup", _localization.GetString("HomeCheckNeverCleaned"), HealthStatus.Attention, "HomeActionCleanUp", "Cleanup");

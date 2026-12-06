@@ -234,6 +234,19 @@ public class HomeViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task CleanupCheck_OnlyAStorageSenseSwitch_CountsAsNone()
+    {
+        // Switching Storage Sense is journaled under Cleanup so History groups it there; it cleaned nothing.
+        var manifest = await _journal.StartAsync(SessionKind.Cleanup);
+        manifest = await _journal.AppendAsync(manifest, new SystemSettingChangedEntry("storage-sense", "False", "True") { Completed = true });
+        await _journal.SaveAsync(manifest with { CompletedAt = Now.AddDays(-1) });
+
+        var cleanup = CheckNamed(await LoadedAsync(), "HomeCheckCleanup");
+
+        Assert.Equal("HomeCheckNeverCleaned", cleanup.Detail);
+    }
+
+    [Fact]
     public async Task StartupCheck_NotMeasuredThisRun_SaysSoAndNeverPrompts()
     {
         await WriteCompletedCleanupAsync(Now.AddDays(-2));

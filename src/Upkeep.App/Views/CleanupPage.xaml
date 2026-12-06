@@ -209,6 +209,33 @@
                             </ListView>
                         </StackPanel>
                     </Expander>
+
+                    <!--  Windows own automatic cleanup. Upkeep only switches it; the switch is journaled.  -->
+                    <Border Style="{StaticResource DotifyCardStyle}">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="2">
+                                <TextBlock x:Name="StorageSenseLabel" x:Uid="CleanupStorageSenseLabel" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind StorageSense.Detail, Mode=OneWay}" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                                <TextBlock
+                                    Text="{x:Bind StorageSense.StatusMessage, Mode=OneWay}"
+                                    Style="{StaticResource DotifyHintTextStyle}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                OnContent=""
+                                OffContent=""
+                                AutomationProperties.LabeledBy="{Binding ElementName=StorageSenseLabel}"
+                                IsOn="{x:Bind StorageSense.IsEnabled, Mode=OneWay}"
+                                Visibility="{x:Bind StorageSense.IsSwitchVisible, Mode=OneWay}"
+                                Toggled="StorageSense_Toggled"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
 

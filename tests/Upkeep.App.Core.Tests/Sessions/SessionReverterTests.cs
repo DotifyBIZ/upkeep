@@ -7,6 +7,7 @@ using Upkeep.App.Core.Quarantine;
 using Upkeep.App.Core.Services;
 using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Startup;
+using Upkeep.App.Core.Storage;
 using Upkeep.App.Core.Updates;
 using Upkeep.App.Core.Tests.Fakes;
 
@@ -62,6 +63,7 @@ public class SessionReverterTests : IDisposable
         _performance,
         _powerMode,
         _backgroundApps,
+        new StorageSenseSettings(_registry),
         _journal,
         _logger,
         new FixedTimeProvider(Now));
@@ -117,6 +119,29 @@ public class SessionReverterTests : IDisposable
 
         Assert.Empty(_performance.Changes);
         Assert.Equal(1, outcome.SkippedCount);
+    }
+
+    [Theory]
+    [InlineData("False", 0)]
+    [InlineData("True", 1)]
+    public async Task RevertAsync_StorageSense_IsSwitchedBack(string previous, int expected)
+    {
+        var session = Session(new SystemSettingChangedEntry(StorageSenseSettingIds.Enabled, previous, "x") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.RevertedCount);
+        Assert.Equal(expected, _registry.GetInt32Value(RegistryHiveName.CurrentUser, StorageSenseSettings.PolicyKeyPath, StorageSenseSettings.EnabledValueName));
+    }
+
+    [Fact]
+    public async Task RevertAsync_StorageSenseWithAMangledValue_FailsRatherThanGuesses()
+    {
+        var session = Session(new SystemSettingChangedEntry(StorageSenseSettingIds.Enabled, "maybe", "True") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.FailedCount);
     }
 
     [Fact]
