@@ -63,7 +63,7 @@
                 Grid.Row="2"
                 Margin="0,24,0,0"
                 Padding="20,18"
-                CornerRadius="16"
+                CornerRadius="{StaticResource DotifyRadius}"
                 Background="{ThemeResource DotifyColorSuccessLightBrush}"
                 Visibility="{x:Bind ViewModel.IsHealthGood, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="16">
@@ -78,7 +78,7 @@
                 Grid.Row="2"
                 Margin="0,24,0,0"
                 Padding="20,18"
-                CornerRadius="16"
+                CornerRadius="{StaticResource DotifyRadius}"
                 Background="{ThemeResource DotifyColorWarningLightBrush}"
                 Visibility="{x:Bind ViewModel.IsHealthAttention, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="16">
@@ -126,7 +126,7 @@
                             <Border Style="{StaticResource DotifyCardStyle}" Padding="20">
                                 <StackPanel Spacing="10">
                                     <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextBase}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
-                                    <ProgressBar Value="{x:Bind UsedFraction}" Maximum="1" Height="6" CornerRadius="3" Foreground="{ThemeResource DotifyColorSecondaryBrush}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" />
+                                    <ProgressBar Value="{x:Bind UsedFraction}" Maximum="1" Height="6" CornerRadius="{StaticResource DotifyRadiusFull}" Foreground="{ThemeResource DotifyColorSecondaryBrush}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" />
                                     <TextBlock Text="{x:Bind SpaceSummary}" Style="{StaticResource DotifyHintTextStyle}" />
                                 </StackPanel>
                             </Border>

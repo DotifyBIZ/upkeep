@@ -135,8 +135,8 @@
                             <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
                                 <TextBlock
                                     Text="{x:Bind ViewModel.LogLines, Mode=OneWay}"
-                                    FontFamily="Consolas"
-                                    FontSize="12"
+                                    Style="{StaticResource DotifyCodeTextStyle}"
+                                    FontSize="{StaticResource DotifyTextXs}"
                                     IsTextSelectionEnabled="True" />
                             </ScrollViewer>
                         </Expander>

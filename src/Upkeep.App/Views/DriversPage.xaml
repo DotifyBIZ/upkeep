@@ -83,7 +83,7 @@
                                                 Grid.Column="1"
                                                 Text="{x:Bind VersionDisplay}"
                                                 Style="{StaticResource DotifyBodySmTextStyle}"
-                                                FontSize="13"
+                                                FontSize="{StaticResource DotifyTextXs}"
                                                 Width="220"
                                                 VerticalAlignment="Center"
                                                 TextTrimming="CharacterEllipsis" />

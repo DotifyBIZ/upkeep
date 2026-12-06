@@ -165,7 +165,7 @@
                 <Border
                     Width="52"
                     Height="52"
-                    CornerRadius="12"
+                    CornerRadius="{StaticResource DotifyRadius}"
                     Background="{ThemeResource DotifyColorPrimaryLightBrush}"
                     HorizontalAlignment="Left">
                     <FontIcon
@@ -177,7 +177,7 @@
                 <TextBlock
                     Text="{x:Bind WelcomeViewModel.Current.Title, Mode=OneWay}"
                     Style="{StaticResource DotifyPageTitleTextStyle}"
-                    FontSize="18"
+                    FontSize="{StaticResource DotifyTextLg}"
                     TextWrapping="Wrap" />
 
                 <TextBlock

@@ -39,7 +39,7 @@
                     Grid.Column="2"
                     Visibility="{x:Bind IsIrreversible}"
                     Background="{ThemeResource DotifyColorWarningLightBrush}"
-                    CornerRadius="10"
+                    CornerRadius="{StaticResource DotifyRadiusFull}"
                     Padding="8,2"
                     VerticalAlignment="Center">
                     <TextBlock x:Uid="CommonCannotBeUndoneTagText" FontSize="{StaticResource DotifyTextXs}" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />

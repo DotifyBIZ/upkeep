@@ -60,7 +60,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="x:String">
-                                        <Border Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="14" Padding="10,4" Height="28">
+                                        <Border Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="{StaticResource DotifyRadiusFull}" Padding="10,4" Height="28">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <TextBlock Text="{x:Bind}" FontSize="{StaticResource DotifyTextSm}" VerticalAlignment="Center" />
                                                 <Button
@@ -149,7 +149,7 @@
                                                             Grid.Column="3"
                                                             Visibility="{x:Bind IsKeeper}"
                                                             Background="{ThemeResource DotifyColorSuccessLightBrush}"
-                                                            CornerRadius="10"
+                                                            CornerRadius="{StaticResource DotifyRadiusFull}"
                                                             Padding="8,2"
                                                             HorizontalAlignment="Left"
                                                             VerticalAlignment="Center">
@@ -270,7 +270,7 @@
                                                     <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource DotifyBodySmTextStyle}" TextTrimming="CharacterEllipsis" />
                                                     <TextBlock Grid.Column="1" Text="{x:Bind SizeDisplay}" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" />
                                                 </Grid>
-                                                <ProgressBar Value="{x:Bind Share}" Maximum="1" Height="4" CornerRadius="2" Foreground="{ThemeResource DotifyColorSecondaryBrush}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" />
+                                                <ProgressBar Value="{x:Bind Share}" Maximum="1" Height="4" CornerRadius="{StaticResource DotifyRadiusFull}" Foreground="{ThemeResource DotifyColorSecondaryBrush}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

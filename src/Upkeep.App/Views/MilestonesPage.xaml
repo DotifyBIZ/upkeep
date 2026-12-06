@@ -115,7 +115,7 @@
                                     <Grid>
                                         <!--  Reached: navy fill and a tick. Not yet: an outlined star and how close. Not a lock:
                                               in this app a lock only ever means "Upkeep won't change this" (design-tokens.md).  -->
-                                        <Border Background="{ThemeResource DotifyColorSecondaryLightBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14" Visibility="{x:Bind Achieved}" VerticalAlignment="Stretch">
+                                        <Border Background="{ThemeResource DotifyColorSecondaryLightBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="1" CornerRadius="{StaticResource DotifyRadius}" Padding="14" Visibility="{x:Bind Achieved}" VerticalAlignment="Stretch">
                                             <StackPanel Spacing="6">
                                                 <Grid Width="36" Height="36" HorizontalAlignment="Left">
                                                     <Ellipse Fill="{ThemeResource DotifyColorSecondaryBrush}" />
@@ -125,7 +125,7 @@
                                                 <TextBlock Text="{x:Bind Detail}" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                             </StackPanel>
                                         </Border>
-                                        <Border Background="{ThemeResource DotifyColorSurfaceRaisedBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14" Visibility="{x:Bind IsLocked}">
+                                        <Border Background="{ThemeResource DotifyColorSurfaceRaisedBrush}" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="1" CornerRadius="{StaticResource DotifyRadius}" Padding="14" Visibility="{x:Bind IsLocked}">
                                             <StackPanel Spacing="6">
                                                 <Grid Width="36" Height="36" HorizontalAlignment="Left">
                                                     <Ellipse Stroke="{ThemeResource DotifyColorBorderBrush}" StrokeThickness="2" />
