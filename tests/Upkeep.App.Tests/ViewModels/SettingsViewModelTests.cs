@@ -1,13 +1,20 @@
 using CommunityToolkit.Mvvm.Messaging;
 using Upkeep.App.Core.Abstractions;
+using Upkeep.App.Core.Quarantine;
+using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Settings;
 using Upkeep.App.Tests.Fakes;
 using Upkeep.App.ViewModels;
 
 namespace Upkeep.App.Tests.ViewModels;
 
-public class SettingsViewModelTests
+public class SettingsViewModelTests : IDisposable
 {
+    private static readonly DateTimeOffset Now = new(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+
+    private readonly string _journalDirectory = Path.Combine(Path.GetTempPath(), $"upkeep-settings-vm-{Guid.NewGuid():N}");
+    private readonly SessionJournal _journal;
+
     private readonly FakeAppSettingsService _settings = new();
     private readonly FakeUpdateCheckService _updates = new();
     private readonly FakeQuarantineStore _quarantine = new();
@@ -15,8 +22,24 @@ public class SettingsViewModelTests
     private readonly FakeAppLogger _logger = new();
     private readonly WeakReferenceMessenger _messenger = new();
 
+    public SettingsViewModelTests() => _journal = new SessionJournal(_journalDirectory, new FixedTimeProvider(Now));
+
+    public void Dispose()
+    {
+        GC.SuppressFinalize(this);
+        _journal.Dispose();
+
+        try
+        {
+            Directory.Delete(_journalDirectory, recursive: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DirectoryNotFoundException)
+        {
+        }
+    }
+
     private SettingsViewModel CreateViewModel(string? productVersion = "1.2.3") =>
-        new(_settings, _updates, _quarantine, _launcher, new FakeLocalizationService(), _logger, _messenger, productVersion);
+        new(_settings, _updates, _quarantine, _journal, _launcher, new FakeLocalizationService(), _logger, _messenger, productVersion, new FixedTimeProvider(Now));
 
     private async Task<SettingsViewModel> LoadedAsync(string? productVersion = "1.2.3")
     {
@@ -296,5 +319,69 @@ public class SettingsViewModelTests
         await viewModel.LoadLogAsync(CancellationToken.None);
 
         Assert.Equal("SettingsLogEmpty", viewModel.LogLines);
+    }
+
+    [Fact]
+    public async Task LoadAsync_ListsExpiredQuarantineByTheSessionThatMovedIt()
+    {
+        var session = await _journal.StartAsync(SessionKind.Files);
+        _quarantine.Expired.Add(new QuarantinedSession(session.Id, Now.AddDays(-40), 2048));
+        _quarantine.Expired.Add(new QuarantinedSession("20250101-000000-gonegone", Now.AddDays(-60), 1024));
+
+        var viewModel = await LoadedAsync();
+
+        Assert.True(viewModel.HasExpiredQuarantine);
+        Assert.Equal(2, viewModel.ExpiredQuarantine.Count);
+        Assert.StartsWith("HistoryKind", viewModel.ExpiredQuarantine[0].Label, StringComparison.Ordinal);
+
+        // A session the journal no longer has is still named, by when it was quarantined.
+        Assert.StartsWith("SettingsQuarantineSessionFormat(", viewModel.ExpiredQuarantine[1].Label, StringComparison.Ordinal);
+        Assert.StartsWith("SettingsQuarantineExpiredFormat(2|30|", viewModel.ExpiredQuarantineSummary, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task LoadAsync_NothingExpired_ShowsNoList()
+    {
+        var viewModel = await LoadedAsync();
+
+        Assert.False(viewModel.HasExpiredQuarantine);
+        Assert.Null(viewModel.ExpiredQuarantineSummary);
+    }
+
+    [Fact]
+    public async Task DeleteExpiredAsync_DeletesExactlyWhatWasListed()
+    {
+        _quarantine.Expired.Add(new QuarantinedSession("20250101-000000-gonegone", Now.AddDays(-60), 1024));
+        var viewModel = await LoadedAsync();
+
+        // Something that expires after the list was shown is not part of what the person saw.
+        _quarantine.Expired.Add(new QuarantinedSession("20250102-000000-latelate", Now.AddDays(-31), 512));
+        await viewModel.DeleteExpiredAsync(CancellationToken.None);
+
+        Assert.Equal(["20250101-000000-gonegone"], _quarantine.PurgedSessions);
+        Assert.StartsWith("SettingsQuarantineEmptiedFormat(", viewModel.StatusMessage, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task DeleteExpiredAsync_NothingListed_DoesNothing()
+    {
+        var viewModel = await LoadedAsync();
+
+        await viewModel.DeleteExpiredAsync(CancellationToken.None);
+
+        Assert.Empty(_quarantine.PurgedSessions);
+        Assert.Null(viewModel.StatusMessage);
+    }
+
+    [Fact]
+    public async Task EmptyQuarantineNow_ClearsTheExpiredList()
+    {
+        _quarantine.Expired.Add(new QuarantinedSession("20250101-000000-gonegone", Now.AddDays(-60), 1024));
+        var viewModel = await LoadedAsync();
+
+        viewModel.EmptyQuarantineNow();
+
+        Assert.False(viewModel.HasExpiredQuarantine);
+        Assert.Empty(viewModel.ExpiredQuarantine);
     }
 }

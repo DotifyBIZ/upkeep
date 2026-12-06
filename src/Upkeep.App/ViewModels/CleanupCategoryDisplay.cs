@@ -26,6 +26,9 @@ public sealed partial class CleanupCategoryDisplay : ObservableObject
 
     public string Name { get; }
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => Name;
+
     public string Description { get; }
 
     /// <summary>Formatted size, or a phrase when only Windows knows it (component store cleanup).</summary>

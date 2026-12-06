@@ -7,7 +7,8 @@ namespace Upkeep.App.Core.Performance;
 /// <summary>One start of Windows, as Windows itself timed it.</summary>
 /// <param name="At">When Windows logged it.</param>
 /// <param name="Duration">From Windows starting to load until the desktop had settled.</param>
-public sealed record BootRecord(DateTimeOffset At, TimeSpan Duration);
+/// <param name="IsDegraded">Whether Windows itself rated this start slower than usual.</param>
+public sealed record BootRecord(DateTimeOffset At, TimeSpan Duration, bool IsDegraded = false);
 
 /// <summary>An app Windows says made one start slower than usual.</summary>
 /// <param name="At">When Windows logged it.</param>
@@ -41,6 +42,7 @@ public static class BootPerformanceParser
 
     // Zero-based property indexes; the provider's messages number them from one (%6, %3, ...).
     private const int BootTimeIndex = 5;
+    private const int BootIsDegradationIndex = 25;
     private const int AppFileNameIndex = 2;
     private const int AppFriendlyNameIndex = 4;
     private const int AppTotalTimeIndex = 7;
@@ -53,8 +55,11 @@ public static class BootPerformanceParser
     {
         ArgumentNullException.ThrowIfNull(properties);
 
+        // A missing or unreadable flag means "not rated slow": Windows' own verdict or nothing.
+        bool isDegraded = properties.Count > BootIsDegradationIndex && properties[BootIsDegradationIndex] is true;
+
         return TryMilliseconds(properties, BootTimeIndex, out TimeSpan duration) && duration > TimeSpan.Zero
-            ? new BootRecord(at, duration)
+            ? new BootRecord(at, duration, isDegraded)
             : null;
     }
 

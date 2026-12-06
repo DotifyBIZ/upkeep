@@ -3,10 +3,12 @@ using Upkeep.App.Core.Elevation;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Performance;
 using Upkeep.App.Core.Platform;
+using Upkeep.App.Core.Privacy;
 using Upkeep.App.Core.Quarantine;
 using Upkeep.App.Core.Services;
 using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Startup;
+using Upkeep.App.Core.Storage;
 using Upkeep.App.Core.Updates;
 using Upkeep.App.Core.Tests.Fakes;
 
@@ -62,6 +64,8 @@ public class SessionReverterTests : IDisposable
         _performance,
         _powerMode,
         _backgroundApps,
+        new StorageSenseSettings(_registry),
+        new PrivacySettings(_registry),
         _journal,
         _logger,
         new FixedTimeProvider(Now));
@@ -117,6 +121,125 @@ public class SessionReverterTests : IDisposable
 
         Assert.Empty(_performance.Changes);
         Assert.Equal(1, outcome.SkippedCount);
+    }
+
+    [Theory]
+    [InlineData("False", 0)]
+    [InlineData("True", 1)]
+    public async Task RevertAsync_StorageSense_IsSwitchedBack(string previous, int expected)
+    {
+        var session = Session(new SystemSettingChangedEntry(StorageSenseSettingIds.Enabled, previous, "x") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.RevertedCount);
+        Assert.Equal(expected, _registry.GetInt32Value(RegistryHiveName.CurrentUser, StorageSenseSettings.PolicyKeyPath, StorageSenseSettings.EnabledValueName));
+    }
+
+    [Fact]
+    public async Task RevertAsync_StorageSenseWithAMangledValue_FailsRatherThanGuesses()
+    {
+        var session = Session(new SystemSettingChangedEntry(StorageSenseSettingIds.Enabled, "maybe", "True") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.FailedCount);
+    }
+
+    [Fact]
+    public async Task RevertAsync_PrivacySwitch_IsSwitchedBack()
+    {
+        var known = PrivacySettings.Switches.Single(item => item.Id == PrivacySettings.AdvertisingId);
+        var session = Session(new SystemSettingChangedEntry(PrivacySettings.AdvertisingId, "True", "False") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.RevertedCount);
+        Assert.Equal(1, _registry.GetInt32Value(RegistryHiveName.CurrentUser, known.KeyPath, known.ValueNames[0]));
+    }
+
+    [Fact]
+    public async Task RevertAsync_UnknownPrivacyId_FailsRatherThanGuesses()
+    {
+        var session = Session(new SystemSettingChangedEntry("privacy-made-up", "True", "False") { Completed = true });
+
+        (_, var outcome) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(1, outcome.FailedCount);
+    }
+
+    [Fact]
+    public async Task RecentLists_ClearedThenReverted_ComeBackWhereTheyWere()
+    {
+        string recent = Path.Combine(_paths.RoamingAppData, "Microsoft", "Windows", "Recent");
+        string jumpLists = Path.Combine(recent, "AutomaticDestinations");
+        Directory.CreateDirectory(jumpLists);
+        string shortcut = Path.Combine(recent, "report.docx.lnk");
+        string jumpList = Path.Combine(jumpLists, "5f7b5f1e01b83767.automaticDestinations-ms");
+        string notOurs = Path.Combine(recent, "desktop.ini");
+        await File.WriteAllTextAsync(shortcut, "lnk");
+        await File.WriteAllTextAsync(jumpList, "jl");
+        await File.WriteAllTextAsync(notOurs, "ini");
+        _registry.AddValue(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey, "a", "notepad");
+        _registry.AddValue(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey, "MRUList", "a");
+
+        var cleaner = new RecentListCleaner(new QuarantineStore(_paths), _journal, _registry, _paths);
+        var counts = cleaner.Scan();
+        Assert.Equal(1, counts.Single(count => count.List == RecentList.RecentFiles).Count);
+        Assert.Equal(1, counts.Single(count => count.List == RecentList.RunHistory).Count);
+
+        var outcome = await cleaner.ClearAsync([RecentList.RecentFiles, RecentList.JumpLists, RecentList.RunHistory, RecentList.TypedPaths]);
+
+        Assert.Equal(3, outcome.ClearedCount);
+        Assert.Equal(0, outcome.FailedCount);
+        Assert.False(File.Exists(shortcut));
+        Assert.False(File.Exists(jumpList));
+        Assert.True(File.Exists(notOurs));
+        Assert.False(_registry.KeyExists(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey));
+
+        var session = Assert.Single(await _journal.ListAsync());
+        Assert.Equal(SessionKind.Privacy, session.Kind);
+        (_, var reverted) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(3, reverted.RevertedCount);
+        Assert.True(File.Exists(shortcut));
+        Assert.True(File.Exists(jumpList));
+        Assert.Equal("notepad", _registry.GetStringValue(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey, "a"));
+    }
+
+    [Fact]
+    public async Task RecentLists_OnlyTheChosenListsAreCleared()
+    {
+        string recent = Path.Combine(_paths.RoamingAppData, "Microsoft", "Windows", "Recent");
+        Directory.CreateDirectory(recent);
+        string shortcut = Path.Combine(recent, "a.lnk");
+        await File.WriteAllTextAsync(shortcut, "lnk");
+        _registry.AddValue(RegistryHiveName.CurrentUser, RecentListCleaner.TypedPathsKey, "url1", "Work");
+
+        var outcome = await new RecentListCleaner(new QuarantineStore(_paths), _journal, _registry, _paths).ClearAsync([RecentList.TypedPaths]);
+
+        Assert.Equal(1, outcome.ClearedCount);
+        Assert.True(File.Exists(shortcut));
+        Assert.False(_registry.KeyExists(RegistryHiveName.CurrentUser, RecentListCleaner.TypedPathsKey));
+    }
+
+    [Fact]
+    public async Task RecentLists_AFileHeldOpen_IsSkippedAndCounted()
+    {
+        string recent = Path.Combine(_paths.RoamingAppData, "Microsoft", "Windows", "Recent");
+        Directory.CreateDirectory(recent);
+        string shortcut = Path.Combine(recent, "held.lnk");
+        await File.WriteAllTextAsync(shortcut, "lnk");
+
+        RecentListClearOutcome outcome;
+        using (new FileStream(shortcut, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            outcome = await new RecentListCleaner(new QuarantineStore(_paths), _journal, _registry, _paths).ClearAsync([RecentList.RecentFiles]);
+        }
+
+        Assert.Equal(0, outcome.ClearedCount);
+        Assert.Equal(1, outcome.FailedCount);
+        Assert.True(File.Exists(shortcut));
     }
 
     [Fact]

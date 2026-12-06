@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
     <Grid Padding="32,24" RowSpacing="16">
@@ -36,8 +37,8 @@
                     Style="{StaticResource DotifyHintTextStyle}"
                     Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Sessions}">
-                    <ItemsControl.ItemTemplate>
+                <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.Sessions}">
+                    <ListView.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:HistorySessionDisplay">
                             <Border Style="{StaticResource DotifyCardStyle}" Margin="0,0,0,12">
                                 <Grid ColumnSpacing="16">
@@ -93,8 +94,8 @@
                                 </Grid>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ListView.ItemTemplate>
+                </ListView>
             </StackPanel>
         </ScrollViewer>
 

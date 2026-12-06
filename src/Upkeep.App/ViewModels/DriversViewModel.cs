@@ -28,6 +28,9 @@ public sealed partial class DriverDisplay : ObservableObject
 
     public string DeviceName => Driver.DeviceName;
 
+    /// <summary>What Narrator announces for the row; a list names its rows by their ToString.</summary>
+    public override string ToString() => DeviceName;
+
     /// <summary>Publisher where Windows recorded one — enough to recognize a cryptic device.</summary>
     public string Subtitle => Driver.Manufacturer ?? Driver.DeviceClass ?? string.Empty;
 
@@ -69,6 +72,7 @@ public sealed partial class DriversViewModel : ObservableObject
     private readonly IRegistryProbe _registry;
     private readonly ILocalizationService _localization;
     private readonly ISessionJournal _journal;
+    private readonly DriverUpdateStatus _updateStatus;
     private readonly IAppLogger _logger;
     private readonly TimeProvider _timeProvider;
 
@@ -85,6 +89,7 @@ public sealed partial class DriversViewModel : ObservableObject
         IRegistryProbe registry,
         WindowsEditionInfo edition,
         ISessionJournal journal,
+        DriverUpdateStatus updateStatus,
         ILocalizationService localization,
         IAppLogger logger,
         TimeProvider? timeProvider = null)
@@ -96,6 +101,7 @@ public sealed partial class DriversViewModel : ObservableObject
         _launcher = launcher;
         _registry = registry;
         _journal = journal;
+        _updateStatus = updateStatus;
         _localization = localization;
         _logger = logger;
         _timeProvider = timeProvider ?? TimeProvider.System;
@@ -217,6 +223,7 @@ public sealed partial class DriversViewModel : ObservableObject
                 display.HasUpdate = DriverCatalog.HasUpdate(display.Driver, search.Updates);
             }
 
+            _updateStatus.Record(search.Updates.Count, _timeProvider.GetUtcNow());
             SearchSummary = _localization.GetString("DriversSearchedFormat", search.Updates.Count);
             StatusMessage = null;
         }

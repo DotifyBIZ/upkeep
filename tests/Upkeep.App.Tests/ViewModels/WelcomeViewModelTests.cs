@@ -129,10 +129,14 @@ public class WelcomeViewModelTests
         bool asked = false;
         messenger.Register<ShowWelcomeMessage>(recipient, (_, _) => asked = true);
 
+        // Never written to: replaying the tour reads no history.
+        using var journal = new Upkeep.App.Core.Sessions.SessionJournal(Path.Combine(Path.GetTempPath(), $"upkeep-welcome-{Guid.NewGuid():N}"));
+
         new SettingsViewModel(
             _settings,
             new FakeUpdateCheckService(),
             new FakeQuarantineStore(),
+            journal,
             new FakeWindowsUiLauncher(),
             new FakeLocalizationService(),
             new FakeAppLogger(),

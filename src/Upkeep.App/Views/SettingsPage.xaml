@@ -5,7 +5,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:Upkeep.App.ViewModels"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
     <Grid Padding="32,24" RowSpacing="16">
@@ -33,9 +35,10 @@
                 <!--  Language  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="8">
-                        <TextBlock x:Uid="SettingsLanguageHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <TextBlock x:Name="LanguageLabel" x:Uid="SettingsLanguageHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
                         <ComboBox
                             x:Name="LanguageBox"
+                            AutomationProperties.LabeledBy="{Binding ElementName=LanguageLabel}"
                             MinWidth="280"
                             DisplayMemberPath="Label"
                             ItemsSource="{x:Bind ViewModel.Languages}"
@@ -56,13 +59,14 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Spacing="2">
-                                <TextBlock x:Uid="SettingsUpdatesLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                <TextBlock x:Name="UpdatesLabel" x:Uid="SettingsUpdatesLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
                                 <TextBlock x:Uid="SettingsUpdatesNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                             </StackPanel>
                             <ToggleSwitch
                                 Grid.Column="1"
                                 OnContent=""
                                 OffContent=""
+                                AutomationProperties.LabeledBy="{Binding ElementName=UpdatesLabel}"
                                 IsOn="{x:Bind ViewModel.CheckForUpdatesEnabled, Mode=TwoWay}"
                                 Toggled="Updates_Toggled"
                                 VerticalAlignment="Center" />
@@ -81,6 +85,29 @@
                     </StackPanel>
                 </Border>
 
+                <!--  Monthly reminder (ADR-0012)  -->
+                <Border Style="{StaticResource DotifyCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Name="ReminderLabel" x:Uid="SettingsReminderLabel" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                            <TextBlock x:Uid="SettingsReminderNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Reminder.StatusMessage, Mode=OneWay}" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            Grid.Column="1"
+                            OnContent=""
+                            OffContent=""
+                            AutomationProperties.LabeledBy="{Binding ElementName=ReminderLabel}"
+                            IsOn="{x:Bind Reminder.IsEnabled, Mode=OneWay}"
+                            Toggled="Reminder_Toggled"
+                            VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
                 <!--  Quarantine  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="12">
@@ -93,15 +120,37 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock x:Uid="SettingsRetentionLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="RetentionLabel" x:Uid="SettingsRetentionLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                             <NumberBox
                                 x:Name="RetentionBox"
+                                AutomationProperties.LabeledBy="{Binding ElementName=RetentionLabel}"
                                 Minimum="1"
                                 Maximum="90"
                                 SpinButtonPlacementMode="Compact"
                                 Value="{x:Bind ViewModel.RetentionDays, Mode=TwoWay}"
                                 ValueChanged="Retention_ValueChanged"
                                 Width="140" />
+                        </StackPanel>
+
+                        <!--  The preview: what has outlived retention, listed before anything can delete it.  -->
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasExpiredQuarantine, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.ExpiredQuarantineSummary, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.ExpiredQuarantine}">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="viewmodels:ExpiredQuarantineDisplay">
+                                        <Grid ColumnSpacing="12" Padding="0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind Label}" Style="{StaticResource DotifyBodySmTextStyle}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{x:Bind SizeDisplay}" Style="{StaticResource DotifyHintTextStyle}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <TextBlock x:Uid="SettingsQuarantineExpiredWarning" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                            <Button x:Uid="SettingsQuarantineDeleteExpired" HorizontalAlignment="Left" Click="DeleteExpired_Click" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -132,8 +181,8 @@
                             <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
                                 <TextBlock
                                     Text="{x:Bind ViewModel.LogLines, Mode=OneWay}"
-                                    FontFamily="Consolas"
-                                    FontSize="12"
+                                    Style="{StaticResource DotifyCodeTextStyle}"
+                                    FontSize="{StaticResource DotifyTextXs}"
                                     IsTextSelectionEnabled="True" />
                             </ScrollViewer>
                         </Expander>

@@ -8,6 +8,7 @@ public enum SessionKind
     Apps,
     Startup,
     Drivers,
+    Privacy,
 }
 
 /// <summary>

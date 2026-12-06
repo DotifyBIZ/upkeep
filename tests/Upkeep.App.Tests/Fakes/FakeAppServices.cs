@@ -2,6 +2,7 @@ using Upkeep.App.Core.Abstractions;
 using Upkeep.App.Core.Cleanup;
 using Upkeep.App.Core.Drivers;
 using Upkeep.App.Core.Elevation;
+using Upkeep.App.Core.Health;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Platform;
 using Upkeep.App.Core.Storage;
@@ -223,7 +224,10 @@ public sealed class FakeRegistryReader : IRegistryProbe
     public int? GetInt32Value(RegistryHiveName hive, string keyPath, string valueName) =>
         Integers.TryGetValue((keyPath, valueName), out int value) ? value : null;
 
-    public bool KeyExists(RegistryHiveName hive, string keyPath) => false;
+    /// <summary>Keys that exist, by path; any hive.</summary>
+    public HashSet<string> Keys { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public bool KeyExists(RegistryHiveName hive, string keyPath) => Keys.Contains(keyPath);
 
     public IReadOnlyList<string> GetSubKeyNames(RegistryHiveName hive, string keyPath) => [];
 
@@ -270,4 +274,22 @@ public sealed class FakeDriveScanner : IDriveScanner
     public IReadOnlyList<DriveSnapshot> GetFixedDrives() => Drives;
 
     public long? GetFreeBytes(string path) => FreeBytes;
+}
+
+/// <summary>Reports whatever disk, security and battery state the test set; healthy by default.</summary>
+public sealed class FakeMachineHealthReader : IMachineHealthReader
+{
+    public List<DiskHealthReading> Disks { get; } = [new("Test SSD", DiskHealth.Healthy)];
+
+    public SecurityState Security { get; set; } = new(AntivirusOn: true, AntivirusUpToDate: true, FirewallOn: true);
+
+    /// <summary>Null is a PC without a battery.</summary>
+    public BatteryHealth? Battery { get; set; }
+
+    public Task<IReadOnlyList<DiskHealthReading>> ReadDisksAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<DiskHealthReading>>(Disks);
+
+    public Task<SecurityState> ReadSecurityAsync(CancellationToken cancellationToken = default) => Task.FromResult(Security);
+
+    public Task<BatteryHealth?> ReadBatteryAsync(CancellationToken cancellationToken = default) => Task.FromResult(Battery);
 }

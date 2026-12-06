@@ -7,7 +7,39 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
+
+    <Page.Resources>
+        <DataTemplate x:Key="HealthCheckRowTemplate" x:DataType="viewmodels:HealthCheckDisplay">
+            <Grid ColumnSpacing="16" Padding="0,12" MinHeight="56" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DotifyColorBorderBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <FontIcon Grid.Column="0" Glyph="&#xE73E;" FontSize="16" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsGood}" />
+                <FontIcon Grid.Column="0" Glyph="&#xE7BA;" FontSize="16" Foreground="{ThemeResource DotifyColorWarningTextBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsAttention}" />
+                <FontIcon Grid.Column="0" Glyph="&#xE9CE;" FontSize="16" Foreground="{ThemeResource DotifyColorOnSurfaceMutedBrush}" VerticalAlignment="Center" Visibility="{x:Bind IsNotChecked}" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="2" Text="{x:Bind Detail}" Style="{StaticResource DotifyBodySmTextStyle}" Foreground="{ThemeResource DotifyColorOnSurfaceMutedBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <Grid Grid.Column="3" VerticalAlignment="Center">
+                    <Border Background="{ThemeResource DotifyColorSuccessLightBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsGood}">
+                        <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" />
+                    </Border>
+                    <Border Background="{ThemeResource DotifyColorWarningLightBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsAttention}">
+                        <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
+                    </Border>
+                    <Border Background="{ThemeResource DotifyColorSurfaceInsetBrush}" CornerRadius="10" Padding="10,2" Visibility="{x:Bind IsNotChecked}">
+                        <TextBlock Text="{x:Bind StatusLabel}" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
+                    </Border>
+                </Grid>
+                <Button Grid.Column="4" MinWidth="140" HorizontalAlignment="Right" VerticalAlignment="Center" Content="{x:Bind ActionLabel}" Tag="{x:Bind ActionTarget}" Visibility="{x:Bind HasAction}" Click="CheckAction_Click" />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
 
     <!--  HorizontalScrollBarVisibility must be explicit: without it a ScrollViewer can measure its
           content at unconstrained width, which sizes this page's "*" column past the real
@@ -15,7 +47,6 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
         <Grid Padding="32,24" RowSpacing="0">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -45,85 +76,90 @@
                     <TextBlock x:Uid="HomeSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" Margin="0,4,0,0" MaxWidth="520" HorizontalAlignment="Left" />
                 </StackPanel>
 
-                <Button
+                <Button AutomationProperties.LabeledBy="{Binding ElementName=HomeScanLabel}"
                     Grid.Column="1"
                     VerticalAlignment="Top"
                     Style="{StaticResource DotifyPrimaryButtonStyle}"
                     Click="ScanThisPc_Click">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE721;" FontSize="14" />
-                        <TextBlock x:Uid="HomeScanButtonLabel" FontWeight="SemiBold" />
+                        <TextBlock x:Name="HomeScanLabel" x:Uid="HomeScanButtonLabel" FontWeight="SemiBold" />
                     </StackPanel>
                 </Button>
             </Grid>
 
-            <!--  Health status: last completed cleanup only, read from the journal already on disk
-                  — never a fresh scan, so this costs Home nothing extra to show.  -->
+            <!--  Five checks, read from what is already on this PC: never a scan, never a prompt
+                  (HomeViewModel). The bar repeats the headline, so screen readers skip it.  -->
             <Border
                 Grid.Row="2"
                 Margin="0,24,0,0"
-                Padding="20,18"
-                CornerRadius="16"
-                Background="{ThemeResource DotifyColorSuccessLightBrush}"
-                Visibility="{x:Bind ViewModel.IsHealthGood, Mode=OneWay}">
-                <StackPanel Orientation="Horizontal" Spacing="16">
-                    <FontIcon Glyph="&#xE73E;" FontSize="18" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" VerticalAlignment="Top" />
-                    <StackPanel Spacing="2">
-                        <TextBlock Text="{x:Bind ViewModel.HealthHeadline, Mode=OneWay}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorSuccessTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.HealthDetail, Mode=OneWay}" Style="{StaticResource DotifyHintTextStyle}" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
-                    </StackPanel>
+                Style="{StaticResource DotifyCardStyle}"
+                Visibility="{x:Bind ViewModel.HasChecks, Mode=OneWay}">
+                <StackPanel Spacing="16">
+                    <Grid ColumnSpacing="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="{x:Bind ViewModel.ScoreHeadline, Mode=OneWay}" FontSize="{StaticResource DotifyText2xl}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
+                            <TextBlock x:Uid="HomeChecksNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ItemsRepeater Grid.Column="1" VerticalAlignment="Center" ItemsSource="{x:Bind ViewModel.Checks}" AutomationProperties.AccessibilityView="Raw">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Horizontal" Spacing="4" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:HealthCheckDisplay">
+                                    <Grid Width="28" Height="8">
+                                        <Border CornerRadius="4" Background="{ThemeResource DotifyColorSuccessTextBrush}" Visibility="{x:Bind IsGood}" />
+                                        <Border CornerRadius="4" Background="{ThemeResource DotifyColorWarningTextBrush}" Visibility="{x:Bind IsAttention}" />
+                                        <Border CornerRadius="4" Background="{ThemeResource DotifyColorBorderStrongBrush}" Visibility="{x:Bind IsNotChecked}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </Grid>
+
+                    <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.OpenChecks}" ItemTemplate="{StaticResource HealthCheckRowTemplate}" />
+
+                    <!--  The good ones fold away: problems are what the first screen is for.  -->
+                    <HyperlinkButton
+                        Padding="0,4"
+                        Content="{x:Bind ViewModel.GoodChecksToggleLabel, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.ToggleGoodChecksCommand}"
+                        Visibility="{x:Bind ViewModel.HasGoodChecks, Mode=OneWay}" />
+                    <ListView
+                        Style="{StaticResource UpkeepRowListStyle}"
+                        ItemsSource="{x:Bind ViewModel.GoodChecks}"
+                        ItemTemplate="{StaticResource HealthCheckRowTemplate}"
+                        Visibility="{x:Bind ViewModel.IsGoodChecksVisible, Mode=OneWay}" />
                 </StackPanel>
             </Border>
+
+            <!--  First run: nothing has happened here yet, so there is no score to give.  -->
             <Border
                 Grid.Row="2"
                 Margin="0,24,0,0"
-                Padding="20,18"
-                CornerRadius="16"
-                Background="{ThemeResource DotifyColorWarningLightBrush}"
-                Visibility="{x:Bind ViewModel.IsHealthAttention, Mode=OneWay}">
-                <StackPanel Orientation="Horizontal" Spacing="16">
-                    <FontIcon Glyph="&#xE7BA;" FontSize="18" Foreground="{ThemeResource DotifyColorWarningTextBrush}" VerticalAlignment="Top" />
-                    <StackPanel Spacing="2">
-                        <TextBlock Text="{x:Bind ViewModel.HealthHeadline, Mode=OneWay}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
-                        <TextBlock Text="{x:Bind ViewModel.HealthDetail, Mode=OneWay}" Style="{StaticResource DotifyHintTextStyle}" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
-                    </StackPanel>
+                Style="{StaticResource DotifyCardStyle}"
+                Visibility="{x:Bind ViewModel.IsFirstRun, Mode=OneWay}">
+                <StackPanel Spacing="6">
+                    <TextBlock x:Uid="HomeFirstRunTitle" FontSize="{StaticResource DotifyTextXl}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="HomeFirstRunDetail" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" />
                 </StackPanel>
             </Border>
 
-            <!--  A concrete, honest nudge — only shown when a real drive is actually low.  -->
-            <Border
-                Grid.Row="3"
-                Margin="0,12,0,0"
-                Padding="18,14"
-                CornerRadius="{StaticResource DotifyRadius}"
-                BorderThickness="1"
-                BorderBrush="{ThemeResource DotifyColorBorderBrush}"
-                Background="{ThemeResource DotifyColorSurfaceRaisedBrush}"
-                Visibility="{x:Bind ViewModel.HasNextAction, Mode=OneWay}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind ViewModel.NextActionTitle, Mode=OneWay}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
-                        <TextBlock x:Uid="HomeNextActionLowDiskDetail" Style="{StaticResource DotifyHintTextStyle}" />
-                    </StackPanel>
-                    <Button Grid.Column="1" x:Uid="HomeNextActionButton" VerticalAlignment="Center" Click="NextAction_Click" />
-                </Grid>
-            </Border>
-
-            <StackPanel Grid.Row="4" Margin="0,32,0,0" Spacing="14">
+            <StackPanel Grid.Row="3" Margin="0,32,0,0" Spacing="14">
                 <TextBlock x:Uid="HomeDrivesHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Drives}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" Spacing="8" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
+                <!--  Wraps rather than scrolls: the page cannot scroll sideways, so a fixed row of cards
+                      cut the last drive off in a narrow window with no way to reach it.  -->
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Drives}">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout MinItemWidth="280" MinColumnSpacing="8" MinRowSpacing="8" ItemsStretch="Fill" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:DriveDisplay">
-                            <Border Style="{StaticResource DotifyCardStyle}" Padding="20" Width="320">
+                            <Border Style="{StaticResource DotifyCardStyle}" Padding="20">
                                 <StackPanel Spacing="10">
                                     <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextBase}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
                                     <ProgressBar Value="{x:Bind UsedFraction}" Maximum="1" Height="6" CornerRadius="3" Foreground="{ThemeResource DotifyColorSecondaryBrush}" Background="{ThemeResource DotifyColorSurfaceInsetBrush}" />
@@ -131,11 +167,11 @@
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
             </StackPanel>
 
-            <StackPanel Grid.Row="5" Margin="0,32,0,0" Spacing="14">
+            <StackPanel Grid.Row="4" Margin="0,32,0,0" Spacing="14">
                 <TextBlock x:Uid="HomeRecentSessionsHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
                 <TextBlock
                     x:Uid="HomeNoSessionsMessage"
@@ -144,8 +180,8 @@
                     HorizontalAlignment="Left"
                     Visibility="{x:Bind ViewModel.HasNoRecentActivity, Mode=OneWay}" />
 
-                <ItemsControl ItemsSource="{x:Bind ViewModel.RecentActivity}">
-                    <ItemsControl.ItemTemplate>
+                <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.RecentActivity}">
+                    <ListView.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:HistorySessionDisplay">
                             <Border Style="{StaticResource DotifyCardStyle}" Padding="18,14" Margin="0,0,0,8">
                                 <Grid>
@@ -165,8 +201,8 @@
                                 </Grid>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ListView.ItemTemplate>
+                </ListView>
             </StackPanel>
         </Grid>
     </ScrollViewer>

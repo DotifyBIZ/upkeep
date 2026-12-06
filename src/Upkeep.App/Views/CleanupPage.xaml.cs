@@ -19,11 +19,33 @@ public sealed partial class CleanupPage : Page
     public CleanupPage()
     {
         ViewModel = App.Services.GetRequiredService<CleanupViewModel>();
+        StorageSense = App.Services.GetRequiredService<StorageSenseViewModel>();
         _localization = App.Services.GetRequiredService<ILocalizationService>();
         InitializeComponent();
     }
 
     public CleanupViewModel ViewModel { get; }
+
+    public StorageSenseViewModel StorageSense { get; }
+
+    // IsLoaded: the binding sets the switch while the page loads, which is not the person asking.
+    private async void StorageSense_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (sender is not ToggleSwitch { IsLoaded: true } toggle)
+        {
+            return;
+        }
+
+        try
+        {
+            await StorageSense.SetEnabledAsync(toggle.IsOn, CancellationToken.None);
+            toggle.IsOn = StorageSense.IsEnabled;
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Switching Storage Sense failed.", ex);
+        }
+    }
 
     private async void Clean_Click(object sender, RoutedEventArgs e)
     {

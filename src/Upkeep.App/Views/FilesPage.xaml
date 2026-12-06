@@ -8,6 +8,7 @@
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     xmlns:converters="using:Upkeep.App.Converters"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
     <Page.Resources>
@@ -129,8 +130,8 @@
                                             <TextBlock Text="{x:Bind Name}" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" />
                                             <TextBlock Text="{x:Bind Summary}" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
                                         </StackPanel>
-                                        <ItemsControl ItemsSource="{x:Bind Files}">
-                                            <ItemsControl.ItemTemplate>
+                                        <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind Files}">
+                                            <ListView.ItemTemplate>
                                                 <DataTemplate x:DataType="viewmodels:DuplicateFileDisplay">
                                                     <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,1,0,0">
                                                         <Grid.ColumnDefinitions>
@@ -142,7 +143,7 @@
                                                             <ColumnDefinition Width="110" />
                                                             <ColumnDefinition Width="96" />
                                                         </Grid.ColumnDefinitions>
-                                                        <CheckBox Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                                                        <CheckBox Grid.Column="0" MinWidth="0" AutomationProperties.Name="{x:Bind Path}" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
                                                         <TextBlock Grid.Column="1" Text="{x:Bind Path}" Style="{StaticResource DotifyBodySmTextStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="2" Text="{x:Bind ModifiedDisplay}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                                         <Border
@@ -157,8 +158,8 @@
                                                         </Border>
                                                     </Grid>
                                                 </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
+                                            </ListView.ItemTemplate>
+                                        </ListView>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
@@ -179,9 +180,14 @@
                         Visibility="{x:Bind ViewModel.HasNoLargeFiles, Mode=OneWay}" />
 
                     <Border Grid.Row="1" Style="{StaticResource DotifyCardStyle}" Padding="0">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.LargeFiles}">
-                                <ItemsRepeater.ItemTemplate>
+                        <!--  Scrolls itself, unlike the other row lists, so only the rows on screen are built:
+                              this list can run to hundreds of files.  -->
+                        <ListView
+                            Style="{StaticResource UpkeepRowListStyle}"
+                            ScrollViewer.VerticalScrollMode="Enabled"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            ItemsSource="{x:Bind ViewModel.LargeFiles}">
+                                <ListView.ItemTemplate>
                                 <DataTemplate x:DataType="viewmodels:LargeFileDisplay">
                                     <Grid Padding="20,12" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,1,0,0">
                                         <Grid.ColumnDefinitions>
@@ -194,7 +200,7 @@
                                             <ColumnDefinition Width="110" />
                                             <ColumnDefinition Width="90" />
                                         </Grid.ColumnDefinitions>
-                                        <CheckBox Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                                        <CheckBox Grid.Column="0" MinWidth="0" AutomationProperties.Name="{x:Bind Path}" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
                                         <StackPanel Grid.Column="1" Spacing="2">
                                             <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{x:Bind Path}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" />
@@ -204,9 +210,8 @@
                                         <TextBlock Grid.Column="4" Text="{x:Bind SizeDisplay}" TextAlignment="Right" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" VerticalAlignment="Center" />
                                     </Grid>
                                 </DataTemplate>
-                                </ItemsRepeater.ItemTemplate>
-                            </ItemsRepeater>
-                        </ScrollViewer>
+                                </ListView.ItemTemplate>
+                            </ListView>
                     </Border>
             </Grid>
 
@@ -311,12 +316,12 @@
                     IsChecked="{x:Bind ViewModel.DeletePermanently, Mode=TwoWay}"
                     VerticalAlignment="Center" />
 
-                <Button
+                <Button AutomationProperties.LabeledBy="{Binding ElementName=FilesQuarantineLabel}"
                     Grid.Column="2"
                     Style="{StaticResource DotifyPrimaryButtonStyle}"
                     IsEnabled="{x:Bind ViewModel.CanRemove, Mode=OneWay}"
                     Click="Remove_Click">
-                    <TextBlock x:Uid="FilesQuarantineButtonLabel" FontWeight="SemiBold" />
+                    <TextBlock x:Name="FilesQuarantineLabel" x:Uid="FilesQuarantineButtonLabel" FontWeight="SemiBold" />
                 </Button>
             </Grid>
         </Border>

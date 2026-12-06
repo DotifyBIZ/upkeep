@@ -1,7 +1,7 @@
 # ADR-0008: Privacy cleaner and secure file shredder — considered, deferred
 
 - **Date:** 2026-09-12
-- **Status:** Accepted
+- **Status:** Accepted; privacy cleaner narrowed by [ADR-0013](0013-privacy-section-switches-and-recent-lists.md)
 - **Deciders:** Product Manager
 - **Affected systems:** Scope of v1; README roadmap
 

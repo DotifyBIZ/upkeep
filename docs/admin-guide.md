@@ -42,6 +42,12 @@ All under `%LocalAppData%\Upkeep`.
 | `Sessions\` | The session journal that History reads and reverts. |
 | `Quarantine\` | Files moved aside instead of deleted. |
 
+Outside that folder, only if the person turns on the monthly reminder in Settings
+([ADR 0012](adr/0012-monthly-reminder-scheduled-task.md)): a scheduled task named
+`Upkeep monthly reminder` that runs `Upkeep.App.exe --reminder` as that user without elevation,
+and the notification app id `HKCU\Software\Classes\AppUserModelId\Dotify.Upkeep`. Both are off
+by default and removed by the uninstaller.
+
 ## Configuration
 
 There are no environment variables. Settings are in the app, or in `settings.json`. A missing or
@@ -51,7 +57,7 @@ corrupt file falls back to defaults. Values are checked on every read.
 |---|---|---|
 | `CheckForUpdatesEnabled` | `true` | Check GitHub for a newer release on launch. |
 | `LanguageOverride` | empty | Empty follows Windows. `en-US` or `pl-PL`. Anything else is reset to empty. |
-| `QuarantineRetentionDays` | `7` | Days before quarantined items are deleted for good. Clamped to 1 to 90. |
+| `QuarantineRetentionDays` | `30` | Days before quarantined items are offered for permanent deletion in Settings (never deleted automatically, ADR-0011). Clamped to 1 to 90. |
 | `HasSeenWelcome` | `false` | Set once the welcome tour was shown or skipped. |
 | `CustomCleanupRules` | empty list | The user's own rules, such as `D:\Renders\*.cache`. At most 50. Each rule is re-validated on every read. |
 

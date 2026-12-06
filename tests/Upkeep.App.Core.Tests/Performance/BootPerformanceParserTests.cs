@@ -23,6 +23,24 @@ public class BootPerformanceParserTests
     }
 
     [Theory]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    [InlineData(null, false)]
+    public void ParseBoot_ReadsWindowsOwnSlowStartFlag(bool? flag, bool expected)
+    {
+        // Event 100 carries BootIsDegradation as its 26th property.
+        object?[] properties = [.. BootProperties((uint)46_250), .. Enumerable.Repeat<object?>((uint)0, 17), flag];
+
+        Assert.Equal(expected, BootPerformanceParser.ParseBoot(At, properties)?.IsDegraded);
+    }
+
+    [Fact]
+    public void ParseBoot_OlderEventWithoutTheFlag_IsNotCalledSlow()
+    {
+        Assert.False(BootPerformanceParser.ParseBoot(At, BootProperties((uint)46_250))?.IsDegraded);
+    }
+
+    [Theory]
     [InlineData(46_250L)]
     [InlineData(46_250)]
     [InlineData("46250")]

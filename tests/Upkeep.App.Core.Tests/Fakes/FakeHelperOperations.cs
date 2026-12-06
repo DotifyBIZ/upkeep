@@ -88,9 +88,13 @@ public sealed class FakeWindowsToolRunner : IWindowsToolRunner
 
     public ToolResult Result { get; set; } = new(0, string.Empty);
 
+    /// <summary>Sees each call while it runs, for a test that checks a file the tool was handed.</summary>
+    public Action<IReadOnlyList<string>>? OnRun { get; set; }
+
     public Task<ToolResult> RunAsync(string fileName, IReadOnlyList<string> arguments, TimeSpan timeout, CancellationToken cancellationToken = default)
     {
         Invocations.Add((fileName, arguments));
+        OnRun?.Invoke(arguments);
         return Task.FromResult(Result);
     }
 }

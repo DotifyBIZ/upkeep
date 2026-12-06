@@ -112,9 +112,6 @@
   <data name="HomeUpdateActionButton.Content">
     <value>Zobacz wydanie</value>
   </data>
-  <data name="HomeNextActionButton.Content">
-    <value>Przejrzyj pliki</value>
-  </data>
 
   <!-- Start, teksty budowane w kodzie -->
   <data name="HomeGreetingMorning">
@@ -132,29 +129,149 @@
   <data name="HomeUpdateAvailableFormat">
     <value>Dostępny jest Upkeep {0}.</value>
   </data>
-  <data name="HomeHealthGoodHeadline">
-    <value>Wygląda dobrze</value>
+  <data name="HomeChecksNote.Text">
+    <value>Odczytane z tego, co już jest na tym komputerze, gdy otwierasz stronę główną. Nic nie jest skanowane ani zmieniane.</value>
   </data>
-  <data name="HomeHealthAttentionHeadline">
-    <value>Czas na porządki</value>
+  <data name="HomeFirstRunTitle.Text">
+    <value>Jeszcze nie ma czego ocenić</value>
   </data>
-  <data name="HomeHealthGoodFormat">
-    <value>Ostatnio czyszczono {0}.</value>
+  <data name="HomeFirstRunDetail.Text">
+    <value>Upkeep jeszcze nie przyjrzał się temu komputerowi. Uruchom skanowanie, a te kontrole się uzupełnią. Skanowanie tylko odczytuje; to Ty decydujesz, co się zmieni.</value>
   </data>
-  <data name="HomeHealthGoodWithFreedFormat">
-    <value>Ostatnio czyszczono {0} — zwolniono {1}.</value>
+  <data name="HomeScoreFormat">
+    <value>Dobrze wygląda {0} z {1} kontroli</value>
   </data>
-  <data name="HomeHealthNeverCleanedDetail">
-    <value>Nie wykonano jeszcze czyszczenia.</value>
+  <data name="HomeStatusGood">
+    <value>Dobrze</value>
   </data>
-  <data name="HomeHealthStaleFormat">
-    <value>Ostatnie czyszczenie: {0}.</value>
+  <data name="HomeStatusAttention">
+    <value>Warto sprawdzić</value>
   </data>
-  <data name="HomeNextActionLowDiskTitleFormat">
-    <value>Dysk {0} jest zapełniony w {1}%</value>
+  <data name="HomeStatusNotChecked">
+    <value>Niesprawdzone</value>
   </data>
-  <data name="HomeNextActionLowDiskDetail">
-    <value>Warto sprawdzić duże pliki i duplikaty.</value>
+  <data name="HomeCheckNotCheckedDetail">
+    <value>Jeszcze nie sprawdzono</value>
+  </data>
+  <data name="HomeCheckDisk">
+    <value>Miejsce na dysku</value>
+  </data>
+  <data name="HomeCheckDiskFormat">
+    <value>{0} wolne {1} z {2}</value>
+  </data>
+  <data name="HomeCheckCleanup">
+    <value>Ostatnie czyszczenie</value>
+  </data>
+  <data name="HomeCheckNeverCleaned">
+    <value>Jeszcze nie było czyszczenia</value>
+  </data>
+  <data name="HomeCheckCleanupFreedFormat">
+    <value>{0}, zwolniono {1}</value>
+  </data>
+  <data name="HomeCheckStartup">
+    <value>Czas uruchamiania</value>
+  </data>
+  <data name="HomeCheckStartupNotMeasured">
+    <value>Jeszcze nie zmierzono</value>
+  </data>
+  <data name="HomeCheckStartupNoTimings">
+    <value>Windows nie zmierzył jeszcze żadnego uruchomienia</value>
+  </data>
+  <data name="HomeCheckStartupFormat">
+    <value>{0} przy ostatnim uruchomieniu, zmierzone przez Windows</value>
+  </data>
+  <data name="HomeCheckDrivers">
+    <value>Sterowniki</value>
+  </data>
+  <data name="HomeCheckDriversUpToDate">
+    <value>Windows Update nie oferuje aktualizacji</value>
+  </data>
+  <data name="HomeCheckDriversFoundFormat">
+    <value>Aktualizacje oferowane przez Windows Update: {0}</value>
+  </data>
+  <data name="HomeCheckWindowsUpdate">
+    <value>Windows Update</value>
+  </data>
+  <data name="HomeCheckUpdatesOn">
+    <value>Włączone, bez wstrzymania</value>
+  </data>
+  <data name="HomeCheckUpdatesPausedFormat">
+    <value>Wstrzymane do {0}</value>
+  </data>
+  <data name="HomeActionFindLargeFiles">
+    <value>Znajdź duże pliki</value>
+  </data>
+  <data name="HomeActionCleanUp">
+    <value>Wyczyść</value>
+  </data>
+  <data name="HomeActionOpenSpeedCheck">
+    <value>Otwórz test szybkości</value>
+  </data>
+  <data name="HomeActionReviewStartup">
+    <value>Przejrzyj uruchamianie</value>
+  </data>
+  <data name="HomeActionCheck">
+    <value>Sprawdź</value>
+  </data>
+  <data name="HomeActionReviewDrivers">
+    <value>Przejrzyj sterowniki</value>
+  </data>
+  <data name="HomeActionReviewUpdates">
+    <value>Przejrzyj aktualizacje</value>
+  </data>
+  <data name="HomeShowGoodChecksFormat">
+    <value>Pokaż te, które wyglądają dobrze ({0})</value>
+  </data>
+  <data name="HomeHideGoodChecksFormat">
+    <value>Ukryj te, które wyglądają dobrze ({0})</value>
+  </data>
+  <data name="HomeCheckRestart">
+    <value>Ponowne uruchomienie</value>
+  </data>
+  <data name="HomeCheckRestartPending">
+    <value>Windows czeka na ponowne uruchomienie, aby dokończyć aktualizację</value>
+  </data>
+  <data name="HomeCheckRestartNone">
+    <value>Ponowne uruchomienie nie jest potrzebne</value>
+  </data>
+  <data name="HomeActionOpenWindowsUpdate">
+    <value>Otwórz Windows Update</value>
+  </data>
+  <data name="HomeCheckDriveHealth">
+    <value>Stan dysków</value>
+  </data>
+  <data name="HomeCheckDriveHealthGood">
+    <value>Wszystkie dyski zgłaszają dobry stan</value>
+  </data>
+  <data name="HomeCheckDriveHealthUnknown">
+    <value>Dyski nie zgłaszają swojego stanu</value>
+  </data>
+  <data name="HomeCheckDriveHealthProblemFormat">
+    <value>{0} zgłasza problem. Zrób kopię zapasową plików.</value>
+  </data>
+  <data name="HomeCheckSecurity">
+    <value>Zabezpieczenia</value>
+  </data>
+  <data name="HomeCheckSecurityAntivirusOff">
+    <value>Program antywirusowy jest wyłączony</value>
+  </data>
+  <data name="HomeCheckSecurityDefinitionsOld">
+    <value>Definicje wirusów są nieaktualne</value>
+  </data>
+  <data name="HomeCheckSecurityFirewallOff">
+    <value>Zapora jest wyłączona</value>
+  </data>
+  <data name="HomeCheckSecurityGood">
+    <value>Program antywirusowy i zapora są włączone</value>
+  </data>
+  <data name="HomeActionOpenWindowsSecurity">
+    <value>Otwórz Zabezpieczenia Windows</value>
+  </data>
+  <data name="HomeCheckBattery">
+    <value>Bateria</value>
+  </data>
+  <data name="HomeCheckBatteryFormat">
+    <value>Mieści {0}% pierwotnej pojemności</value>
   </data>
   <data name="DriveFreeOfTotalFormat">
     <value>{0} wolne z {1}</value>
@@ -886,7 +1003,19 @@
     <value>Kwarantanna</value>
   </data>
   <data name="SettingsQuarantineNote.Text">
-    <value>Pliki odłożone przez Upkeep zamiast usunięcia. Po upływie okresu przechowywania są usuwane na stałe.</value>
+    <value>Pliki, które Upkeep odłożył na bok zamiast usuwać. Po upływie okresu przechowywania pojawiają się tutaj do trwałego usunięcia.</value>
+  </data>
+  <data name="SettingsQuarantineExpiredFormat">
+    <value>Sesje starsze niż {1} dni ({0}) zajmują {2}</value>
+  </data>
+  <data name="SettingsQuarantineSessionFormat">
+    <value>Przeniesione do kwarantanny {0}</value>
+  </data>
+  <data name="SettingsQuarantineExpiredWarning.Text">
+    <value>Usunięcie jest trwałe: Historia nie będzie już mogła przywrócić tych plików.</value>
+  </data>
+  <data name="SettingsQuarantineDeleteExpired.Content">
+    <value>Usuń je na stałe</value>
   </data>
   <data name="SettingsQuarantineHoldingFormat">
     <value>Zajmuje {0}</value>
@@ -1426,5 +1555,167 @@
   </data>
   <data name="MilestoneSixMonthsDetail">
     <value>Sześć miesięcy z rzędu.</value>
+  </data>
+  <data name="CleanupStorageSenseLabel.Text">
+    <value>Czujnik pamięci</value>
+  </data>
+  <data name="CleanupStorageSenseOff">
+    <value>Wyłączony. Po włączeniu Windows sam usuwa pliki tymczasowe i opróżnia Kosz.</value>
+  </data>
+  <data name="CleanupStorageSenseDaily">
+    <value>Włączony. Windows sprząta codziennie.</value>
+  </data>
+  <data name="CleanupStorageSenseWeekly">
+    <value>Włączony. Windows sprząta co tydzień.</value>
+  </data>
+  <data name="CleanupStorageSenseMonthly">
+    <value>Włączony. Windows sprząta co miesiąc.</value>
+  </data>
+  <data name="CleanupStorageSenseLowSpace">
+    <value>Włączony. Windows sprząta, gdy brakuje miejsca na dysku.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOn">
+    <value>Włączony przez Twoją organizację.</value>
+  </data>
+  <data name="CleanupStorageSensePolicyOff">
+    <value>Wyłączony przez Twoją organizację.</value>
+  </data>
+  <data name="CleanupStorageSenseRefused">
+    <value>Windows nie zmienił ustawienia Czujnika pamięci. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="SettingsReminderLabel.Text">
+    <value>Comiesięczne przypomnienie</value>
+  </data>
+  <data name="SettingsReminderNote.Text">
+    <value>20. dnia każdego miesiąca Windows pokaże jedno powiadomienie, jeśli Upkeep nie był w tym miesiącu uruchamiany. To zadanie „Upkeep monthly reminder” w Harmonogramie zadań; nigdy niczego nie czyści ani nie zmienia.</value>
+  </data>
+  <data name="SettingsReminderRefused">
+    <value>Harmonogram zadań nie wprowadził zmiany. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="ReminderNotificationTitle">
+    <value>Czas na comiesięczne porządki</value>
+  </data>
+  <data name="ReminderNotificationBody">
+    <value>W tym miesiącu nic nie zostało wyczyszczone ani sprawdzone. Otwórz Upkeep i zobacz, co wymaga uwagi.</value>
+  </data>
+  <data name="NavPrivacy.Content">
+    <value>Prywatność</value>
+  </data>
+  <data name="PrivacyTitle.Text">
+    <value>Prywatność</value>
+  </data>
+  <data name="PrivacySubtitle.Text">
+    <value>Co Windows udostępnia o Tobie. Każdą zmianę można cofnąć w Historii.</value>
+  </data>
+  <data name="PrivacySharesHeader.Text">
+    <value>Co udostępnia Windows</value>
+  </data>
+  <data name="PrivacySharesNote.Text">
+    <value>Te same przełączniki co w Ustawieniach › Prywatność i zabezpieczenia › Ogólne, tylko dla Twojego konta.</value>
+  </data>
+  <data name="PrivacyManagedByPolicy.Text">
+    <value>Ustawione przez Twoją organizację</value>
+  </data>
+  <data name="PrivacyAdvertisingId">
+    <value>Identyfikator reklamowy</value>
+  </data>
+  <data name="PrivacyAdvertisingIdDetail">
+    <value>Aplikacje mogą pokazywać reklamy na podstawie Twojej aktywności w innych aplikacjach.</value>
+  </data>
+  <data name="PrivacyTailoredExperiences">
+    <value>Dostosowane środowiska</value>
+  </data>
+  <data name="PrivacyTailoredExperiencesDetail">
+    <value>Dane diagnostyczne służą do porad, reklam i rekomendacji.</value>
+  </data>
+  <data name="PrivacySuggestedContent">
+    <value>Sugerowana zawartość w Ustawieniach</value>
+  </data>
+  <data name="PrivacySuggestedContentDetail">
+    <value>Promocje i sugestie w aplikacji Ustawienia.</value>
+  </data>
+  <data name="PrivacyLanguageList">
+    <value>Lista języków dla witryn</value>
+  </data>
+  <data name="PrivacyLanguageListDetail">
+    <value>Witryny mogą odczytać Twoje języki, by pokazać lokalne treści.</value>
+  </data>
+  <data name="PrivacyTrackAppLaunches">
+    <value>Śledzenie uruchomień aplikacji</value>
+  </data>
+  <data name="PrivacyTrackAppLaunchesDetail">
+    <value>Ulepsza menu Start i wyszukiwanie. Kolumna „Ostatnio uruchomione przez Ciebie” w Teście szybkości wymaga włączenia.</value>
+  </data>
+  <data name="PrivacyChangeRefusedFormat">
+    <value>Windows nie zmienił ustawienia „{0}”. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="HistoryKindPrivacy">
+    <value>Prywatność</value>
+  </data>
+  <data name="PrivacyRecentHeader.Text">
+    <value>Listy ostatnich</value>
+  </data>
+  <data name="PrivacyRecentNote.Text">
+    <value>To, co Windows pamięta, że otwierano lub wpisywano. Pamięć podręczna przeglądarek jest w Oczyszczaniu; historia, pliki cookie i hasła nie są ruszane.</value>
+  </data>
+  <data name="PrivacyRecentRecentFiles">
+    <value>Ostatnie pliki</value>
+  </data>
+  <data name="PrivacyRecentRecentFilesDetail">
+    <value>Szybki dostęp i sekcja Ostatnie w Eksploratorze plików.</value>
+  </data>
+  <data name="PrivacyRecentJumpLists">
+    <value>Listy szybkiego dostępu</value>
+  </data>
+  <data name="PrivacyRecentJumpListsDetail">
+    <value>Ostatnie elementy po kliknięciu prawym przyciskiem aplikacji na pasku zadań. Przypięte elementy też znikną.</value>
+  </data>
+  <data name="PrivacyRecentTypedPaths">
+    <value>Wpisane ścieżki w Eksploratorze</value>
+  </data>
+  <data name="PrivacyRecentTypedPathsDetail">
+    <value>Lista rozwijana paska adresu.</value>
+  </data>
+  <data name="PrivacyRecentRunHistory">
+    <value>Historia okna Uruchamianie</value>
+  </data>
+  <data name="PrivacyRecentRunHistoryDetail">
+    <value>To, co wpisano po Win+R.</value>
+  </data>
+  <data name="PrivacyRecentCountFormat">
+    <value>Elementy: {0}</value>
+  </data>
+  <data name="PrivacyRecentUndoNote.Text">
+    <value>Pliki trafiają do kwarantanny, a listy są najpierw zapisywane, więc Historia może wszystko przywrócić.</value>
+  </data>
+  <data name="PrivacyRecentClearButton.Content">
+    <value>Przejrzyj i wyczyść…</value>
+  </data>
+  <data name="PrivacyRecentNothingChosen">
+    <value>Nie ma czego czyścić: wybrane listy są już puste.</value>
+  </data>
+  <data name="PrivacyRecentConfirmTitle">
+    <value>Wyczyścić te listy?</value>
+  </data>
+  <data name="PrivacyRecentConfirmUndo">
+    <value>Pliki trafią do kwarantanny, a listy zostaną najpierw zapisane. Można to cofnąć w Historii.</value>
+  </data>
+  <data name="PrivacyRecentConfirmPrimary">
+    <value>Wyczyść</value>
+  </data>
+  <data name="PrivacyRecentConfirmCancel">
+    <value>Anuluj</value>
+  </data>
+  <data name="PrivacyRecentClearedFormat">
+    <value>Wyczyszczone elementy: {0}. Można to cofnąć w Historii.</value>
+  </data>
+  <data name="PrivacyRecentClearedSomeFailedFormat">
+    <value>Wyczyszczone elementy: {0}. Pominięte, bo były w użyciu: {1}. Resztę można cofnąć w Historii.</value>
+  </data>
+  <data name="AppsPreinstalledFilterFormat">
+    <value>Dołączone do Windows ({0})</value>
+  </data>
+  <data name="AppsSourcePreinstalled">
+    <value>Dołączona do Windows</value>
   </data>
 </root>

@@ -116,20 +116,65 @@ public class QuarantineStoreTests : IDisposable
     }
 
     [Fact]
-    public async Task Purge_RemovesSessionsPastRetentionAndKeepsTheRest()
+    public async Task PurgeExpired_RemovesSessionsPastRetentionAndKeepsTheRest()
     {
         var now = DateTimeOffset.UtcNow;
-        await _store.QuarantineAsync(CreateUserFile("old.bin", 400), "20260101-000000-oldoldold", CancellationToken.None);
+        await _store.QuarantineAsync(CreateUserFile("old.bin", 400), OldSessionId, CancellationToken.None);
         await _store.QuarantineAsync(CreateUserFile("recent.bin", 150), SessionId, CancellationToken.None);
+        string oldFolder = Age(OldSessionId, now, days: 40);
 
-        string oldFolder = Path.Combine(_store.PrimaryRoot, "20260101-000000-oldoldold");
-        Directory.SetCreationTimeUtc(oldFolder, now.UtcDateTime.AddDays(-30));
-
-        long freed = _store.Purge(TimeSpan.FromDays(7), now);
+        long freed = _store.PurgeExpired([OldSessionId, SessionId], TimeSpan.FromDays(30), now);
 
         Assert.Equal(400, freed);
         Assert.False(Directory.Exists(oldFolder));
         Assert.True(Directory.Exists(Path.Combine(_store.PrimaryRoot, SessionId)));
+    }
+
+    [Fact]
+    public async Task ListExpired_ShowsOnlyWhatAPurgeWouldDelete()
+    {
+        var now = DateTimeOffset.UtcNow;
+        await _store.QuarantineAsync(CreateUserFile("old.bin", 400), OldSessionId, CancellationToken.None);
+        await _store.QuarantineAsync(CreateUserFile("old2.bin", 100), OldSessionId, CancellationToken.None);
+        await _store.QuarantineAsync(CreateUserFile("recent.bin", 150), SessionId, CancellationToken.None);
+        Age(OldSessionId, now, days: 40);
+
+        var expired = Assert.Single(_store.ListExpired(TimeSpan.FromDays(30), now));
+
+        Assert.Equal(OldSessionId, expired.SessionId);
+        Assert.Equal(500, expired.SizeBytes);
+        Assert.True(expired.QuarantinedAt <= now.AddDays(-39));
+    }
+
+    [Fact]
+    public async Task PurgeExpired_SessionNotAskedFor_IsKept()
+    {
+        var now = DateTimeOffset.UtcNow;
+        await _store.QuarantineAsync(CreateUserFile("old.bin", 400), OldSessionId, CancellationToken.None);
+        string oldFolder = Age(OldSessionId, now, days: 40);
+
+        Assert.Equal(0, _store.PurgeExpired([SessionId], TimeSpan.FromDays(30), now));
+        Assert.True(Directory.Exists(oldFolder));
+    }
+
+    [Fact]
+    public async Task PurgeExpired_AskedForButNotExpired_IsKept()
+    {
+        // The request names what was shown; the store still checks it against the clock itself.
+        var now = DateTimeOffset.UtcNow;
+        await _store.QuarantineAsync(CreateUserFile("recent.bin", 150), SessionId, CancellationToken.None);
+
+        Assert.Equal(0, _store.PurgeExpired([SessionId], TimeSpan.FromDays(30), now));
+        Assert.True(Directory.Exists(Path.Combine(_store.PrimaryRoot, SessionId)));
+    }
+
+    private const string OldSessionId = "20260101-000000-oldoldold";
+
+    private string Age(string sessionId, DateTimeOffset now, int days)
+    {
+        string folder = Path.Combine(_store.PrimaryRoot, sessionId);
+        Directory.SetCreationTimeUtc(folder, now.UtcDateTime.AddDays(-days));
+        return folder;
     }
 
     [Fact]

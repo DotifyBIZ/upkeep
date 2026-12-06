@@ -15,7 +15,7 @@ You can replay it from Settings.
 
 - **Preview first.** Every scan lists exactly what it would touch. Nothing runs until you confirm.
 - **Quarantine, not deletion.** Duplicates, large files and uninstall leftovers move to Upkeep's
-  quarantine for 7 days by default. Caches and temp files, which Windows and apps rebuild, are
+  quarantine. After 30 days by default, Settings lists them for you to delete for good. Caches and temp files, which Windows and apps rebuild, are
   deleted. If something cannot be undone, the preview says so.
 - **Restore point.** A System Restore point is made before a run that includes a destructive
   system-level action.
@@ -65,6 +65,11 @@ files and settings go back. A quarantined file can only come back while it is st
 
 Settings, Language: follow Windows, English or Polish. A change takes effect after a restart.
 
+### Get a monthly reminder
+
+Settings, Monthly reminder. On the 20th of each month, Windows shows one notification if you
+haven't run Upkeep that month. It never cleans or changes anything. Turn it off in the same place.
+
 ### Turn off the update check
 
 Settings, Updates. See [what Upkeep sends over the network](admin-guide.md#network).
@@ -81,7 +86,7 @@ Report security problems privately, as described in
 - No malware scanning. Windows Defender does that.
 - No built-in driver database. Driver updates come from Windows Update.
 - No general registry cleaner. Registry cleanup is limited to leftovers of an app you just uninstalled.
-- No browser-data cleaner and no file shredder yet
+- No browser history, cookie or password cleaner, and no file shredder yet
   ([ADR 0008](adr/0008-deferred-privacy-cleaner-and-shredder.md)).
 
 ## Questions

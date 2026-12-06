@@ -30,6 +30,9 @@ public sealed partial class AppsViewModel : ObservableObject
 
     private readonly List<InstalledAppDisplay> _allApps = [];
 
+    /// <summary>The search as last typed, so a refresh of the list keeps it rather than showing everything.</summary>
+    private string _query = string.Empty;
+
     public AppsViewModel(
         IInstalledAppScanner scanner,
         IAppUninstaller uninstaller,
@@ -64,16 +67,28 @@ public sealed partial class AppsViewModel : ObservableObject
 
     public bool HasStatusMessage => !string.IsNullOrEmpty(StatusMessage);
 
+    /// <summary>Only the Store apps Windows installs for everyone (<see cref="PreinstalledApps"/>).</summary>
+    [ObservableProperty]
+    public partial bool ShowOnlyPreinstalled { get; set; }
+
+    /// <summary>"Came with Windows (11)".</summary>
+    [ObservableProperty]
+    public partial string PreinstalledFilterLabel { get; set; } = string.Empty;
+
+    partial void OnShowOnlyPreinstalledChanged(bool value) => Filter(_query);
+
     /// <summary>Filters the list as the user types. Purely a view concern — nothing is re-scanned.</summary>
     public void Filter(string query)
     {
+        _query = query;
         Apps.Clear();
-        foreach (var app in _allApps.Where(app => app.Matches(query)))
+        foreach (var app in _allApps.Where(app => app.Matches(query) && (!ShowOnlyPreinstalled || app.CameWithWindows)))
         {
             Apps.Add(app);
         }
 
         SummaryText = _localization.GetString("AppsCountFormat", Apps.Count);
+        PreinstalledFilterLabel = _localization.GetString("AppsPreinstalledFilterFormat", _allApps.Count(app => app.CameWithWindows));
     }
 
     [RelayCommand]
@@ -93,7 +108,7 @@ public sealed partial class AppsViewModel : ObservableObject
 
             _allApps.Clear();
             _allApps.AddRange(apps.Select(BuildDisplay));
-            Filter(string.Empty);
+            Filter(_query);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -212,7 +227,10 @@ public sealed partial class AppsViewModel : ObservableObject
             app,
             app.DisplayName,
             subtitle,
-            _localization.GetString(app.Source == AppSource.Store ? "AppsSourceStore" : "AppsSourceDesktop"),
+            _localization.GetString(
+                PreinstalledApps.IsPreinstalled(app) ? "AppsSourcePreinstalled"
+                : app.Source == AppSource.Store ? "AppsSourceStore"
+                : "AppsSourceDesktop"),
             _localization.GetString(app.Scope == AppScope.AllUsers ? "AppsScopeAllUsers" : "AppsScopeCurrentUser"),
             sizeDisplay,
             installedDisplay,
