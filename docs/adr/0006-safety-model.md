@@ -22,7 +22,7 @@ Four mechanisms, applied together, with removal **tiered by what the item actual
 | Item | Treatment | Why |
 |---|---|---|
 | Caches, temp files, shader/thumbnail caches, crash dumps | Deleted | Windows and the apps rebuild them; keeping copies would defeat the purpose and reclaim nothing |
-| Duplicates, large/old files, uninstall leftovers | Quarantined for 7 days | Real user data — the one category where "I needed that" is a plausible sentence |
+| Duplicates, large/old files, uninstall leftovers | Quarantined; offered for deletion after 30 days (ADR-0011) | Real user data — the one category where "I needed that" is a plausible sentence |
 | Recycle Bin, component store cleanup, an app's own uninstaller, driver install/rollback | Executed as-is, labelled "can't be undone" in the preview | Windows owns the operation; there is nothing to keep |
 
 Permanent deletion of a quarantine-eligible item stays available as an explicit per-action opt-in.
@@ -54,13 +54,13 @@ A quarantined file occupies disk until it expires, so the results screen disting
 
 Quarantine is per-volume so the move is a rename rather than a copy: `%LocalAppData%\Upkeep\Quarantine` for the system volume, a hidden `\.upkeep-quarantine` at the root of any other volume, and `%ProgramData%\Upkeep\Quarantine` (Administrators/SYSTEM only) for anything the elevated helper removed — see ADR-0005 for why that one can't share the user's.
 
-Restoring is best-effort by definition: a quarantine entry whose 7 days elapsed, or whose original location no longer exists, reports that rather than failing the whole revert.
+Restoring is best-effort by definition: a quarantine entry the person has since deleted, or whose original location no longer exists, reports that rather than failing the whole revert.
 
 ## Implementation Notes
 
 - The journal is written incrementally, not at the end: a crash mid-run must still leave a revertable record.
 - Session manifests are untrusted input on read — they live in a user-writable directory, so a revert validates every path and key through the same policy as the original action, and the elevated helper re-validates independently (ADR-0005).
-- Quarantine purge runs at app start for the user-scope store, and through the helper for the machine-scope one.
+- Quarantine expiry is offered in Settings with a preview, not run at app start, and retention is 30 days by default: see ADR-0011, which amends this record.
 - "Can't be undone" is a property of the planned action, set by the scanner that produced it — never a UI decision.
 
 ## References

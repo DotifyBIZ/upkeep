@@ -56,7 +56,7 @@ Upkeep is a local-first Windows maintenance suite: the whole health of a PC in o
 These compose; they aren't alternatives.
 
 1. **Dry-run preview.** Every scan shows exactly what it would touch, down to the file, and you confirm before anything runs.
-2. **Non-destructive by default.** Files you'd want back — duplicates, large files, uninstall leftovers — move to Upkeep's quarantine for 7 days, not oblivion. Caches and temp files, which Windows and your apps rebuild on their own, are deleted, and anything irreversible says so in the preview.
+2. **Non-destructive by default.** Files you'd want back — duplicates, large files, uninstall leftovers — move to Upkeep's quarantine, not oblivion. After 30 days Settings lists them for you to delete for good; nothing in quarantine is deleted without you seeing it first. Caches and temp files, which Windows and your apps rebuild on their own, are deleted, and anything irreversible says so in the preview.
 3. **A System Restore point** before any run that includes a destructive system-level action.
 4. **An undo log.** Every session is written to a local manifest, and a session can be reverted in one click — startup items, services, registry keys, quarantined files and settings all go back.
 

@@ -51,7 +51,7 @@ corrupt file falls back to defaults. Values are checked on every read.
 |---|---|---|
 | `CheckForUpdatesEnabled` | `true` | Check GitHub for a newer release on launch. |
 | `LanguageOverride` | empty | Empty follows Windows. `en-US` or `pl-PL`. Anything else is reset to empty. |
-| `QuarantineRetentionDays` | `7` | Days before quarantined items are deleted for good. Clamped to 1 to 90. |
+| `QuarantineRetentionDays` | `30` | Days before quarantined items are offered for permanent deletion in Settings (never deleted automatically, ADR-0011). Clamped to 1 to 90. |
 | `HasSeenWelcome` | `false` | Set once the welcome tour was shown or skipped. |
 | `CustomCleanupRules` | empty list | The user's own rules, such as `D:\Renders\*.cache`. At most 50. Each rule is re-validated on every read. |
 

@@ -1003,7 +1003,19 @@
     <value>Kwarantanna</value>
   </data>
   <data name="SettingsQuarantineNote.Text">
-    <value>Pliki odłożone przez Upkeep zamiast usunięcia. Po upływie okresu przechowywania są usuwane na stałe.</value>
+    <value>Pliki, które Upkeep odłożył na bok zamiast usuwać. Po upływie okresu przechowywania pojawiają się tutaj do trwałego usunięcia.</value>
+  </data>
+  <data name="SettingsQuarantineExpiredFormat">
+    <value>Sesje starsze niż {1} dni ({0}) zajmują {2}</value>
+  </data>
+  <data name="SettingsQuarantineSessionFormat">
+    <value>Przeniesione do kwarantanny {0}</value>
+  </data>
+  <data name="SettingsQuarantineExpiredWarning.Text">
+    <value>Usunięcie jest trwałe: Historia nie będzie już mogła przywrócić tych plików.</value>
+  </data>
+  <data name="SettingsQuarantineDeleteExpired.Content">
+    <value>Usuń je na stałe</value>
   </data>
   <data name="SettingsQuarantineHoldingFormat">
     <value>Zajmuje {0}</value>

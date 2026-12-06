@@ -1003,7 +1003,19 @@
     <value>Quarantine</value>
   </data>
   <data name="SettingsQuarantineNote.Text">
-    <value>Files Upkeep moved aside instead of deleting. They are deleted for good once the retention period passes.</value>
+    <value>Files Upkeep moved aside instead of deleting. Once the retention period passes, they're listed here for you to delete for good.</value>
+  </data>
+  <data name="SettingsQuarantineExpiredFormat">
+    <value>{0} sessions older than {1} days hold {2}</value>
+  </data>
+  <data name="SettingsQuarantineSessionFormat">
+    <value>Quarantined {0}</value>
+  </data>
+  <data name="SettingsQuarantineExpiredWarning.Text">
+    <value>Deleting is permanent: History can no longer put these files back.</value>
+  </data>
+  <data name="SettingsQuarantineDeleteExpired.Content">
+    <value>Delete these permanently</value>
   </data>
   <data name="SettingsQuarantineHoldingFormat">
     <value>Holding {0}</value>

@@ -3,6 +3,11 @@ using Upkeep.App.Core.Platform;
 namespace Upkeep.App.Core.Quarantine;
 
 /// <summary>Outcome of moving a file into quarantine.</summary>
+/// <summary>One session's files in quarantine, across every volume they were moved within.</summary>
+/// <param name="SessionId">The session that moved them, which is also the folder's name.</param>
+/// <param name="QuarantinedAt">When its first folder was made: the clock retention runs from.</param>
+public sealed record QuarantinedSession(string SessionId, DateTimeOffset QuarantinedAt, long SizeBytes);
+
 public sealed record QuarantineResult(bool Success, string? QuarantinePath, string? FailureDetail)
 {
     public static QuarantineResult Failed(string detail) => new(false, null, detail);
@@ -24,8 +29,15 @@ public interface IQuarantineStore
     /// <summary>Total size currently held.</summary>
     long GetTotalBytes();
 
-    /// <summary>Deletes everything older than <paramref name="retention"/>. Returns bytes freed.</summary>
-    long Purge(TimeSpan retention, DateTimeOffset now);
+    /// <summary>Sessions held longer than <paramref name="retention"/>, oldest first: what a purge
+    /// would delete, for the person to see before it does.</summary>
+    IReadOnlyList<QuarantinedSession> ListExpired(TimeSpan retention, DateTimeOffset now);
+
+    /// <summary>
+    /// Deletes the sessions asked for, but only those still past <paramref name="retention"/> when
+    /// it runs: the list shown is re-derived rather than trusted. Returns bytes freed.
+    /// </summary>
+    long PurgeExpired(IReadOnlyCollection<string> sessionIds, TimeSpan retention, DateTimeOffset now);
 
     /// <summary>Deletes everything, now — the "Empty now" button in Settings.</summary>
     long PurgeAll();
@@ -109,7 +121,51 @@ public sealed class QuarantineStore : IQuarantineStore
     public long GetTotalBytes() =>
         EnumerateRoots().Sum(root => DirectorySize(root));
 
-    public long Purge(TimeSpan retention, DateTimeOffset now)
+    public IReadOnlyList<QuarantinedSession> ListExpired(TimeSpan retention, DateTimeOffset now)
+    {
+        var cutoff = (now - retention).UtcDateTime;
+        var sessions = new Dictionary<string, QuarantinedSession>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (string root in EnumerateRoots())
+        {
+            foreach (string sessionFolder in SafeEnumerateDirectories(root))
+            {
+                DateTime created;
+                try
+                {
+                    created = Directory.GetCreationTimeUtc(sessionFolder);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    continue;
+                }
+
+                if (created > cutoff)
+                {
+                    continue;
+                }
+
+                string id = Path.GetFileName(sessionFolder);
+                var at = new DateTimeOffset(created, TimeSpan.Zero);
+                long size = DirectorySize(sessionFolder);
+
+                sessions[id] = sessions.TryGetValue(id, out var seen)
+                    ? seen with { QuarantinedAt = at < seen.QuarantinedAt ? at : seen.QuarantinedAt, SizeBytes = seen.SizeBytes + size }
+                    : new QuarantinedSession(id, at, size);
+            }
+        }
+
+        return [.. sessions.Values.OrderBy(session => session.QuarantinedAt)];
+    }
+
+    public long PurgeExpired(IReadOnlyCollection<string> sessionIds, TimeSpan retention, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(sessionIds);
+        var wanted = new HashSet<string>(sessionIds, StringComparer.OrdinalIgnoreCase);
+        return Purge(retention, now, wanted.Contains);
+    }
+
+    private long Purge(TimeSpan retention, DateTimeOffset now, Func<string, bool> include)
     {
         long freed = 0;
         var cutoff = now - retention;
@@ -120,7 +176,8 @@ public sealed class QuarantineStore : IQuarantineStore
             {
                 try
                 {
-                    if (Directory.GetCreationTimeUtc(sessionFolder) > cutoff.UtcDateTime)
+                    if (!include(Path.GetFileName(sessionFolder))
+                        || Directory.GetCreationTimeUtc(sessionFolder) > cutoff.UtcDateTime)
                     {
                         continue;
                     }
@@ -138,7 +195,7 @@ public sealed class QuarantineStore : IQuarantineStore
         return freed;
     }
 
-    public long PurgeAll() => Purge(TimeSpan.Zero, DateTimeOffset.UtcNow);
+    public long PurgeAll() => Purge(TimeSpan.Zero, DateTimeOffset.UtcNow, _ => true);
 
     /// <summary>
     /// Quarantine lives on the same volume as the file it holds, so moving in and out is a rename

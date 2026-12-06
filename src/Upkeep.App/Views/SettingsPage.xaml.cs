@@ -74,6 +74,18 @@ public sealed partial class SettingsPage : Page
 
     private void EmptyQuarantine_Click(object sender, RoutedEventArgs e) => ViewModel.EmptyQuarantineNow();
 
+    private async void DeleteExpired_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await ViewModel.DeleteExpiredAsync(CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Deleting expired quarantine failed.", ex);
+        }
+    }
+
     private async void LogViewer_Expanding(Expander sender, ExpanderExpandingEventArgs args)
     {
         try

@@ -15,7 +15,7 @@ You can replay it from Settings.
 
 - **Preview first.** Every scan lists exactly what it would touch. Nothing runs until you confirm.
 - **Quarantine, not deletion.** Duplicates, large files and uninstall leftovers move to Upkeep's
-  quarantine for 7 days by default. Caches and temp files, which Windows and apps rebuild, are
+  quarantine. After 30 days by default, Settings lists them for you to delete for good. Caches and temp files, which Windows and apps rebuild, are
   deleted. If something cannot be undone, the preview says so.
 - **Restore point.** A System Restore point is made before a run that includes a destructive
   system-level action.

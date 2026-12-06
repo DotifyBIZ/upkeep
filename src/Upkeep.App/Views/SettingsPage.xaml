@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:Upkeep.App.ViewModels"
     mc:Ignorable="d"
     NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
@@ -106,6 +107,27 @@
                                 Value="{x:Bind ViewModel.RetentionDays, Mode=TwoWay}"
                                 ValueChanged="Retention_ValueChanged"
                                 Width="140" />
+                        </StackPanel>
+
+                        <!--  The preview: what has outlived retention, listed before anything can delete it.  -->
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasExpiredQuarantine, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.ExpiredQuarantineSummary, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.ExpiredQuarantine}">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="viewmodels:ExpiredQuarantineDisplay">
+                                        <Grid ColumnSpacing="12" Padding="0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind Label}" Style="{StaticResource DotifyBodySmTextStyle}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{x:Bind SizeDisplay}" Style="{StaticResource DotifyHintTextStyle}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <TextBlock x:Uid="SettingsQuarantineExpiredWarning" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                            <Button x:Uid="SettingsQuarantineDeleteExpired" HorizontalAlignment="Left" Click="DeleteExpired_Click" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

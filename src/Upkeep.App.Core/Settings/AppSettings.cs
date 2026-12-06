@@ -12,9 +12,9 @@ public sealed class AppSettings
     /// picked in Settings ("en-US", "pl-PL"). Applied at startup, before any window exists.</summary>
     public string LanguageOverride { get; set; } = string.Empty;
 
-    /// <summary>How long quarantined items are kept before they're deleted for good
-    /// (docs/adr/0006-safety-model.md). Seven days by product decision.</summary>
-    public int QuarantineRetentionDays { get; set; } = 7;
+    /// <summary>How long quarantined items are kept before Settings offers to delete them for
+    /// good (ADR-0011). Thirty days by product decision; nothing is deleted automatically.</summary>
+    public int QuarantineRetentionDays { get; set; } = 30;
 
     /// <summary>Set once the welcome tour has been shown, whether it was read through or skipped.
     /// A tool that runs as administrator on someone's own machine gets to explain itself once, not
