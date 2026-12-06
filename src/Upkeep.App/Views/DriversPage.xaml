@@ -64,8 +64,8 @@
                                 Margin="20,16"
                                 Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.Drivers}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.Drivers}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:DriverDisplay">
                                         <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
                                             <Grid.ColumnDefinitions>
@@ -96,8 +96,8 @@
                                                 VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 

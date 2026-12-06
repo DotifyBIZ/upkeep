@@ -144,8 +144,8 @@
                     HorizontalAlignment="Left"
                     Visibility="{x:Bind ViewModel.HasNoRecentActivity, Mode=OneWay}" />
 
-                <ItemsControl ItemsSource="{x:Bind ViewModel.RecentActivity}">
-                    <ItemsControl.ItemTemplate>
+                <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.RecentActivity}">
+                    <ListView.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:HistorySessionDisplay">
                             <Border Style="{StaticResource DotifyCardStyle}" Padding="18,14" Margin="0,0,0,8">
                                 <Grid>
@@ -165,8 +165,8 @@
                                 </Grid>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ListView.ItemTemplate>
+                </ListView>
             </StackPanel>
         </Grid>
     </ScrollViewer>

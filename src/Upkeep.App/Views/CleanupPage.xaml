@@ -120,7 +120,7 @@
                                 <TextBlock x:Uid="CleanupUserSectionHeader" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" />
                                 <TextBlock x:Uid="CleanupUserSectionNote" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
                             </StackPanel>
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.UserCategories}" ItemTemplate="{StaticResource CategoryRowTemplate}" />
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.UserCategories}" ItemTemplate="{StaticResource CategoryRowTemplate}" />
                         </StackPanel>
                     </Border>
 
@@ -143,7 +143,7 @@
                                     Visibility="{x:Bind ViewModel.CanIncludeSystemItems, Mode=OneWay}"
                                     Command="{x:Bind ViewModel.IncludeSystemItemsCommand}" />
                             </Grid>
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.SystemCategories}" ItemTemplate="{StaticResource CategoryRowTemplate}" />
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.SystemCategories}" ItemTemplate="{StaticResource CategoryRowTemplate}" />
                         </StackPanel>
                     </Border>
 
@@ -181,8 +181,8 @@
                                 Severity="Warning"
                                 IsClosable="False" />
 
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.CustomRules}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.CustomRules}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="x:String">
                                         <Grid ColumnSpacing="8" Margin="0,2">
                                             <Grid.ColumnDefinitions>
@@ -204,8 +204,8 @@
                                             </Button>
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Expander>
                 </StackPanel>

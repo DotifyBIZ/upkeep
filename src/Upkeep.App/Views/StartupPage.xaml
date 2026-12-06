@@ -269,8 +269,8 @@
                     <Border Style="{StaticResource DotifyCardStyle}" Padding="0" Visibility="{x:Bind SpeedCheck.HasRecommendations, Mode=OneWay}">
                         <StackPanel>
                             <TextBlock x:Uid="SpeedCheckRecommendationsHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" Margin="20,16,20,8" />
-                            <ItemsControl ItemsSource="{x:Bind SpeedCheck.Recommendations}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind SpeedCheck.Recommendations}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:SpeedRecommendation">
                                         <Grid Padding="20,12" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,1,0,0">
                                             <Grid.ColumnDefinitions>
@@ -288,8 +288,8 @@
                                             <Button Grid.Column="2" x:Uid="SpeedCheckReviewButton" Tag="{x:Bind TargetTab}" Click="OnRecommendationClicked" VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
@@ -361,7 +361,7 @@
                             Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
                         <!--  The template is swapped by the RowLayout visual states at the top of the page.  -->
-                        <ItemsControl x:Name="StartupItemsList" ItemsSource="{x:Bind ViewModel.Items}" ItemTemplate="{StaticResource StartupItemWideTemplate}" />
+                        <ListView Style="{StaticResource UpkeepRowListStyle}" x:Name="StartupItemsList" ItemsSource="{x:Bind ViewModel.Items}" ItemTemplate="{StaticResource StartupItemWideTemplate}" />
                     </StackPanel>
                 </Border>
                 </StackPanel>
@@ -409,8 +409,8 @@
                                 Margin="20,16"
                                 Visibility="{x:Bind Services.IsEmpty, Mode=OneWay}" />
 
-                            <ItemsControl ItemsSource="{x:Bind Services.Items}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind Services.Items}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:ServiceItemDisplay">
                                         <!--  Widths must match the header grid above.  -->
                                         <Grid Padding="20,10" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,0,0,1">
@@ -452,8 +452,8 @@
                                                 VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
@@ -570,8 +570,8 @@
                                 <TextBlock x:Uid="PerformanceBackgroundHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
                                 <TextBlock x:Uid="PerformanceBackgroundNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left" />
                             </StackPanel>
-                            <ItemsControl ItemsSource="{x:Bind Performance.BackgroundApps}">
-                                <ItemsControl.ItemTemplate>
+                            <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind Performance.BackgroundApps}">
+                                <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="viewmodels:BackgroundAppDisplay">
                                         <Grid Padding="20,8" ColumnSpacing="16" BorderBrush="{ThemeResource DotifyColorBorderBrush}" BorderThickness="0,1,0,0">
                                             <Grid.ColumnDefinitions>
@@ -592,8 +592,8 @@
                                                 VerticalAlignment="Center" />
                                         </Grid>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ListView.ItemTemplate>
+                            </ListView>
                         </StackPanel>
                     </Border>
 
