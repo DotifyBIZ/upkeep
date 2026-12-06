@@ -27,8 +27,6 @@ Montserrat ships as a variable font in `Assets/Fonts/Montserrat-Variable.ttf` (S
 | Data: the current or reached item (usage bars, the latest boot, a reached milestone) | `{ThemeResource DotifyColorSecondaryBrush}`, with `DotifyColorSecondaryFgBrush` for a glyph on it |
 | Data: everything else in the same chart | `{ThemeResource DotifyColorBorderStrongBrush}` |
 | Font sizes | `{StaticResource DotifyTextXs}` … `DotifyText3xl` (12, 14, 16, 18, 20, 24, 30) |
-| Corners of panels, banners and tiles | `{StaticResource DotifyRadius}` (15) |
-| Corners of pills: badges, tags, avatars, bar tracks | `{StaticResource DotifyRadiusFull}` |
 | The one primary action on a page | `Style="{StaticResource DotifyPrimaryButtonStyle}"` |
 
 - **Themes:** content follows the Windows light or dark setting. Every colour above is a theme brush, so use `{ThemeResource}` for brushes and `{StaticResource}` for sizes and styles.
