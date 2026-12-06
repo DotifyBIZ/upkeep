@@ -1,37 +1,40 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Upkeep.App.Core.Abstractions;
+using Upkeep.App.Core.Drivers;
 using Upkeep.App.Core.Formatting;
 using Upkeep.App.Core.Logging;
+using Upkeep.App.Core.Performance;
+using Upkeep.App.Core.Platform;
 using Upkeep.App.Core.Sessions;
 using Upkeep.App.Core.Storage;
+using Upkeep.App.Core.Updates;
 
 namespace Upkeep.App.ViewModels;
 
 /// <summary>
-/// Home: where the disk stands, whether a cleanup is overdue, and what Upkeep did recently.
+/// Home: five checks on how this PC stands, what Upkeep did recently, and the drives.
 /// <para>
-/// An earlier version of this class deliberately had none of that — no health status, no nudge —
-/// on the reasoning that Home should be a starting point, not a dashboard. The status below is the
-/// reversal of that call, made once there was a real design to react to rather than a hypothetical
-/// one. It stays honest about a real trade-off: only signals the shell already knows without elevating
-/// — the last *completed* cleanup session and today's drive usage — ever back it, never a live
-/// rescan and never anything that would need the helper, so opening Home never carries the cost or
-/// the prompt either of those would.
+/// The score is a count of checks that look good, never a number out of 100: every check is a
+/// fact Upkeep already holds, so there is nothing to weight and nothing to invent. Home only reads
+/// what is already there — drive usage, the journal, the HKLM pause value, and whatever Speed check
+/// and the driver search read earlier this run. It never scans and never raises an administrator
+/// prompt; a check it can't back up says "Not checked" rather than guessing.
 /// </para>
 /// </summary>
 public sealed partial class HomeViewModel : ObservableObject
 {
-    /// <summary>A cleanup older than this reads as overdue rather than recent.</summary>
-    private const int StaleCleanupDays = 14;
-
-    /// <summary>A drive at or beyond this usage is worth a nudge, not just a number in a list.</summary>
+    /// <summary>A drive at or beyond this usage (under 10% free) is running low.</summary>
     private const double LowDiskThreshold = 0.90;
 
     private readonly IDriveScanner _driveScanner;
     private readonly IUpdateCheckService _updateCheckService;
     private readonly ISessionJournal _journal;
+    private readonly IBootPerformanceSource _bootPerformance;
+    private readonly DriverUpdateStatus _driverUpdates;
+    private readonly IRegistryProbe _registry;
     private readonly ILocalizationService _localization;
     private readonly IAppLogger _logger;
     private readonly TimeProvider _timeProvider;
@@ -48,30 +51,23 @@ public sealed partial class HomeViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsLoading { get; set; }
 
-    /// <summary>True once a completed cleanup exists and it's recent enough not to need attention.</summary>
+    /// <summary>"3 of 5 checks look good".</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsHealthAttention))]
-    public partial bool IsHealthGood { get; set; } = true;
+    public partial string ScoreHeadline { get; set; } = string.Empty;
 
-    /// <summary>The XAML-friendly inverse of <see cref="IsHealthGood"/> — two Borders switch on
-    /// this pair rather than one Border switching brushes through a converter written for it alone.</summary>
-    public bool IsHealthAttention => !IsHealthGood;
-
+    /// <summary>True once the checks are worth showing: loaded, and not a first run.</summary>
     [ObservableProperty]
-    public partial string HealthHeadline { get; set; } = string.Empty;
+    public partial bool HasChecks { get; set; }
 
+    /// <summary>Upkeep has never done anything here, so there is no score to give yet.</summary>
     [ObservableProperty]
-    public partial string HealthDetail { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial bool HasNextAction { get; set; }
-
-    [ObservableProperty]
-    public partial string NextActionTitle { get; set; } = string.Empty;
+    public partial bool IsFirstRun { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNoRecentActivity))]
     public partial bool HasLoadedActivity { get; set; }
+
+    public ObservableCollection<HealthCheckDisplay> Checks { get; } = [];
 
     public ObservableCollection<DriveDisplay> Drives { get; } = [];
 
@@ -86,6 +82,9 @@ public sealed partial class HomeViewModel : ObservableObject
         IDriveScanner driveScanner,
         IUpdateCheckService updateCheckService,
         ISessionJournal journal,
+        IBootPerformanceSource bootPerformance,
+        DriverUpdateStatus driverUpdates,
+        IRegistryProbe registry,
         ILocalizationService localization,
         IAppLogger logger,
         TimeProvider? timeProvider = null)
@@ -93,6 +92,9 @@ public sealed partial class HomeViewModel : ObservableObject
         _driveScanner = driveScanner;
         _updateCheckService = updateCheckService;
         _journal = journal;
+        _bootPerformance = bootPerformance;
+        _driverUpdates = driverUpdates;
+        _registry = registry;
         _localization = localization;
         _logger = logger;
         _timeProvider = timeProvider ?? TimeProvider.System;
@@ -108,11 +110,11 @@ public sealed partial class HomeViewModel : ObservableObject
         _ => "HomeGreetingNight",
     };
 
-    /// <summary>A cleanup completed more than <see cref="StaleCleanupDays"/> days ago is overdue.</summary>
+    /// <summary>A cleanup is due once a calendar month has passed — the rhythm Milestones counts in.</summary>
     public static bool IsCleanupStale(DateTimeOffset lastCompletedCleanupAt, DateTimeOffset now) =>
-        (now - lastCompletedCleanupAt).TotalDays > StaleCleanupDays;
+        now > lastCompletedCleanupAt.AddMonths(1);
 
-    /// <summary>A drive at or beyond <see cref="LowDiskThreshold"/> usage is worth surfacing.</summary>
+    /// <summary>A drive at or beyond <see cref="LowDiskThreshold"/> usage is running low.</summary>
     public static bool IsDriveLow(double usedFraction) => usedFraction >= LowDiskThreshold;
 
     public async Task LoadAsync(CancellationToken cancellationToken = default)
@@ -120,8 +122,16 @@ public sealed partial class HomeViewModel : ObservableObject
         IsLoading = true;
         try
         {
-            LoadDrives();
-            await LoadFromJournalAsync(cancellationToken);
+            var drives = _driveScanner.GetFixedDrives();
+            LoadDrives(drives);
+
+            var sessions = await LoadFromJournalAsync(cancellationToken);
+
+            // Never prompts: the timings come only if the helper is already running or Speed check
+            // read them earlier this run.
+            await _bootPerformance.ReadAsync(allowPrompt: false, cancellationToken);
+
+            BuildChecks(drives, sessions);
             await CheckForUpdateAsync(cancellationToken);
         }
         finally
@@ -130,12 +140,11 @@ public sealed partial class HomeViewModel : ObservableObject
         }
     }
 
-    private void LoadDrives()
+    private void LoadDrives(IReadOnlyList<DriveSnapshot> drives)
     {
         Drives.Clear();
-        DriveSnapshot? worstLowDrive = null;
 
-        foreach (var drive in _driveScanner.GetFixedDrives())
+        foreach (var drive in drives)
         {
             string summary = _localization.GetString(
                 "DriveFreeOfTotalFormat",
@@ -143,33 +152,14 @@ public sealed partial class HomeViewModel : ObservableObject
                 ByteSize.Format(drive.TotalBytes));
 
             Drives.Add(new DriveDisplay(drive.Name, summary, drive.UsedFraction));
-
-            if (IsDriveLow(drive.UsedFraction) && (worstLowDrive is null || drive.UsedFraction > worstLowDrive.UsedFraction))
-            {
-                worstLowDrive = drive;
-            }
-        }
-
-        if (worstLowDrive is not null)
-        {
-            HasNextAction = true;
-            NextActionTitle = _localization.GetString(
-                "HomeNextActionLowDiskTitleFormat",
-                worstLowDrive.Name,
-                (int)Math.Round(worstLowDrive.UsedFraction * 100));
-        }
-        else
-        {
-            HasNextAction = false;
         }
     }
 
     /// <summary>
-    /// Reads the journal already on disk — no rescan, so this costs nothing a page load doesn't
-    /// already pay elsewhere in the app. One read backs both the status and the activity list:
-    /// they were a read each, which walked every session manifest twice on every visit to Home.
+    /// Reads the journal already on disk — no rescan. One read backs both the cleanup check and
+    /// the activity list. Null when the journal can't be read, which is not the same as empty.
     /// </summary>
-    private async Task LoadFromJournalAsync(CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<SessionManifest>?> LoadFromJournalAsync(CancellationToken cancellationToken)
     {
         RecentActivity.Clear();
 
@@ -181,22 +171,18 @@ public sealed partial class HomeViewModel : ObservableObject
         {
             var sessions = await _journal.ListAsync(cancellationToken);
 
-            EvaluateHealth(sessions);
-
             // Newest first already, per the journal's own contract — Home just takes the front of it.
             foreach (var session in sessions.Take(3))
             {
                 RecentActivity.Add(HistoryViewModel.BuildDisplay(session, _localization));
             }
+
+            return sessions;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // The journal is unreadable for some reason a scan didn't cause; Home says nothing
-            // rather than guessing at a status it can't actually back up.
             await _logger.LogWarningAsync($"Home could not read session history: {ex.Message}", cancellationToken);
-            IsHealthGood = true;
-            HealthHeadline = string.Empty;
-            HealthDetail = string.Empty;
+            return null;
         }
         finally
         {
@@ -204,37 +190,151 @@ public sealed partial class HomeViewModel : ObservableObject
         }
     }
 
-    /// <summary>The last *completed* cleanup decides the status — an interrupted one says nothing
-    /// about whether this machine has actually been cleaned.</summary>
-    private void EvaluateHealth(IReadOnlyList<SessionManifest> sessions)
+    private void BuildChecks(IReadOnlyList<DriveSnapshot> drives, IReadOnlyList<SessionManifest>? sessions)
     {
-        var lastCleanup = sessions.FirstOrDefault(session => session.Kind == SessionKind.Cleanup && session.CompletedAt is not null);
+        Checks.Clear();
 
-        if (lastCleanup is null)
+        // Nothing has ever happened here, so a score would only count defaults. Say so instead.
+        IsFirstRun = sessions is { Count: 0 };
+        if (IsFirstRun)
         {
-            IsHealthGood = false;
-            HealthHeadline = _localization.GetString("HomeHealthAttentionHeadline");
-            HealthDetail = _localization.GetString("HomeHealthNeverCleanedDetail");
+            HasChecks = false;
             return;
         }
 
-        var completedAt = lastCleanup.CompletedAt!.Value;
-        string whenDisplay = completedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
+        Checks.Add(DiskCheck(drives));
+        Checks.Add(CleanupCheck(sessions));
+        Checks.Add(StartupCheck(_bootPerformance.Cached));
+        Checks.Add(DriversCheck());
+        Checks.Add(WindowsUpdateCheck());
 
-        if (IsCleanupStale(completedAt, _timeProvider.GetUtcNow()))
-        {
-            IsHealthGood = false;
-            HealthHeadline = _localization.GetString("HomeHealthAttentionHeadline");
-            HealthDetail = _localization.GetString("HomeHealthStaleFormat", whenDisplay);
-            return;
-        }
-
-        IsHealthGood = true;
-        HealthHeadline = _localization.GetString("HomeHealthGoodHeadline");
-        HealthDetail = lastCleanup.FreedBytes > 0
-            ? _localization.GetString("HomeHealthGoodWithFreedFormat", whenDisplay, ByteSize.Format(lastCleanup.FreedBytes))
-            : _localization.GetString("HomeHealthGoodFormat", whenDisplay);
+        ScoreHeadline = _localization.GetString("HomeScoreFormat", Checks.Count(check => check.IsGood), Checks.Count);
+        HasChecks = true;
     }
+
+    private HealthCheckDisplay DiskCheck(IReadOnlyList<DriveSnapshot> drives)
+    {
+        var fullest = drives.MaxBy(drive => drive.UsedFraction);
+        if (fullest is null)
+        {
+            return Check("HomeCheckDisk", _localization.GetString("HomeCheckNotCheckedDetail"), HealthStatus.NotChecked);
+        }
+
+        // The letter, not the label: "Local Disk" doesn't say which drive is running low.
+        string detail = _localization.GetString(
+            "HomeCheckDiskFormat",
+            fullest.RootPath.TrimEnd('\\'),
+            ByteSize.Format(fullest.FreeBytes),
+            ByteSize.Format(fullest.TotalBytes));
+
+        return IsDriveLow(fullest.UsedFraction)
+            ? Check("HomeCheckDisk", detail, HealthStatus.Attention, "HomeActionFindLargeFiles", "Files")
+            : Check("HomeCheckDisk", detail, HealthStatus.Good);
+    }
+
+    /// <summary>The last *completed* cleanup decides it — an interrupted one cleaned nothing.</summary>
+    private HealthCheckDisplay CleanupCheck(IReadOnlyList<SessionManifest>? sessions)
+    {
+        if (sessions is null)
+        {
+            return Check("HomeCheckCleanup", _localization.GetString("HomeCheckNotCheckedDetail"), HealthStatus.NotChecked);
+        }
+
+        var last = sessions.FirstOrDefault(session => session.Kind == SessionKind.Cleanup && session.CompletedAt is not null);
+        if (last?.CompletedAt is not DateTimeOffset completedAt)
+        {
+            return Check("HomeCheckCleanup", _localization.GetString("HomeCheckNeverCleaned"), HealthStatus.Attention, "HomeActionCleanUp", "Cleanup");
+        }
+
+        string when = completedAt.ToLocalTime().ToString("d", CultureInfo.CurrentCulture);
+
+        // Nothing freed is reported as nothing, not as "0 B freed".
+        string detail = last.FreedBytes > 0
+            ? _localization.GetString("HomeCheckCleanupFreedFormat", when, ByteSize.Format(last.FreedBytes))
+            : when;
+
+        return IsCleanupStale(completedAt, _timeProvider.GetUtcNow())
+            ? Check("HomeCheckCleanup", detail, HealthStatus.Attention, "HomeActionCleanUp", "Cleanup")
+            : Check("HomeCheckCleanup", detail, HealthStatus.Good);
+    }
+
+    /// <summary>Windows' own verdict on the last start; Upkeep sets no threshold of its own.</summary>
+    private HealthCheckDisplay StartupCheck(BootPerformance? performance)
+    {
+        if (performance is null)
+        {
+            return Check("HomeCheckStartup", _localization.GetString("HomeCheckStartupNotMeasured"), HealthStatus.NotChecked, "HomeActionOpenSpeedCheck", "Startup");
+        }
+
+        // Newest first, per BootPerformance.
+        if (performance.Boots.Count == 0)
+        {
+            return Check("HomeCheckStartup", _localization.GetString("HomeCheckStartupNoTimings"), HealthStatus.NotChecked);
+        }
+
+        var last = performance.Boots[0];
+
+        string seconds = _localization.GetString(
+            "CommonSecondsFormat",
+            last.Duration.TotalSeconds.ToString("0", CultureInfo.CurrentCulture));
+        string detail = _localization.GetString("HomeCheckStartupFormat", seconds);
+
+        return last.IsDegraded
+            ? Check("HomeCheckStartup", detail, HealthStatus.Attention, "HomeActionReviewStartup", "Startup")
+            : Check("HomeCheckStartup", detail, HealthStatus.Good);
+    }
+
+    private HealthCheckDisplay DriversCheck()
+    {
+        if (_driverUpdates.CheckedAt is null)
+        {
+            return Check("HomeCheckDrivers", _localization.GetString("HomeCheckNotCheckedDetail"), HealthStatus.NotChecked, "HomeActionCheck", "Drivers");
+        }
+
+        return _driverUpdates.UpdatesFound == 0
+            ? Check("HomeCheckDrivers", _localization.GetString("HomeCheckDriversUpToDate"), HealthStatus.Good)
+            : Check(
+                "HomeCheckDrivers",
+                _localization.GetString("HomeCheckDriversFoundFormat", _driverUpdates.UpdatesFound),
+                HealthStatus.Attention,
+                "HomeActionReviewDrivers",
+                "Drivers");
+    }
+
+    /// <summary>Read from the same HKLM value Settings writes; readable without elevation.</summary>
+    private HealthCheckDisplay WindowsUpdateCheck()
+    {
+        var expiry = WindowsUpdatePolicy.ParseTime(_registry.GetStringValue(
+            RegistryHiveName.LocalMachine,
+            WindowsUpdatePolicy.PauseKeyPath,
+            WindowsUpdatePolicy.PauseExpiryValueName));
+
+        if (expiry is DateTimeOffset until && WindowsUpdatePolicy.IsPauseActive(expiry, _timeProvider.GetUtcNow()))
+        {
+            return Check(
+                "HomeCheckWindowsUpdate",
+                _localization.GetString("HomeCheckUpdatesPausedFormat", until.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)),
+                HealthStatus.Attention,
+                "HomeActionReviewUpdates",
+                "Drivers");
+        }
+
+        return Check("HomeCheckWindowsUpdate", _localization.GetString("HomeCheckUpdatesOn"), HealthStatus.Good);
+    }
+
+    private HealthCheckDisplay Check(string nameKey, string detail, HealthStatus status, string? actionKey = null, string? target = null) =>
+        new(
+            _localization.GetString(nameKey),
+            detail,
+            status,
+            _localization.GetString(status switch
+            {
+                HealthStatus.Good => "HomeStatusGood",
+                HealthStatus.Attention => "HomeStatusAttention",
+                _ => "HomeStatusNotChecked",
+            }),
+            actionKey is null ? null : _localization.GetString(actionKey),
+            target);
 
     private async Task CheckForUpdateAsync(CancellationToken cancellationToken)
     {

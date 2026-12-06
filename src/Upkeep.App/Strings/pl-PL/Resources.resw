@@ -112,9 +112,6 @@
   <data name="HomeUpdateActionButton.Content">
     <value>Zobacz wydanie</value>
   </data>
-  <data name="HomeNextActionButton.Content">
-    <value>Przejrzyj pliki</value>
-  </data>
 
   <!-- Start, teksty budowane w kodzie -->
   <data name="HomeGreetingMorning">
@@ -132,29 +129,95 @@
   <data name="HomeUpdateAvailableFormat">
     <value>Dostępny jest Upkeep {0}.</value>
   </data>
-  <data name="HomeHealthGoodHeadline">
-    <value>Wygląda dobrze</value>
+  <data name="HomeChecksNote.Text">
+    <value>Odczytane z tego, co już jest na tym komputerze, gdy otwierasz stronę główną. Nic nie jest skanowane ani zmieniane.</value>
   </data>
-  <data name="HomeHealthAttentionHeadline">
-    <value>Czas na porządki</value>
+  <data name="HomeFirstRunTitle.Text">
+    <value>Jeszcze nie ma czego ocenić</value>
   </data>
-  <data name="HomeHealthGoodFormat">
-    <value>Ostatnio czyszczono {0}.</value>
+  <data name="HomeFirstRunDetail.Text">
+    <value>Upkeep jeszcze nie przyjrzał się temu komputerowi. Uruchom skanowanie, a te kontrole się uzupełnią. Skanowanie tylko odczytuje; to Ty decydujesz, co się zmieni.</value>
   </data>
-  <data name="HomeHealthGoodWithFreedFormat">
-    <value>Ostatnio czyszczono {0} — zwolniono {1}.</value>
+  <data name="HomeScoreFormat">
+    <value>Dobrze wygląda {0} z {1} kontroli</value>
   </data>
-  <data name="HomeHealthNeverCleanedDetail">
-    <value>Nie wykonano jeszcze czyszczenia.</value>
+  <data name="HomeStatusGood">
+    <value>Dobrze</value>
   </data>
-  <data name="HomeHealthStaleFormat">
-    <value>Ostatnie czyszczenie: {0}.</value>
+  <data name="HomeStatusAttention">
+    <value>Warto sprawdzić</value>
   </data>
-  <data name="HomeNextActionLowDiskTitleFormat">
-    <value>Dysk {0} jest zapełniony w {1}%</value>
+  <data name="HomeStatusNotChecked">
+    <value>Niesprawdzone</value>
   </data>
-  <data name="HomeNextActionLowDiskDetail">
-    <value>Warto sprawdzić duże pliki i duplikaty.</value>
+  <data name="HomeCheckNotCheckedDetail">
+    <value>Jeszcze nie sprawdzono</value>
+  </data>
+  <data name="HomeCheckDisk">
+    <value>Miejsce na dysku</value>
+  </data>
+  <data name="HomeCheckDiskFormat">
+    <value>{0} wolne {1} z {2}</value>
+  </data>
+  <data name="HomeCheckCleanup">
+    <value>Ostatnie czyszczenie</value>
+  </data>
+  <data name="HomeCheckNeverCleaned">
+    <value>Jeszcze nie było czyszczenia</value>
+  </data>
+  <data name="HomeCheckCleanupFreedFormat">
+    <value>{0}, zwolniono {1}</value>
+  </data>
+  <data name="HomeCheckStartup">
+    <value>Czas uruchamiania</value>
+  </data>
+  <data name="HomeCheckStartupNotMeasured">
+    <value>Jeszcze nie zmierzono</value>
+  </data>
+  <data name="HomeCheckStartupNoTimings">
+    <value>Windows nie zmierzył jeszcze żadnego uruchomienia</value>
+  </data>
+  <data name="HomeCheckStartupFormat">
+    <value>{0} przy ostatnim uruchomieniu, zmierzone przez Windows</value>
+  </data>
+  <data name="HomeCheckDrivers">
+    <value>Sterowniki</value>
+  </data>
+  <data name="HomeCheckDriversUpToDate">
+    <value>Windows Update nie oferuje aktualizacji</value>
+  </data>
+  <data name="HomeCheckDriversFoundFormat">
+    <value>Aktualizacje oferowane przez Windows Update: {0}</value>
+  </data>
+  <data name="HomeCheckWindowsUpdate">
+    <value>Windows Update</value>
+  </data>
+  <data name="HomeCheckUpdatesOn">
+    <value>Włączone, bez wstrzymania</value>
+  </data>
+  <data name="HomeCheckUpdatesPausedFormat">
+    <value>Wstrzymane do {0}</value>
+  </data>
+  <data name="HomeActionFindLargeFiles">
+    <value>Znajdź duże pliki</value>
+  </data>
+  <data name="HomeActionCleanUp">
+    <value>Wyczyść</value>
+  </data>
+  <data name="HomeActionOpenSpeedCheck">
+    <value>Otwórz test szybkości</value>
+  </data>
+  <data name="HomeActionReviewStartup">
+    <value>Przejrzyj uruchamianie</value>
+  </data>
+  <data name="HomeActionCheck">
+    <value>Sprawdź</value>
+  </data>
+  <data name="HomeActionReviewDrivers">
+    <value>Przejrzyj sterowniki</value>
+  </data>
+  <data name="HomeActionReviewUpdates">
+    <value>Przejrzyj aktualizacje</value>
   </data>
   <data name="DriveFreeOfTotalFormat">
     <value>{0} wolne z {1}</value>

@@ -146,6 +146,7 @@ public partial class App : Application
         services.AddTransient<ILaunchHistory, UserAssistLaunchHistory>();
         services.AddSingleton<IWindowsUiLauncher, WindowsUiLauncher>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
+        services.AddSingleton<DriverUpdateStatus>();
 
         // Read once: the edition cannot change while the app is running.
         services.AddSingleton(provider => new WindowsEditionProbe(provider.GetRequiredService<IRegistryProbe>()).Read());

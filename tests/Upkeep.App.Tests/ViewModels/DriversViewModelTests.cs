@@ -18,6 +18,7 @@ public class DriversViewModelTests : IDisposable
     private readonly FakeWindowsUiLauncher _launcher = new();
     private readonly FakeRegistryReader _registry = new();
     private readonly SessionJournal _journal;
+    private readonly DriverUpdateStatus _updateStatus = new();
 
     public DriversViewModelTests() => _journal = new SessionJournal(_journalDirectory);
 
@@ -42,6 +43,7 @@ public class DriversViewModelTests : IDisposable
         _registry,
         new WindowsEditionInfo(edition.ToString(), edition),
         _journal,
+        _updateStatus,
         new FakeLocalizationService(),
         new FakeAppLogger(),
         new FixedTimeProvider(Now));
@@ -181,6 +183,22 @@ public class DriversViewModelTests : IDisposable
         Assert.Equal("DriversSearchFailed", viewModel.SearchSummary);
         Assert.Equal(2, viewModel.Drivers.Count);
         Assert.All(viewModel.Drivers, driver => Assert.Null(driver.HasUpdate));
+
+        // A search that never ran tells Home nothing either.
+        Assert.Null(_updateStatus.CheckedAt);
+    }
+
+    [Fact]
+    public async Task CheckForUpdatesAsync_Succeeded_TellsHomeWhatItFound()
+    {
+        GiveTwoDrivers();
+        _elevation.DriverUpdates.Add(new DriverUpdate("NVIDIA - Display - NVIDIA GeForce RTX 4070", "NVIDIA GeForce RTX 4070"));
+
+        var viewModel = await LoadedAsync();
+        await viewModel.CheckForUpdatesAsync(CancellationToken.None);
+
+        Assert.Equal(Now, _updateStatus.CheckedAt);
+        Assert.Equal(1, _updateStatus.UpdatesFound);
     }
 
     [Fact]

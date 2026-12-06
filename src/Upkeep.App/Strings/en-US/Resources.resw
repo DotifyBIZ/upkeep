@@ -112,9 +112,6 @@
   <data name="HomeUpdateActionButton.Content">
     <value>View release</value>
   </data>
-  <data name="HomeNextActionButton.Content">
-    <value>Review files</value>
-  </data>
 
   <!-- Home, built in code -->
   <data name="HomeGreetingMorning">
@@ -132,29 +129,95 @@
   <data name="HomeUpdateAvailableFormat">
     <value>Upkeep {0} is available.</value>
   </data>
-  <data name="HomeHealthGoodHeadline">
-    <value>Looking good</value>
+  <data name="HomeChecksNote.Text">
+    <value>Read from what's already on this PC when you open Home. Nothing is scanned or changed.</value>
   </data>
-  <data name="HomeHealthAttentionHeadline">
-    <value>Time for a cleanup</value>
+  <data name="HomeFirstRunTitle.Text">
+    <value>Nothing to go on yet</value>
   </data>
-  <data name="HomeHealthGoodFormat">
-    <value>Last cleaned {0}.</value>
+  <data name="HomeFirstRunDetail.Text">
+    <value>Upkeep hasn't looked at this PC yet. Run a scan and these checks fill in. The scan only reads; you choose what changes.</value>
   </data>
-  <data name="HomeHealthGoodWithFreedFormat">
-    <value>Last cleaned {0} — freed {1}.</value>
+  <data name="HomeScoreFormat">
+    <value>{0} of {1} checks look good</value>
   </data>
-  <data name="HomeHealthNeverCleanedDetail">
-    <value>You haven't run a cleanup scan yet.</value>
+  <data name="HomeStatusGood">
+    <value>Good</value>
   </data>
-  <data name="HomeHealthStaleFormat">
-    <value>Your last cleanup was on {0}.</value>
+  <data name="HomeStatusAttention">
+    <value>Worth a look</value>
   </data>
-  <data name="HomeNextActionLowDiskTitleFormat">
-    <value>{0} is {1}% full</value>
+  <data name="HomeStatusNotChecked">
+    <value>Not checked</value>
   </data>
-  <data name="HomeNextActionLowDiskDetail">
-    <value>Large and duplicate files might be worth a look.</value>
+  <data name="HomeCheckNotCheckedDetail">
+    <value>Not checked yet</value>
+  </data>
+  <data name="HomeCheckDisk">
+    <value>Disk space</value>
+  </data>
+  <data name="HomeCheckDiskFormat">
+    <value>{0} {1} free of {2}</value>
+  </data>
+  <data name="HomeCheckCleanup">
+    <value>Last cleanup</value>
+  </data>
+  <data name="HomeCheckNeverCleaned">
+    <value>No cleanup yet</value>
+  </data>
+  <data name="HomeCheckCleanupFreedFormat">
+    <value>{0}, {1} freed</value>
+  </data>
+  <data name="HomeCheckStartup">
+    <value>Startup time</value>
+  </data>
+  <data name="HomeCheckStartupNotMeasured">
+    <value>Not measured yet</value>
+  </data>
+  <data name="HomeCheckStartupNoTimings">
+    <value>Windows hasn't timed a start yet</value>
+  </data>
+  <data name="HomeCheckStartupFormat">
+    <value>{0} at the last start, measured by Windows</value>
+  </data>
+  <data name="HomeCheckDrivers">
+    <value>Drivers</value>
+  </data>
+  <data name="HomeCheckDriversUpToDate">
+    <value>No updates offered by Windows Update</value>
+  </data>
+  <data name="HomeCheckDriversFoundFormat">
+    <value>Updates offered by Windows Update: {0}</value>
+  </data>
+  <data name="HomeCheckWindowsUpdate">
+    <value>Windows Update</value>
+  </data>
+  <data name="HomeCheckUpdatesOn">
+    <value>On, not paused</value>
+  </data>
+  <data name="HomeCheckUpdatesPausedFormat">
+    <value>Paused until {0}</value>
+  </data>
+  <data name="HomeActionFindLargeFiles">
+    <value>Find large files</value>
+  </data>
+  <data name="HomeActionCleanUp">
+    <value>Clean up</value>
+  </data>
+  <data name="HomeActionOpenSpeedCheck">
+    <value>Open Speed check</value>
+  </data>
+  <data name="HomeActionReviewStartup">
+    <value>Review startup</value>
+  </data>
+  <data name="HomeActionCheck">
+    <value>Check</value>
+  </data>
+  <data name="HomeActionReviewDrivers">
+    <value>Review drivers</value>
+  </data>
+  <data name="HomeActionReviewUpdates">
+    <value>Review updates</value>
   </data>
   <data name="DriveFreeOfTotalFormat">
     <value>{0} free of {1}</value>
