@@ -1583,4 +1583,19 @@
   <data name="CleanupStorageSenseRefused">
     <value>Windows didn't change Storage Sense. The log has the details.</value>
   </data>
+  <data name="SettingsReminderLabel.Text">
+    <value>Monthly reminder</value>
+  </data>
+  <data name="SettingsReminderNote.Text">
+    <value>On the 20th of each month, Windows shows one notification if you haven't run Upkeep that month. It's a task named “Upkeep monthly reminder” in Task Scheduler, and it never cleans or changes anything.</value>
+  </data>
+  <data name="SettingsReminderRefused">
+    <value>Task Scheduler didn't make the change. The log has the details.</value>
+  </data>
+  <data name="ReminderNotificationTitle">
+    <value>Time for this month's upkeep</value>
+  </data>
+  <data name="ReminderNotificationBody">
+    <value>Nothing has been cleaned or checked this month. Open Upkeep to see what needs attention.</value>
+  </data>
 </root>

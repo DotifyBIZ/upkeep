@@ -42,6 +42,12 @@ All under `%LocalAppData%\Upkeep`.
 | `Sessions\` | The session journal that History reads and reverts. |
 | `Quarantine\` | Files moved aside instead of deleted. |
 
+Outside that folder, only if the person turns on the monthly reminder in Settings
+([ADR 0012](adr/0012-monthly-reminder-scheduled-task.md)): a scheduled task named
+`Upkeep monthly reminder` that runs `Upkeep.App.exe --reminder` as that user without elevation,
+and the notification app id `HKCU\Software\Classes\AppUserModelId\Dotify.Upkeep`. Both are off
+by default and removed by the uninstaller.
+
 ## Configuration
 
 There are no environment variables. Settings are in the app, or in `settings.json`. A missing or

@@ -85,6 +85,29 @@
                     </StackPanel>
                 </Border>
 
+                <!--  Monthly reminder (ADR-0012)  -->
+                <Border Style="{StaticResource DotifyCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Name="ReminderLabel" x:Uid="SettingsReminderLabel" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                            <TextBlock x:Uid="SettingsReminderNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Reminder.StatusMessage, Mode=OneWay}" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            Grid.Column="1"
+                            OnContent=""
+                            OffContent=""
+                            AutomationProperties.LabeledBy="{Binding ElementName=ReminderLabel}"
+                            IsOn="{x:Bind Reminder.IsEnabled, Mode=OneWay}"
+                            Toggled="Reminder_Toggled"
+                            VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
                 <!--  Quarantine  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="12">

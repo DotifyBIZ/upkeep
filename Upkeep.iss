@@ -66,3 +66,8 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+; The monthly reminder (ADR-0012): the app removes its own scheduled task and notification
+; registration, by exit code, before its files go.
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--remove-reminder"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveReminder"

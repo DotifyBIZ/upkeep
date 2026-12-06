@@ -1583,4 +1583,19 @@
   <data name="CleanupStorageSenseRefused">
     <value>Windows nie zmienił ustawienia Czujnika pamięci. Szczegóły są w dzienniku.</value>
   </data>
+  <data name="SettingsReminderLabel.Text">
+    <value>Comiesięczne przypomnienie</value>
+  </data>
+  <data name="SettingsReminderNote.Text">
+    <value>20. dnia każdego miesiąca Windows pokaże jedno powiadomienie, jeśli Upkeep nie był w tym miesiącu uruchamiany. To zadanie „Upkeep monthly reminder” w Harmonogramie zadań; nigdy niczego nie czyści ani nie zmienia.</value>
+  </data>
+  <data name="SettingsReminderRefused">
+    <value>Harmonogram zadań nie wprowadził zmiany. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="ReminderNotificationTitle">
+    <value>Czas na comiesięczne porządki</value>
+  </data>
+  <data name="ReminderNotificationBody">
+    <value>W tym miesiącu nic nie zostało wyczyszczone ani sprawdzone. Otwórz Upkeep i zobacz, co wymaga uwagi.</value>
+  </data>
 </root>

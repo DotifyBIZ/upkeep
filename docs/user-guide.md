@@ -65,6 +65,11 @@ files and settings go back. A quarantined file can only come back while it is st
 
 Settings, Language: follow Windows, English or Polish. A change takes effect after a restart.
 
+### Get a monthly reminder
+
+Settings, Monthly reminder. On the 20th of each month, Windows shows one notification if you
+haven't run Upkeep that month. It never cleans or changes anything. Turn it off in the same place.
+
 ### Turn off the update check
 
 Settings, Updates. See [what Upkeep sends over the network](admin-guide.md#network).
