@@ -151,6 +151,7 @@ public partial class App : Application
         services.AddSingleton<IMachineHealthReader, MachineHealthReader>();
         services.AddSingleton<IStorageSenseSettings, StorageSenseSettings>();
         services.AddSingleton<IPrivacySettings, PrivacySettings>();
+        services.AddSingleton<IRecentListCleaner, RecentListCleaner>();
         services.AddSingleton<IReminderSchedule, ReminderSchedule>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
         services.AddSingleton<DriverUpdateStatus>();

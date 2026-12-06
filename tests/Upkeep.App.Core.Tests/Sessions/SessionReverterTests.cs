@@ -169,6 +169,80 @@ public class SessionReverterTests : IDisposable
     }
 
     [Fact]
+    public async Task RecentLists_ClearedThenReverted_ComeBackWhereTheyWere()
+    {
+        string recent = Path.Combine(_paths.RoamingAppData, "Microsoft", "Windows", "Recent");
+        string jumpLists = Path.Combine(recent, "AutomaticDestinations");
+        Directory.CreateDirectory(jumpLists);
+        string shortcut = Path.Combine(recent, "report.docx.lnk");
+        string jumpList = Path.Combine(jumpLists, "5f7b5f1e01b83767.automaticDestinations-ms");
+        string notOurs = Path.Combine(recent, "desktop.ini");
+        await File.WriteAllTextAsync(shortcut, "lnk");
+        await File.WriteAllTextAsync(jumpList, "jl");
+        await File.WriteAllTextAsync(notOurs, "ini");
+        _registry.AddValue(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey, "a", "notepad");
+        _registry.AddValue(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey, "MRUList", "a");
+
+        var cleaner = new RecentListCleaner(new QuarantineStore(_paths), _journal, _registry, _paths);
+        var counts = cleaner.Scan();
+        Assert.Equal(1, counts.Single(count => count.List == RecentList.RecentFiles).Count);
+        Assert.Equal(1, counts.Single(count => count.List == RecentList.RunHistory).Count);
+
+        var outcome = await cleaner.ClearAsync([RecentList.RecentFiles, RecentList.JumpLists, RecentList.RunHistory, RecentList.TypedPaths]);
+
+        Assert.Equal(3, outcome.ClearedCount);
+        Assert.Equal(0, outcome.FailedCount);
+        Assert.False(File.Exists(shortcut));
+        Assert.False(File.Exists(jumpList));
+        Assert.True(File.Exists(notOurs));
+        Assert.False(_registry.KeyExists(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey));
+
+        var session = Assert.Single(await _journal.ListAsync());
+        Assert.Equal(SessionKind.Privacy, session.Kind);
+        (_, var reverted) = await CreateReverter().RevertAsync(session, CancellationToken.None);
+
+        Assert.Equal(3, reverted.RevertedCount);
+        Assert.True(File.Exists(shortcut));
+        Assert.True(File.Exists(jumpList));
+        Assert.Equal("notepad", _registry.GetStringValue(RegistryHiveName.CurrentUser, RecentListCleaner.RunHistoryKey, "a"));
+    }
+
+    [Fact]
+    public async Task RecentLists_OnlyTheChosenListsAreCleared()
+    {
+        string recent = Path.Combine(_paths.RoamingAppData, "Microsoft", "Windows", "Recent");
+        Directory.CreateDirectory(recent);
+        string shortcut = Path.Combine(recent, "a.lnk");
+        await File.WriteAllTextAsync(shortcut, "lnk");
+        _registry.AddValue(RegistryHiveName.CurrentUser, RecentListCleaner.TypedPathsKey, "url1", "Work");
+
+        var outcome = await new RecentListCleaner(new QuarantineStore(_paths), _journal, _registry, _paths).ClearAsync([RecentList.TypedPaths]);
+
+        Assert.Equal(1, outcome.ClearedCount);
+        Assert.True(File.Exists(shortcut));
+        Assert.False(_registry.KeyExists(RegistryHiveName.CurrentUser, RecentListCleaner.TypedPathsKey));
+    }
+
+    [Fact]
+    public async Task RecentLists_AFileHeldOpen_IsSkippedAndCounted()
+    {
+        string recent = Path.Combine(_paths.RoamingAppData, "Microsoft", "Windows", "Recent");
+        Directory.CreateDirectory(recent);
+        string shortcut = Path.Combine(recent, "held.lnk");
+        await File.WriteAllTextAsync(shortcut, "lnk");
+
+        RecentListClearOutcome outcome;
+        using (new FileStream(shortcut, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            outcome = await new RecentListCleaner(new QuarantineStore(_paths), _journal, _registry, _paths).ClearAsync([RecentList.RecentFiles]);
+        }
+
+        Assert.Equal(0, outcome.ClearedCount);
+        Assert.Equal(1, outcome.FailedCount);
+        Assert.True(File.Exists(shortcut));
+    }
+
+    [Fact]
     public async Task RevertAsync_QuarantinedFile_IsPutBackWhereItCameFrom()
     {
         string original = Path.Combine(_workingDirectory, "leftover.txt");

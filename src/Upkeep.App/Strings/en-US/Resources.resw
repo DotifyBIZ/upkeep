@@ -1652,4 +1652,64 @@
   <data name="HistoryKindPrivacy">
     <value>Privacy</value>
   </data>
+  <data name="PrivacyRecentHeader.Text">
+    <value>Recent lists</value>
+  </data>
+  <data name="PrivacyRecentNote.Text">
+    <value>What Windows remembers you opened or typed. Browser caches are in Cleanup; history, cookies and passwords are never touched.</value>
+  </data>
+  <data name="PrivacyRecentRecentFiles">
+    <value>Recent files</value>
+  </data>
+  <data name="PrivacyRecentRecentFilesDetail">
+    <value>Quick access and File Explorer's Recent.</value>
+  </data>
+  <data name="PrivacyRecentJumpLists">
+    <value>Jump lists</value>
+  </data>
+  <data name="PrivacyRecentJumpListsDetail">
+    <value>Recent items when you right-click a taskbar app. Pinned items go too.</value>
+  </data>
+  <data name="PrivacyRecentTypedPaths">
+    <value>Typed paths in File Explorer</value>
+  </data>
+  <data name="PrivacyRecentTypedPathsDetail">
+    <value>The address bar's drop-down.</value>
+  </data>
+  <data name="PrivacyRecentRunHistory">
+    <value>Run box history</value>
+  </data>
+  <data name="PrivacyRecentRunHistoryDetail">
+    <value>What you typed in Win+R.</value>
+  </data>
+  <data name="PrivacyRecentCountFormat">
+    <value>{0} items</value>
+  </data>
+  <data name="PrivacyRecentUndoNote.Text">
+    <value>Files go to quarantine and lists are saved first, so History can put everything back.</value>
+  </data>
+  <data name="PrivacyRecentClearButton.Content">
+    <value>Review and clear…</value>
+  </data>
+  <data name="PrivacyRecentNothingChosen">
+    <value>Nothing to clear: the lists you chose are already empty.</value>
+  </data>
+  <data name="PrivacyRecentConfirmTitle">
+    <value>Clear these lists?</value>
+  </data>
+  <data name="PrivacyRecentConfirmUndo">
+    <value>Files go to quarantine and the lists are saved first. Undo it from History.</value>
+  </data>
+  <data name="PrivacyRecentConfirmPrimary">
+    <value>Clear</value>
+  </data>
+  <data name="PrivacyRecentConfirmCancel">
+    <value>Cancel</value>
+  </data>
+  <data name="PrivacyRecentClearedFormat">
+    <value>Cleared {0} items. You can undo it from History.</value>
+  </data>
+  <data name="PrivacyRecentClearedSomeFailedFormat">
+    <value>Cleared {0} items. {1} were in use and were left alone; you can undo the rest from History.</value>
+  </data>
 </root>

@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Upkeep.App.Core.Logging;
 using Upkeep.App.Core.Platform;
 using Upkeep.App.Core.Quarantine;
@@ -29,12 +28,9 @@ public interface ILeftoverRemover
 /// </summary>
 public sealed class LeftoverRemover : ILeftoverRemover
 {
-    private static readonly JsonSerializerOptions BackupOptions = new() { WriteIndented = true };
-
     private readonly IQuarantineStore _quarantine;
     private readonly ISessionJournal _journal;
     private readonly IRegistryProbe _registry;
-    private readonly RegistryKeyBackupService _backups;
     private readonly IWellKnownPaths _paths;
     private readonly IAppLogger _logger;
 
@@ -48,7 +44,6 @@ public sealed class LeftoverRemover : ILeftoverRemover
         _quarantine = quarantine;
         _journal = journal;
         _registry = registry;
-        _backups = new RegistryKeyBackupService(registry);
         _paths = paths;
         _logger = logger;
     }
@@ -173,69 +168,12 @@ public sealed class LeftoverRemover : ILeftoverRemover
         LeftoverItem item,
         CancellationToken cancellationToken)
     {
-        if (!_registry.KeyExists(item.Hive, item.Path))
-        {
-            return (session, false, 0);
-        }
-
-        string backupPath = Path.Combine(
-            _paths.LocalAppData,
-            "Upkeep",
-            "Sessions",
-            $"{session.Id}-{Guid.NewGuid().ToString("N")[..8]}.regbackup.json");
-
-        session = await _journal.AppendAsync(
+        (session, bool success) = await JournaledRemoval.RemoveCurrentUserKeyAsync(
+            _journal,
+            _registry,
             session,
-            new RegistryKeyRemovedEntry(item.Hive.ToString(), item.Path, backupPath),
-            cancellationToken);
-        int entryIndex = session.Entries.Count - 1;
-
-        bool success;
-        string? failure = null;
-
-        try
-        {
-            // Null here means the path is already a volume root, which exists by definition —
-            // there is nothing to create, not something to assert away.
-            if (Path.GetDirectoryName(backupPath) is string backupFolder)
-            {
-                Directory.CreateDirectory(backupFolder);
-            }
-
-            // Captured with its values and everything under it, not just its subkey names: a
-            // backup that cannot put the key back would make the entry's reversible claim untrue.
-            var backup = _backups.Capture(item.Hive, item.Path);
-
-            if (backup is null)
-            {
-                // The key went away between the check and the capture; there is nothing to
-                // remove and nothing worth claiming was removed.
-                success = false;
-                failure = $"The key {item.Path} could not be read.";
-            }
-            else
-            {
-                await File.WriteAllTextAsync(backupPath, JsonSerializer.Serialize(backup, BackupOptions), cancellationToken);
-
-                // Deleting the key itself is the elevated helper's job for HKLM; for HKCU the
-                // shell does it, and the backup above is what makes that safe to offer.
-                success = _registry.DeleteCurrentUserKeyTree(item.Path, out failure);
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            success = false;
-            failure = ex.Message;
-        }
-
-        session = await _journal.UpdateEntryAsync(
-            session,
-            entryIndex,
-            new RegistryKeyRemovedEntry(item.Hive.ToString(), item.Path, backupPath)
-            {
-                Completed = success,
-                FailureDetail = failure,
-            },
+            item.Path,
+            Path.Combine(_paths.LocalAppData, "Upkeep", "Sessions"),
             cancellationToken);
 
         return (session, success, 0);

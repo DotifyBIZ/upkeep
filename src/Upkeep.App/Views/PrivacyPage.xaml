@@ -26,7 +26,7 @@
             Grid.Row="1"
             IsOpen="{x:Bind ViewModel.HasStatusMessage, Mode=OneWay}"
             Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
-            Severity="Warning"
+            Severity="Informational"
             IsClosable="False" />
 
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
@@ -68,6 +68,46 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!--  Recent lists: counted on open, cleared only after the confirmation lists them.  -->
+                <Border Style="{StaticResource DotifyCardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="PrivacyRecentHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="PrivacyRecentNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.RecentLists}" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:RecentListRow">
+                                    <Grid ColumnSpacing="16" Padding="0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{x:Bind IsChecked, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Name}" MinWidth="0" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                            <TextBlock Text="{x:Bind Detail}" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{x:Bind CountDisplay, Mode=OneWay}" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid ColumnSpacing="16" Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Uid="PrivacyRecentUndoNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <Button
+                                Grid.Column="1"
+                                x:Uid="PrivacyRecentClearButton"
+                                Style="{StaticResource DotifyPrimaryButtonStyle}"
+                                IsEnabled="{x:Bind ViewModel.CanClear, Mode=OneWay}"
+                                Click="ClearRecent_Click" />
+                        </Grid>
                     </StackPanel>
                 </Border>
             </StackPanel>

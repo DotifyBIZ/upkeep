@@ -1652,4 +1652,64 @@
   <data name="HistoryKindPrivacy">
     <value>Prywatność</value>
   </data>
+  <data name="PrivacyRecentHeader.Text">
+    <value>Listy ostatnich</value>
+  </data>
+  <data name="PrivacyRecentNote.Text">
+    <value>To, co Windows pamięta, że otwierano lub wpisywano. Pamięć podręczna przeglądarek jest w Oczyszczaniu; historia, pliki cookie i hasła nie są ruszane.</value>
+  </data>
+  <data name="PrivacyRecentRecentFiles">
+    <value>Ostatnie pliki</value>
+  </data>
+  <data name="PrivacyRecentRecentFilesDetail">
+    <value>Szybki dostęp i sekcja Ostatnie w Eksploratorze plików.</value>
+  </data>
+  <data name="PrivacyRecentJumpLists">
+    <value>Listy szybkiego dostępu</value>
+  </data>
+  <data name="PrivacyRecentJumpListsDetail">
+    <value>Ostatnie elementy po kliknięciu prawym przyciskiem aplikacji na pasku zadań. Przypięte elementy też znikną.</value>
+  </data>
+  <data name="PrivacyRecentTypedPaths">
+    <value>Wpisane ścieżki w Eksploratorze</value>
+  </data>
+  <data name="PrivacyRecentTypedPathsDetail">
+    <value>Lista rozwijana paska adresu.</value>
+  </data>
+  <data name="PrivacyRecentRunHistory">
+    <value>Historia okna Uruchamianie</value>
+  </data>
+  <data name="PrivacyRecentRunHistoryDetail">
+    <value>To, co wpisano po Win+R.</value>
+  </data>
+  <data name="PrivacyRecentCountFormat">
+    <value>Elementy: {0}</value>
+  </data>
+  <data name="PrivacyRecentUndoNote.Text">
+    <value>Pliki trafiają do kwarantanny, a listy są najpierw zapisywane, więc Historia może wszystko przywrócić.</value>
+  </data>
+  <data name="PrivacyRecentClearButton.Content">
+    <value>Przejrzyj i wyczyść…</value>
+  </data>
+  <data name="PrivacyRecentNothingChosen">
+    <value>Nie ma czego czyścić: wybrane listy są już puste.</value>
+  </data>
+  <data name="PrivacyRecentConfirmTitle">
+    <value>Wyczyścić te listy?</value>
+  </data>
+  <data name="PrivacyRecentConfirmUndo">
+    <value>Pliki trafią do kwarantanny, a listy zostaną najpierw zapisane. Można to cofnąć w Historii.</value>
+  </data>
+  <data name="PrivacyRecentConfirmPrimary">
+    <value>Wyczyść</value>
+  </data>
+  <data name="PrivacyRecentConfirmCancel">
+    <value>Anuluj</value>
+  </data>
+  <data name="PrivacyRecentClearedFormat">
+    <value>Wyczyszczone elementy: {0}. Można to cofnąć w Historii.</value>
+  </data>
+  <data name="PrivacyRecentClearedSomeFailedFormat">
+    <value>Wyczyszczone elementy: {0}. Pominięte, bo były w użyciu: {1}. Resztę można cofnąć w Historii.</value>
+  </data>
 </root>

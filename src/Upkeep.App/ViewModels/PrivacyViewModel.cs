@@ -38,6 +38,35 @@ public sealed partial class PrivacySwitchRow : ObservableObject
     public override string ToString() => $"{Name}. {Detail}";
 }
 
+/// <summary>One recent list, its count, and whether it will be cleared.</summary>
+public sealed partial class RecentListRow : ObservableObject
+{
+    public RecentListRow(RecentList list, string name, string detail, bool isChecked)
+    {
+        List = list;
+        Name = name;
+        Detail = detail;
+        IsChecked = isChecked;
+    }
+
+    public RecentList List { get; }
+
+    public string Name { get; }
+
+    public string Detail { get; }
+
+    [ObservableProperty]
+    public partial bool IsChecked { get; set; }
+
+    [ObservableProperty]
+    public partial int Count { get; set; }
+
+    [ObservableProperty]
+    public partial string CountDisplay { get; set; } = string.Empty;
+
+    public override string ToString() => $"{Name}, {CountDisplay}. {Detail}";
+}
+
 /// <summary>
 /// The Privacy section's switches: what Windows shares, through the per-user values Settings
 /// writes. Each change is journaled before it is made, so History can put it back.
@@ -45,13 +74,20 @@ public sealed partial class PrivacySwitchRow : ObservableObject
 public sealed partial class PrivacyViewModel : ObservableObject
 {
     private readonly IPrivacySettings _settings;
+    private readonly IRecentListCleaner _recentLists;
     private readonly ISessionJournal _journal;
     private readonly ILocalizationService _localization;
     private readonly IAppLogger _logger;
 
-    public PrivacyViewModel(IPrivacySettings settings, ISessionJournal journal, ILocalizationService localization, IAppLogger logger)
+    public PrivacyViewModel(
+        IPrivacySettings settings,
+        IRecentListCleaner recentLists,
+        ISessionJournal journal,
+        ILocalizationService localization,
+        IAppLogger logger)
     {
         _settings = settings;
+        _recentLists = recentLists;
         _journal = journal;
         _localization = localization;
         _logger = logger;
@@ -62,10 +98,31 @@ public sealed partial class PrivacyViewModel : ObservableObject
             Switches.Add(new PrivacySwitchRow(state.Switch.Id, localization.GetString(key), localization.GetString(key + "Detail")));
         }
 
+        // Jump lists hold pins in the same files as recent items, so they are opt-in (ADR-0013).
+        foreach (var list in Enum.GetValues<RecentList>())
+        {
+            RecentLists.Add(new RecentListRow(
+                list,
+                localization.GetString($"PrivacyRecent{list}"),
+                localization.GetString($"PrivacyRecent{list}Detail"),
+                isChecked: list != RecentList.JumpLists));
+        }
+
         Load();
     }
 
     public ObservableCollection<PrivacySwitchRow> Switches { get; } = [];
+
+    public ObservableCollection<RecentListRow> RecentLists { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanClear))]
+    public partial bool IsClearing { get; set; }
+
+    public bool CanClear => !IsClearing;
+
+    /// <summary>The lists a clear would touch right now: checked and not already empty.</summary>
+    public IReadOnlyList<RecentListRow> ChosenLists => [.. RecentLists.Where(row => row.IsChecked && row.Count > 0)];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStatusMessage))]
@@ -81,6 +138,43 @@ public sealed partial class PrivacyViewModel : ObservableObject
             var state = states.First(candidate => candidate.Switch.Id == row.Id);
             row.IsOn = state.IsOn;
             row.IsManagedByPolicy = state.IsManagedByPolicy;
+        }
+
+        // Counting reads folder listings and two registry keys; it changes nothing.
+        foreach (var count in _recentLists.Scan())
+        {
+            var row = RecentLists.First(candidate => candidate.List == count.List);
+            row.Count = count.Count;
+            row.CountDisplay = _localization.GetString("PrivacyRecentCountFormat", count.Count);
+        }
+    }
+
+    /// <summary>Clears what the confirmation listed. The cleaner re-derives every path itself.</summary>
+    public async Task ClearRecentListsAsync(IReadOnlyList<RecentListRow> confirmed, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(confirmed);
+        if (confirmed.Count == 0 || IsClearing)
+        {
+            return;
+        }
+
+        IsClearing = true;
+        try
+        {
+            var outcome = await _recentLists.ClearAsync([.. confirmed.Select(row => row.List)], cancellationToken);
+            StatusMessage = outcome.FailedCount == 0
+                ? _localization.GetString("PrivacyRecentClearedFormat", outcome.ClearedCount)
+                : _localization.GetString("PrivacyRecentClearedSomeFailedFormat", outcome.ClearedCount, outcome.FailedCount);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            await _logger.LogErrorAsync("Clearing recent lists failed.", ex, cancellationToken);
+            StatusMessage = ex.Message;
+        }
+        finally
+        {
+            IsClearing = false;
+            Load();
         }
     }
 

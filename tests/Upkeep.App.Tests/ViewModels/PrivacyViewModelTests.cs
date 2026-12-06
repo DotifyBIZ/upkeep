@@ -10,6 +10,7 @@ public class PrivacyViewModelTests : IDisposable
 {
     private readonly string _journalDirectory = Path.Combine(Path.GetTempPath(), $"upkeep-privacy-vm-{Guid.NewGuid():N}");
     private readonly FakePrivacySettings _settings = new();
+    private readonly FakeRecentListCleaner _recent = new();
     private readonly SessionJournal _journal;
 
     public PrivacyViewModelTests() => _journal = new SessionJournal(_journalDirectory);
@@ -28,7 +29,7 @@ public class PrivacyViewModelTests : IDisposable
         }
     }
 
-    private PrivacyViewModel Create() => new(_settings, _journal, new FakeLocalizationService(), new FakeAppLogger());
+    private PrivacyViewModel Create() => new(_settings, _recent, _journal, new FakeLocalizationService(), new FakeAppLogger());
 
     private static PrivacySwitchRow Row(PrivacyViewModel viewModel, string id) => viewModel.Switches.Single(row => row.Id == id);
 
@@ -98,6 +99,63 @@ public class PrivacyViewModelTests : IDisposable
         Assert.Empty(await _journal.ListAsync());
     }
 
+    [Fact]
+    public void RecentLists_CountedOnOpen_JumpListsOptIn()
+    {
+        _recent.Counts[RecentList.RecentFiles] = 12;
+
+        var viewModel = Create();
+
+        var files = viewModel.RecentLists.Single(row => row.List == RecentList.RecentFiles);
+        Assert.Equal(12, files.Count);
+        Assert.True(files.IsChecked);
+        Assert.False(viewModel.RecentLists.Single(row => row.List == RecentList.JumpLists).IsChecked);
+    }
+
+    [Fact]
+    public void ChosenLists_LeavesOutEmptyAndUnchecked()
+    {
+        _recent.Counts[RecentList.RecentFiles] = 3;
+        _recent.Counts[RecentList.JumpLists] = 5;
+
+        var chosen = Create().ChosenLists;
+
+        Assert.Equal(RecentList.RecentFiles, Assert.Single(chosen).List);
+    }
+
+    [Fact]
+    public async Task ClearRecentLists_ClearsWhatWasConfirmed_AndRecounts()
+    {
+        _recent.Counts[RecentList.RecentFiles] = 3;
+        var viewModel = Create();
+
+        await viewModel.ClearRecentListsAsync(viewModel.ChosenLists, CancellationToken.None);
+
+        Assert.Equal([RecentList.RecentFiles], _recent.Cleared);
+        Assert.Equal(0, viewModel.RecentLists.Single(row => row.List == RecentList.RecentFiles).Count);
+        Assert.StartsWith("PrivacyRecentClearedFormat", viewModel.StatusMessage, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ClearRecentLists_SomeInUse_SaysSo()
+    {
+        _recent.Counts[RecentList.RecentFiles] = 3;
+        _recent.FailedCount = 1;
+        var viewModel = Create();
+
+        await viewModel.ClearRecentListsAsync(viewModel.ChosenLists, CancellationToken.None);
+
+        Assert.StartsWith("PrivacyRecentClearedSomeFailedFormat", viewModel.StatusMessage, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ClearRecentLists_NothingConfirmed_DoesNothing()
+    {
+        await Create().ClearRecentListsAsync([], CancellationToken.None);
+
+        Assert.Empty(_recent.Cleared);
+    }
+
     [Theory]
     [InlineData("privacy-advertising-id", "PrivacyAdvertisingId")]
     [InlineData("privacy-track-app-launches", "PrivacyTrackAppLaunches")]
@@ -129,5 +187,30 @@ public sealed class FakePrivacySettings : IPrivacySettings
         }
 
         return Succeeds;
+    }
+}
+
+/// <summary>Counts what the test says; clearing empties the chosen lists.</summary>
+public sealed class FakeRecentListCleaner : IRecentListCleaner
+{
+    public Dictionary<RecentList, int> Counts { get; } = Enum.GetValues<RecentList>().ToDictionary(list => list, _ => 0);
+
+    public List<RecentList> Cleared { get; } = [];
+
+    public int FailedCount { get; set; }
+
+    public IReadOnlyList<RecentListCount> Scan() => [.. Counts.Select(pair => new RecentListCount(pair.Key, pair.Value))];
+
+    public Task<RecentListClearOutcome> ClearAsync(IReadOnlyCollection<RecentList> lists, CancellationToken cancellationToken = default)
+    {
+        int cleared = 0;
+        foreach (var list in lists)
+        {
+            Cleared.Add(list);
+            cleared += Counts[list];
+            Counts[list] = 0;
+        }
+
+        return Task.FromResult(new RecentListClearOutcome("session", cleared - FailedCount, FailedCount));
     }
 }
