@@ -8,6 +8,7 @@
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
     xmlns:converters="using:Upkeep.App.Converters"
     mc:Ignorable="d"
+    NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
 
     <Page.Resources>

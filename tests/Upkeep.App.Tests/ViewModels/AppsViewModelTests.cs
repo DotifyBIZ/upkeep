@@ -88,6 +88,22 @@ public class AppsViewModelTests
     }
 
     [Fact]
+    public async Task LoadAsync_Refresh_KeepsTheSearchTheUserTyped()
+    {
+        // The page is kept between visits and re-reads on return; the search box still shows what
+        // was typed, so the list must still match it.
+        _scanner.Apps.Add(App());
+        _scanner.Apps.Add(App("Discord", "Discord Inc."));
+        var viewModel = CreateViewModel();
+        await viewModel.LoadAsync(CancellationToken.None);
+        viewModel.Filter("zoom");
+
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.Equal("Zoom Workplace", Assert.Single(viewModel.Apps).Name);
+    }
+
+    [Fact]
     public async Task UninstallAsync_RemovedCleanly_DropsItFromTheListAndSaysSo()
     {
         _scanner.Apps.Add(App());

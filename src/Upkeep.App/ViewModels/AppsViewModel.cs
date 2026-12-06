@@ -30,6 +30,9 @@ public sealed partial class AppsViewModel : ObservableObject
 
     private readonly List<InstalledAppDisplay> _allApps = [];
 
+    /// <summary>The search as last typed, so a refresh of the list keeps it rather than showing everything.</summary>
+    private string _query = string.Empty;
+
     public AppsViewModel(
         IInstalledAppScanner scanner,
         IAppUninstaller uninstaller,
@@ -67,6 +70,7 @@ public sealed partial class AppsViewModel : ObservableObject
     /// <summary>Filters the list as the user types. Purely a view concern — nothing is re-scanned.</summary>
     public void Filter(string query)
     {
+        _query = query;
         Apps.Clear();
         foreach (var app in _allApps.Where(app => app.Matches(query)))
         {
@@ -93,7 +97,7 @@ public sealed partial class AppsViewModel : ObservableObject
 
             _allApps.Clear();
             _allApps.AddRange(apps.Select(BuildDisplay));
-            Filter(string.Empty);
+            Filter(_query);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
