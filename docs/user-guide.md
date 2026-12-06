@@ -86,7 +86,7 @@ Report security problems privately, as described in
 - No malware scanning. Windows Defender does that.
 - No built-in driver database. Driver updates come from Windows Update.
 - No general registry cleaner. Registry cleanup is limited to leftovers of an app you just uninstalled.
-- No browser-data cleaner and no file shredder yet
+- No browser history, cookie or password cleaner, and no file shredder yet
   ([ADR 0008](adr/0008-deferred-privacy-cleaner-and-shredder.md)).
 
 ## Questions
