@@ -25,6 +25,8 @@ public sealed record InstalledAppDisplay(
 
     public bool IsStoreApp => App.Source == AppSource.Store;
 
+    public bool CameWithWindows => PreinstalledApps.IsPreinstalled(App);
+
     /// <summary>Sort key for "largest first"; apps that don't report a size sort last.</summary>
     public long SizeBytes => App.EstimatedBytes ?? 0;
 

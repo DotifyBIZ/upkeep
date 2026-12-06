@@ -17,6 +17,8 @@ A **Privacy** section in the navigation, between Cleanup and Files, with two par
 
 **Recent lists.** Recent files (the shortcuts in `%AppData%\Microsoft\Windows\Recent`), jump lists (`AutomaticDestinations`, `CustomDestinations`), File Explorer's typed paths and the Run box history. Scanned first and shown with counts; nothing is cleared until the person confirms. Files go to **quarantine**, never deleted outright, and the two registry lists are snapshotted with `RegistryKeyBackupService` before their values are removed. Pinned jump-list items live in the same files as recent ones, so jump lists are not selected by default and the row says pins go with them.
 
+**Came with Windows.** Apps gains a filter for the Store apps Windows installs for everyone, from a fixed list of package names (`PreinstalledApps`), not a guess from install dates. Nothing is pre-selected and uninstalling still goes through the usual confirmation. Settings, Store, Edge, Photos, the small inbox tools and Dev Home (now "Windows Advanced Settings") are never on it. The list is kept by hand.
+
 Still out of scope, as ADR-0008 says: browser history, cookies, saved form data and passwords. The secure shredder stays deferred.
 
 ## Options Considered

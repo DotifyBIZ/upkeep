@@ -43,6 +43,27 @@ public class AppsViewModelTests
     }
 
     [Fact]
+    public async Task ShowOnlyPreinstalled_ListsJustTheInboxStoreApps()
+    {
+        _scanner.Apps.Add(App());
+        _scanner.Apps.Add(App("Clipchamp", "Microsoft", AppSource.Store) with { PackageFullName = "Clipchamp.Clipchamp_4.2.0.0_neutral__yxz26nhyzhsrt", Uninstall = null });
+        _scanner.Apps.Add(App("Spotify", "Spotify AB", AppSource.Store) with { PackageFullName = "Spotify.Spotify_1.2.0.0_x86__zpdnekdrzrea0", Uninstall = null });
+        var viewModel = CreateViewModel();
+        await viewModel.LoadAsync(CancellationToken.None);
+
+        Assert.Equal("AppsPreinstalledFilterFormat(1)", viewModel.PreinstalledFilterLabel);
+
+        viewModel.ShowOnlyPreinstalled = true;
+
+        var only = Assert.Single(viewModel.Apps);
+        Assert.Equal("Clipchamp", only.Name);
+        Assert.Equal("AppsSourcePreinstalled", only.SourceLabel);
+
+        viewModel.ShowOnlyPreinstalled = false;
+        Assert.Equal(3, viewModel.Apps.Count);
+    }
+
+    [Fact]
     public async Task LoadAsync_FormatsWhatEachRowShows()
     {
         _scanner.Apps.Add(App());

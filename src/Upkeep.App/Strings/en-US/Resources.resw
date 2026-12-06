@@ -1712,4 +1712,10 @@
   <data name="PrivacyRecentClearedSomeFailedFormat">
     <value>Cleared {0} items. {1} were in use and were left alone; you can undo the rest from History.</value>
   </data>
+  <data name="AppsPreinstalledFilterFormat">
+    <value>Came with Windows ({0})</value>
+  </data>
+  <data name="AppsSourcePreinstalled">
+    <value>Came with Windows</value>
+  </data>
 </root>

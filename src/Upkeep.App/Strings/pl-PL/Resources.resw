@@ -1712,4 +1712,10 @@
   <data name="PrivacyRecentClearedSomeFailedFormat">
     <value>Wyczyszczone elementy: {0}. Pominięte, bo były w użyciu: {1}. Resztę można cofnąć w Historii.</value>
   </data>
+  <data name="AppsPreinstalledFilterFormat">
+    <value>Dołączone do Windows ({0})</value>
+  </data>
+  <data name="AppsSourcePreinstalled">
+    <value>Dołączona do Windows</value>
+  </data>
 </root>
