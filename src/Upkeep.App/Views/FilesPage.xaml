@@ -142,7 +142,7 @@
                                                             <ColumnDefinition Width="110" />
                                                             <ColumnDefinition Width="96" />
                                                         </Grid.ColumnDefinitions>
-                                                        <CheckBox Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                                                        <CheckBox Grid.Column="0" MinWidth="0" AutomationProperties.Name="{x:Bind Path}" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
                                                         <TextBlock Grid.Column="1" Text="{x:Bind Path}" Style="{StaticResource DotifyBodySmTextStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="2" Text="{x:Bind ModifiedDisplay}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                                         <Border
@@ -194,7 +194,7 @@
                                             <ColumnDefinition Width="110" />
                                             <ColumnDefinition Width="90" />
                                         </Grid.ColumnDefinitions>
-                                        <CheckBox Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                                        <CheckBox Grid.Column="0" MinWidth="0" AutomationProperties.Name="{x:Bind Path}" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
                                         <StackPanel Grid.Column="1" Spacing="2">
                                             <TextBlock Text="{x:Bind Name}" FontSize="{StaticResource DotifyTextSm}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{x:Bind Path}" Style="{StaticResource DotifyHintTextStyle}" TextTrimming="CharacterEllipsis" />

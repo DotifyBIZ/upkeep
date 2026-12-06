@@ -33,9 +33,10 @@
                 <!--  Language  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="8">
-                        <TextBlock x:Uid="SettingsLanguageHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <TextBlock x:Name="LanguageLabel" x:Uid="SettingsLanguageHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
                         <ComboBox
                             x:Name="LanguageBox"
+                            AutomationProperties.LabeledBy="{Binding ElementName=LanguageLabel}"
                             MinWidth="280"
                             DisplayMemberPath="Label"
                             ItemsSource="{x:Bind ViewModel.Languages}"
@@ -56,13 +57,14 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Spacing="2">
-                                <TextBlock x:Uid="SettingsUpdatesLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                <TextBlock x:Name="UpdatesLabel" x:Uid="SettingsUpdatesLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
                                 <TextBlock x:Uid="SettingsUpdatesNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                             </StackPanel>
                             <ToggleSwitch
                                 Grid.Column="1"
                                 OnContent=""
                                 OffContent=""
+                                AutomationProperties.LabeledBy="{Binding ElementName=UpdatesLabel}"
                                 IsOn="{x:Bind ViewModel.CheckForUpdatesEnabled, Mode=TwoWay}"
                                 Toggled="Updates_Toggled"
                                 VerticalAlignment="Center" />
@@ -93,9 +95,10 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <TextBlock x:Uid="SettingsRetentionLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="RetentionLabel" x:Uid="SettingsRetentionLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                             <NumberBox
                                 x:Name="RetentionBox"
+                                AutomationProperties.LabeledBy="{Binding ElementName=RetentionLabel}"
                                 Minimum="1"
                                 Maximum="90"
                                 SpinButtonPlacementMode="Compact"

@@ -22,6 +22,7 @@
                 <CheckBox
                     Grid.Column="0"
                     MinWidth="0"
+                    AutomationProperties.Name="{x:Bind Name}"
                     IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
                     IsEnabled="{x:Bind IsSelectable}" />
 

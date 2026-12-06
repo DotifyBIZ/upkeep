@@ -118,9 +118,10 @@
                             <TextBlock x:Uid="UpdatesPauseHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
 
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Uid="UpdatesPauseLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PauseDaysLabel" x:Uid="UpdatesPauseLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                                 <NumberBox
                                     x:Name="PauseDaysBox"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=PauseDaysLabel}"
                                     Minimum="1"
                                     Maximum="35"
                                     SpinButtonPlacementMode="Compact"
@@ -143,21 +144,23 @@
                             <TextBlock x:Uid="UpdatesDeferHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
 
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Uid="UpdatesDeferFeatureLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="FeatureDeferralLabel" x:Uid="UpdatesDeferFeatureLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                                 <NumberBox
                                     Minimum="0"
                                     Maximum="365"
                                     SpinButtonPlacementMode="Compact"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=FeatureDeferralLabel}"
                                     Value="{x:Bind ViewModel.FeatureDeferralDays, Mode=TwoWay}"
                                     Width="140" />
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Uid="UpdatesDeferQualityLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="QualityDeferralLabel" x:Uid="UpdatesDeferQualityLabel" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
                                 <NumberBox
                                     Minimum="0"
                                     Maximum="30"
                                     SpinButtonPlacementMode="Compact"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=QualityDeferralLabel}"
                                     Value="{x:Bind ViewModel.QualityDeferralDays, Mode=TwoWay}"
                                     Width="140" />
                             </StackPanel>

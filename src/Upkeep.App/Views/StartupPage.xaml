@@ -269,6 +269,7 @@
                                             Grid.Column="4"
                                             OnContent=""
                                             OffContent=""
+                                            AutomationProperties.Name="{x:Bind Name}"
                                             IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
                                             IsEnabled="{x:Bind CanToggle}"
                                             Toggled="OnStartupItemToggled"
@@ -360,6 +361,7 @@
                                                 Grid.Column="2"
                                                 OnContent=""
                                                 OffContent=""
+                                                AutomationProperties.Name="{x:Bind DisplayName}"
                                                 IsOn="{x:Bind IsEnabled, Mode=TwoWay}"
                                                 IsEnabled="{x:Bind CanToggle}"
                                                 Toggled="OnServiceToggled"
@@ -400,13 +402,14 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
-                                    <TextBlock x:Uid="PerformanceAnimations" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                    <TextBlock x:Name="AnimationsLabel" x:Uid="PerformanceAnimations" Style="{StaticResource DotifyBodySmTextStyle}" />
                                     <TextBlock x:Uid="PerformanceAnimationsNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
                                     OnContent=""
                                     OffContent=""
+                                    AutomationProperties.LabeledBy="{Binding ElementName=AnimationsLabel}"
                                     IsOn="{x:Bind Performance.AnimationsEnabled, Mode=TwoWay}"
                                     Toggled="OnAnimationsToggled"
                                     VerticalAlignment="Center" />
@@ -418,13 +421,14 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
-                                    <TextBlock x:Uid="PerformanceTransparency" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                    <TextBlock x:Name="TransparencyLabel" x:Uid="PerformanceTransparency" Style="{StaticResource DotifyBodySmTextStyle}" />
                                     <TextBlock x:Uid="PerformanceTransparencyNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
                                     OnContent=""
                                     OffContent=""
+                                    AutomationProperties.LabeledBy="{Binding ElementName=TransparencyLabel}"
                                     IsOn="{x:Bind Performance.TransparencyEnabled, Mode=TwoWay}"
                                     Toggled="OnTransparencyToggled"
                                     VerticalAlignment="Center" />
@@ -446,9 +450,10 @@
                             <InfoBar x:Uid="PerformancePowerModeInert" IsOpen="{x:Bind Performance.PowerModeIsInert, Mode=OneWay}" Severity="Informational" IsClosable="False" />
 
                             <StackPanel Orientation="Horizontal" Spacing="16">
-                                <TextBlock x:Uid="PerformancePowerModePluggedIn" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PluggedInModeLabel" x:Uid="PerformancePowerModePluggedIn" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
                                 <ComboBox
                                     MinWidth="240"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=PluggedInModeLabel}"
                                     SelectedIndex="{x:Bind Performance.PluggedInModeIndex, Mode=TwoWay}"
                                     IsEnabled="{x:Bind Performance.PowerModeApplies, Mode=OneWay}"
                                     SelectionChanged="OnPluggedInModeChanged">
@@ -459,9 +464,10 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal" Spacing="16" Visibility="{x:Bind Performance.HasBattery, Mode=OneWay}">
-                                <TextBlock x:Uid="PerformancePowerModeOnBattery" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
+                                <TextBlock x:Name="OnBatteryModeLabel" x:Uid="PerformancePowerModeOnBattery" Style="{StaticResource DotifyBodySmTextStyle}" Width="120" VerticalAlignment="Center" />
                                 <ComboBox
                                     MinWidth="240"
+                                    AutomationProperties.LabeledBy="{Binding ElementName=OnBatteryModeLabel}"
                                     SelectedIndex="{x:Bind Performance.OnBatteryModeIndex, Mode=TwoWay}"
                                     IsEnabled="{x:Bind Performance.PowerModeApplies, Mode=OneWay}"
                                     SelectionChanged="OnOnBatteryModeChanged">
@@ -496,6 +502,7 @@
                                                 Grid.Column="1"
                                                 OnContent=""
                                                 OffContent=""
+                                                AutomationProperties.Name="{x:Bind Name}"
                                                 IsOn="{x:Bind IsAllowed, Mode=TwoWay}"
                                                 Toggled="OnBackgroundAppToggled"
                                                 VerticalAlignment="Center" />
@@ -508,10 +515,11 @@
 
                     <Border Style="{StaticResource DotifyCardStyle}">
                         <StackPanel Spacing="12">
-                            <TextBlock x:Uid="PerformancePowerPlanHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                            <TextBlock x:Name="PowerPlanLabel" x:Uid="PerformancePowerPlanHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
 
                             <ComboBox
                                 x:Name="PowerPlanBox"
+                                AutomationProperties.LabeledBy="{Binding ElementName=PowerPlanLabel}"
                                 MinWidth="320"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Name"
@@ -535,13 +543,14 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
-                                    <TextBlock x:Uid="PerformanceIndexingLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
+                                    <TextBlock x:Name="IndexingLabel" x:Uid="PerformanceIndexingLabel" Style="{StaticResource DotifyBodySmTextStyle}" />
                                     <TextBlock x:Uid="PerformanceIndexingNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
                                     OnContent=""
                                     OffContent=""
+                                    AutomationProperties.LabeledBy="{Binding ElementName=IndexingLabel}"
                                     IsOn="{x:Bind Performance.IndexingEnabled, Mode=TwoWay}"
                                     Toggled="OnIndexingToggled"
                                     VerticalAlignment="Center" />
