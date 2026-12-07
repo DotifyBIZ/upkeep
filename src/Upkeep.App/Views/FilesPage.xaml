@@ -36,11 +36,12 @@
             <SelectorBarItem x:Uid="FilesTabDuplicates" Tag="Duplicates" IsSelected="True" />
             <SelectorBarItem x:Uid="FilesTabLarge" Tag="Large" />
             <SelectorBarItem x:Uid="FilesTabUsage" Tag="Usage" />
+            <SelectorBarItem x:Uid="FilesTabShredder" Tag="Shredder" />
         </SelectorBar>
 
 
         <!--  Shared by all three tabs, so it stays put while the results scroll.  -->
-        <StackPanel Grid.Row="2" Spacing="16" Margin="0,16,0,0">
+        <StackPanel x:Name="SharedScanArea" Grid.Row="2" Spacing="16" Margin="0,16,0,0">
                 <InfoBar
                     IsOpen="{x:Bind ViewModel.HasStatusMessage, Mode=OneWay}"
                     Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
@@ -103,6 +104,21 @@
               virtualizes when a ScrollViewer gives it a real viewport, which a page-wide scroll
               around stacked panels does not.  -->
         <Grid Grid.Row="3" Margin="0,16,0,0">
+
+            <!--  Shredder (ADR-0015): pick files, see the preview, then shred. Nothing is kept.  -->
+            <StackPanel x:Name="ShredderPanel" Spacing="16" Visibility="Collapsed" MaxWidth="820" HorizontalAlignment="Left">
+                <Border Style="{StaticResource DotifyCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="ShredderWhat" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" x:Uid="ShredderChooseButton" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="ChooseShred_Click" />
+                    </Grid>
+                </Border>
+                <TextBlock Text="{x:Bind Shredder.ResultMessage, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
 
             <!--  Duplicates  -->
             <Grid x:Name="DuplicatesPanel" RowSpacing="16">

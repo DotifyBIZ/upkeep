@@ -19,11 +19,14 @@ public sealed partial class FilesPage : Page
     public FilesPage()
     {
         ViewModel = App.Services.GetRequiredService<FilesViewModel>();
+        Shredder = App.Services.GetRequiredService<ShredderViewModel>();
         _localization = App.Services.GetRequiredService<ILocalizationService>();
         InitializeComponent();
     }
 
     public FilesViewModel ViewModel { get; }
+
+    public ShredderViewModel Shredder { get; }
 
     private string SelectedTab => (Tabs.SelectedItem?.Tag as string) ?? "Duplicates";
 
@@ -34,10 +37,93 @@ public sealed partial class FilesPage : Page
         DuplicatesPanel.Visibility = tab == "Duplicates" ? Visibility.Visible : Visibility.Collapsed;
         LargePanel.Visibility = tab == "Large" ? Visibility.Visible : Visibility.Collapsed;
         UsagePanel.Visibility = tab == "Usage" ? Visibility.Visible : Visibility.Collapsed;
+        ShredderPanel.Visibility = tab == "Shredder" ? Visibility.Visible : Visibility.Collapsed;
+
+        // The shredder works on files picked one by one, not on the folders the scans share.
+        SharedScanArea.Visibility = tab == "Shredder" ? Visibility.Collapsed : Visibility.Visible;
 
         // Only duplicates and large files have anything to act on; the treemap is a view, not a
         // selection, so the action bar would be a dead control there.
-        ActionBar.Visibility = tab == "Usage" ? Visibility.Collapsed : Visibility.Visible;
+        ActionBar.Visibility = tab is "Usage" or "Shredder" ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>
+    /// The preview names each file and what happens to it, says when recovery may still be
+    /// possible or a cloud copy stays, and that this can't be undone, before anything is shredded.
+    /// </summary>
+    private async void ChooseShred_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (!await Shredder.ChooseAsync(CancellationToken.None))
+            {
+                return;
+            }
+
+            var lines = new StackPanel { Spacing = 8, MaxWidth = 460 };
+            foreach (var row in Shredder.Rows)
+            {
+                var line = new Grid { ColumnSpacing = 12, Opacity = row.CanShred ? 1 : 0.6 };
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                line.Children.Add(new TextBlock { Text = row.Name, TextTrimming = TextTrimming.CharacterEllipsis });
+                var detail = new TextBlock { Text = row.Detail, Style = (Style)Application.Current.Resources["DotifyHintTextStyle"] };
+                Grid.SetColumn(detail, 1);
+                line.Children.Add(detail);
+                lines.Children.Add(line);
+            }
+
+            if (Shredder.RecoveryMayRemain)
+            {
+                lines.Children.Add(Note(_localization.GetString("ShredderSsdNote")));
+            }
+
+            if (Shredder.AnyCloudSynced)
+            {
+                lines.Children.Add(Note(_localization.GetString("ShredderCloudNote")));
+            }
+
+            lines.Children.Add(new TextBlock
+            {
+                Text = _localization.GetString("ShredderCantUndo"),
+                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["DotifyColorWarningTextBrush"],
+            });
+
+            var dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                Title = Shredder.Title,
+                Content = new ScrollViewer { Content = lines, MaxHeight = 420 },
+                PrimaryButtonText = _localization.GetString("ShredderConfirmPrimary"),
+                IsPrimaryButtonEnabled = Shredder.CanShred,
+                CloseButtonText = _localization.GetString("CleanupConfirmCancel"),
+                DefaultButton = ContentDialogButton.Close,
+                PrimaryButtonStyle = (Style)Application.Current.Resources["DotifyPrimaryButtonStyle"],
+            };
+
+            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                await Shredder.ShredAsync(CancellationToken.None);
+            }
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Shredding failed.", ex);
+        }
+
+        static Border Note(string text) => new()
+        {
+            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["DotifyColorWarningLightBrush"],
+            CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(12, 8, 12, 8),
+            Child = new TextBlock
+            {
+                Text = text,
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["DotifyColorWarningTextBrush"],
+            },
+        };
     }
 
     private async void Scan_Click(object sender, RoutedEventArgs e)

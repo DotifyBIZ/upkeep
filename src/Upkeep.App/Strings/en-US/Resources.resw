@@ -1733,4 +1733,46 @@
   <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
     <value>Cleared {0} files · {1} skipped because the browser is open</value>
   </data>
+  <data name="FilesTabShredder.Text" xml:space="preserve">
+    <value>Shredder</value>
+  </data>
+  <data name="ShredderWhat.Text" xml:space="preserve">
+    <value>Overwrite files and delete them for good</value>
+  </data>
+  <data name="ShredderChooseButton.Content" xml:space="preserve">
+    <value>Choose files</value>
+  </data>
+  <data name="ShredderConfirmTitleFormat" xml:space="preserve">
+    <value>Shred {0} files?</value>
+  </data>
+  <data name="ShredderConfirmPrimary" xml:space="preserve">
+    <value>Shred</value>
+  </data>
+  <data name="ShredderCantUndo" xml:space="preserve">
+    <value>Can&apos;t undo</value>
+  </data>
+  <data name="ShredderSsdNote" xml:space="preserve">
+    <value>On an SSD or flash drive, copies can survive shredding. Drive encryption (BitLocker) protects them.</value>
+  </data>
+  <data name="ShredderCloudNote" xml:space="preserve">
+    <value>Some files are in a synced folder: the cloud copy stays.</value>
+  </data>
+  <data name="ShredderRefusedNotAFile" xml:space="preserve">
+    <value>Not a file</value>
+  </data>
+  <data name="ShredderRefusedLink" xml:space="preserve">
+    <value>A link · skipped</value>
+  </data>
+  <data name="ShredderRefusedCloudOnly" xml:space="preserve">
+    <value>Only in the cloud · skipped</value>
+  </data>
+  <data name="ShredderRefusedProtectedLocation" xml:space="preserve">
+    <value>Protected folder · skipped</value>
+  </data>
+  <data name="ShredderDoneFormat" xml:space="preserve">
+    <value>Shredded {0} files</value>
+  </data>
+  <data name="ShredderDoneSomeFailedFormat" xml:space="preserve">
+    <value>Shredded {0} files · {1} in use and left alone</value>
+  </data>
 </root>

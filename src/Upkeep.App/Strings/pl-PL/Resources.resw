@@ -1733,4 +1733,46 @@
   <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
     <value>Wyczyszczono plików: {0} · pominięto {1}, bo przeglądarka jest otwarta</value>
   </data>
+  <data name="FilesTabShredder.Text" xml:space="preserve">
+    <value>Niszczarka</value>
+  </data>
+  <data name="ShredderWhat.Text" xml:space="preserve">
+    <value>Nadpisz pliki i usuń je na zawsze</value>
+  </data>
+  <data name="ShredderChooseButton.Content" xml:space="preserve">
+    <value>Wybierz pliki</value>
+  </data>
+  <data name="ShredderConfirmTitleFormat" xml:space="preserve">
+    <value>Zniszczyć pliki ({0})?</value>
+  </data>
+  <data name="ShredderConfirmPrimary" xml:space="preserve">
+    <value>Zniszcz</value>
+  </data>
+  <data name="ShredderCantUndo" xml:space="preserve">
+    <value>Nie do cofnięcia</value>
+  </data>
+  <data name="ShredderSsdNote" xml:space="preserve">
+    <value>Na dysku SSD lub pamięci flash kopie mogą przetrwać niszczenie. Chroni je szyfrowanie dysku (BitLocker).</value>
+  </data>
+  <data name="ShredderCloudNote" xml:space="preserve">
+    <value>Niektóre pliki są w synchronizowanym folderze: kopia w chmurze zostaje.</value>
+  </data>
+  <data name="ShredderRefusedNotAFile" xml:space="preserve">
+    <value>To nie jest plik</value>
+  </data>
+  <data name="ShredderRefusedLink" xml:space="preserve">
+    <value>Skrót · pominięty</value>
+  </data>
+  <data name="ShredderRefusedCloudOnly" xml:space="preserve">
+    <value>Tylko w chmurze · pominięty</value>
+  </data>
+  <data name="ShredderRefusedProtectedLocation" xml:space="preserve">
+    <value>Chroniony folder · pominięty</value>
+  </data>
+  <data name="ShredderDoneFormat" xml:space="preserve">
+    <value>Zniszczono pliki: {0}</value>
+  </data>
+  <data name="ShredderDoneSomeFailedFormat" xml:space="preserve">
+    <value>Zniszczono pliki: {0} · {1} w użyciu, pominięte</value>
+  </data>
 </root>
