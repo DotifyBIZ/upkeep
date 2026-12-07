@@ -117,10 +117,8 @@ public sealed partial class StartupPage : Page
         ServicesPanel.Visibility = tab == "Services" ? Visibility.Visible : Visibility.Collapsed;
         PerformancePanel.Visibility = tab == "Performance" ? Visibility.Visible : Visibility.Collapsed;
 
-        // Each tab's footnote says something only true of that tab.
-        StartupNote.Visibility = tab == "Startup" ? Visibility.Visible : Visibility.Collapsed;
+        // The services footnote is only true of that tab.
         ServicesNote.Visibility = tab == "Services" ? Visibility.Visible : Visibility.Collapsed;
-        ServicesSpeedNote.Visibility = ServicesNote.Visibility;
 
         RefreshStatus();
 

@@ -77,7 +77,6 @@
 
                 <StackPanel Grid.Column="0" Spacing="4">
                     <TextBlock x:Uid="CleanupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-                    <TextBlock x:Uid="CleanupSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="620" HorizontalAlignment="Left" />
                 </StackPanel>
 
                 <Button
@@ -117,7 +116,6 @@
                             <StackPanel Orientation="Horizontal" Spacing="12" Padding="20,16" VerticalAlignment="Center">
                                 <FontIcon Glyph="&#xE77B;" FontSize="16" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
                                 <TextBlock x:Uid="CleanupUserSectionHeader" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" />
-                                <TextBlock x:Uid="CleanupUserSectionNote" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
                             </StackPanel>
                             <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.UserCategories}" ItemTemplate="{StaticResource CategoryRowTemplate}" />
                         </StackPanel>
@@ -278,7 +276,6 @@
             <StackPanel Spacing="24">
                 <StackPanel Spacing="4">
                     <TextBlock x:Uid="CleanupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-                    <TextBlock x:Uid="CleanupSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="620" HorizontalAlignment="Left" />
                 </StackPanel>
 
                 <Border Style="{StaticResource DotifyCardStyle}" Padding="32" HorizontalAlignment="Left" MinWidth="560">

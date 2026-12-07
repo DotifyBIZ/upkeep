@@ -94,9 +94,6 @@
   </data>
 
   <!-- Start -->
-  <data name="HomeSubtitle.Text">
-    <value>Oczyść, dostrój, utrzymaj — wszystko działa na tym komputerze i nic go nie opuszcza.</value>
-  </data>
   <data name="HomeScanButtonLabel.Text">
     <value>Skanuj ten komputer</value>
   </data>
@@ -129,14 +126,11 @@
   <data name="HomeUpdateAvailableFormat">
     <value>Dostępny jest Upkeep {0}.</value>
   </data>
-  <data name="HomeChecksNote.Text">
-    <value>Odczytane z tego, co już jest na tym komputerze, gdy otwierasz stronę główną. Nic nie jest skanowane ani zmieniane.</value>
-  </data>
   <data name="HomeFirstRunTitle.Text">
     <value>Jeszcze nie ma czego ocenić</value>
   </data>
   <data name="HomeFirstRunDetail.Text">
-    <value>Upkeep jeszcze nie przyjrzał się temu komputerowi. Uruchom skanowanie, a te kontrole się uzupełnią. Skanowanie tylko odczytuje; to Ty decydujesz, co się zmieni.</value>
+    <value>Uruchom skanowanie, by uzupełnić te sprawdzenia.</value>
   </data>
   <data name="HomeScoreFormat">
     <value>Dobrze wygląda {0} z {1} kontroli</value>
@@ -281,11 +275,8 @@
   <data name="CleanupTitle.Text">
     <value>Oczyszczanie</value>
   </data>
-  <data name="CleanupSubtitle.Text">
-    <value>Pliki tymczasowe i pamięć podręczna, które Windows i aplikacje odtwarzają same.</value>
-  </data>
   <data name="CleanupNotScannedMessage.Text">
-    <value>Nic jeszcze nie zostało przeskanowane. Skanowanie tylko sprawdza — zobaczysz każdy element i jego rozmiar, zanim cokolwiek zostanie usunięte.</value>
+    <value>Skanowanie tylko sprawdza. To Ty wybierasz, co zostanie usunięte.</value>
   </data>
   <data name="CleanupScanButtonLabel.Text">
     <value>Skanuj</value>
@@ -296,14 +287,11 @@
   <data name="CleanupUserSectionHeader.Text">
     <value>Twoje konto</value>
   </data>
-  <data name="CleanupUserSectionNote.Text">
-    <value>Nie wymaga uprawnień administratora</value>
-  </data>
   <data name="CleanupSystemSectionHeader.Text">
     <value>Cały system</value>
   </data>
   <data name="CleanupSystemSectionNote.Text">
-    <value>Windows zapyta raz — zgoda obejmie resztę tej sesji.</value>
+    <value>Raz prosi o zgodę administratora</value>
   </data>
   <data name="CleanupIncludeSystemButton.Content">
     <value>Zmierz te elementy</value>
@@ -312,7 +300,7 @@
     <value>Wyczyść zaznaczone</value>
   </data>
   <data name="CleanupFooterNote.Text">
-    <value>Najpierw tworzony jest punkt przywracania systemu. Elementy oznaczone „Nie można cofnąć” znikają na zawsze.</value>
+    <value>Najpierw tworzony jest punkt przywracania.</value>
   </data>
   <data name="CleanupSelectionSummaryFormat">
     <value>{0} z {1} kategorii · {2}</value>
@@ -327,16 +315,16 @@
     <value>Wyczyścić {0}?</value>
   </data>
   <data name="CleanupConfirmElevation">
-    <value>Windows poprosi raz o zgodę administratora. Obejmie ona elementy systemowe przez resztę tej sesji.</value>
+    <value>Windows raz poprosi o zgodę administratora.</value>
   </data>
   <data name="CleanupConfirmRestorePoint">
     <value>Najpierw tworzony jest punkt przywracania systemu, aby można było cofnąć zmiany systemowe.</value>
   </data>
   <data name="CleanupConfirmIrreversible">
-    <value>To pamięć podręczna, która odtwarza się sama, więc jest usuwana, a nie przechowywana. Opróżnienia Kosza i oczyszczania usługi Windows Update nie można cofnąć.</value>
+    <value>Pamięci podręczne są usuwane, a nie przenoszone do kwarantanny. Opróżnienia Kosza i czyszczenia Windows Update nie można cofnąć.</value>
   </data>
   <data name="CleanupConfirmDeleted">
-    <value>To pamięć podręczna, która odtwarza się sama, więc jest usuwana, a nie przenoszona do kwarantanny.</value>
+    <value>Pamięci podręczne są usuwane, a nie przenoszone do kwarantanny.</value>
   </data>
   <data name="CleanupConfirmPrimary">
     <value>Wyczyść</value>
@@ -425,7 +413,7 @@
     <value>Oczyszczanie usługi Windows Update</value>
   </data>
   <data name="JunkCategoryWindowsUpdateCleanupDescription">
-    <value>Zastąpione składniki aktualizacji, usuwane przez sam Windows — zainstalowanych aktualizacji nie będzie już można odinstalować</value>
+    <value>Zastąpione składniki aktualizacji — zainstalowanych aktualizacji nie da się potem odinstalować</value>
   </data>
   <data name="JunkCategoryDeliveryOptimizationName">
     <value>Pamięć podręczna optymalizacji dostarczania</value>
@@ -458,9 +446,6 @@
   <data name="FilesTitle.Text">
     <value>Pliki</value>
   </data>
-  <data name="FilesSubtitle.Text">
-    <value>Znajdź duplikaty oraz pliki zbyt duże i zapomniane. Nic nie zostanie usunięte bez Twojego potwierdzenia.</value>
-  </data>
   <data name="FilesTabDuplicates.Text">
     <value>Duplikaty</value>
   </data>
@@ -486,13 +471,13 @@
     <value>Skanuj ponownie</value>
   </data>
   <data name="FilesSkippedExplanation.Text">
-    <value>Foldery systemu Windows i aplikacji są pomijane, podobnie jak pliki OneDrive dostępne tylko w chmurze — odczyt spowodowałby ich pobranie.</value>
+    <value>Pomija Windows, foldery aplikacji i pliki OneDrive dostępne tylko w chmurze.</value>
   </data>
   <data name="FilesScanningMessage.Text">
     <value>Skanowanie — nic nie jest usuwane.</value>
   </data>
   <data name="FilesMatchExplanation.Text">
-    <value>Dopasowanie według zawartości (SHA-256) — wyłącznie identyczne bajty, nigdy według nazwy. W każdej grupie zachowywana jest najstarsza kopia.</value>
+    <value>Tylko identyczna zawartość. Najstarsza kopia zostaje.</value>
   </data>
   <data name="FilesDuplicateSummaryFormat">
     <value>Grupy: {0} · {1} w nadmiarowych kopiach</value>
@@ -510,7 +495,7 @@
     <value>Przenieść {0} plików do kwarantanny?</value>
   </data>
   <data name="FilesConfirmQuarantineBody">
-    <value>Opuszczą teraz swoje foldery i po 7 dniach zostaną usunięte na stałe. Do tego czasu Historia może przywrócić je dokładnie tam, gdzie były.</value>
+    <value>Przez 7 dni Historia może je przywrócić. Potem zostaną usunięte.</value>
   </data>
   <data name="FilesConfirmQuarantinePrimary">
     <value>Przenieś do kwarantanny</value>
@@ -519,7 +504,7 @@
     <value>Usunąć trwale {0} plików?</value>
   </data>
   <data name="FilesConfirmDeleteBody">
-    <value>Te pliki zostaną usunięte natychmiast i Upkeep nie będzie mógł ich przywrócić. Windows może nadal przechowywać kopie gdzie indziej, na przykład w Historii plików lub kopii zapasowej.</value>
+    <value>Usuwane od razu. Upkeep nie może ich przywrócić.</value>
   </data>
   <data name="FilesConfirmDeletePrimary">
     <value>Usuń trwale</value>
@@ -537,7 +522,7 @@
     <value>Przenieś do kwarantanny</value>
   </data>
   <data name="FilesQuarantineNote.Text">
-    <value>Pliki w kwarantannie można przywrócić z Historii przez 7 dni.</value>
+    <value>Do przywrócenia z Historii przez 7 dni.</value>
   </data>
   <data name="FilesNoDuplicatesMessage.Text">
     <value>Nie znaleziono duplikatów w wybranych folderach.</value>
@@ -592,9 +577,6 @@
   <data name="AppsTitle.Text">
     <value>Aplikacje</value>
   </data>
-  <data name="AppsSubtitle.Text">
-    <value>Odinstaluj za pomocą własnego dezinstalatora aplikacji, a potem usuń tylko to, co po niej zostało.</value>
-  </data>
   <data name="AppsSearchPlaceholder.PlaceholderText">
     <value>Szukaj aplikacji</value>
   </data>
@@ -644,7 +626,7 @@
     <value>Aplikacja {0} coś po sobie zostawiła</value>
   </data>
   <data name="AppsLeftoversBody">
-    <value>Dezinstalator zakończył pracę. Te elementy nadal wyglądają na należące do tej aplikacji — wymienione są wyłącznie pasujące do niej.</value>
+    <value>Pozostawione przez tę aplikację.</value>
   </data>
   <data name="AppsLeftoversFoldersHeader">
     <value>Foldery</value>
@@ -672,9 +654,6 @@
   <data name="StartupTitle.Text">
     <value>Autostart i wydajność</value>
   </data>
-  <data name="StartupSubtitle.Text">
-    <value>Co uruchamia się z systemem Windows, co działa w tle i na co Windows poświęca zasoby.</value>
-  </data>
   <data name="StartupTabStartup.Text">
     <value>Autostart</value>
   </data>
@@ -692,9 +671,6 @@
   </data>
   <data name="StartupColumnEnabled.Text">
     <value>Włączone</value>
-  </data>
-  <data name="StartupToggleNote.Text">
-    <value>Wyłączenie elementu działa jak karta Uruchamianie w Menedżerze zadań — nic nie jest usuwane, a Historia może je z powrotem włączyć.</value>
   </data>
   <data name="StartupSourceRunKeyCurrentUser">
     <value>Klucz Run · Twoje konto</value>
@@ -771,10 +747,7 @@
     <value>Windows potrzebuje jej do uruchomienia, logowania, bezpieczeństwa lub aktualizacji. Nie można tego tu zmienić.</value>
   </data>
   <data name="ServicesDisableNote.Text">
-    <value>Wyłączenie ustawia typ uruchomienia na Wyłączona. Historia pamięta poprzedni typ. Zmiany wymagają zgody administratora.</value>
-  </data>
-  <data name="ServicesSpeedNote.Text">
-    <value>Większość z nich uruchamia się dopiero na żądanie, więc ich wyłączenie to bardziej porządek niż szybkość.</value>
+    <value>Zmiany wymagają zgody administratora.</value>
   </data>
   <data name="ServicesStateFormat">
     <value>{0} · {1}</value>
@@ -825,14 +798,8 @@
   <data name="PerformanceAnimations.Text">
     <value>Efekty animacji</value>
   </data>
-  <data name="PerformanceAnimationsNote.Text">
-    <value>Animacje okien, menu i kontrolek.</value>
-  </data>
   <data name="PerformanceTransparency.Text">
     <value>Efekty przezroczystości</value>
-  </data>
-  <data name="PerformanceTransparencyNote.Text">
-    <value>Przezroczyste paski tytułu, menu Start i pasek zadań.</value>
   </data>
   <data name="PerformanceAdvancedButton.Content">
     <value>Zaawansowane opcje wydajności</value>
@@ -842,9 +809,6 @@
   </data>
   <data name="PerformancePowerPlanHeader.Text">
     <value>Plan zasilania</value>
-  </data>
-  <data name="PerformancePowerPlanNote.Text">
-    <value>Plany pochodzą z systemu Windows. Na komputerach oferujących tylko Zrównoważony liczy się tryb zasilania powyżej.</value>
   </data>
   <data name="PerformancePowerSettingsButton.Content">
     <value>Ustawienia zasilania i baterii</value>
@@ -856,7 +820,7 @@
     <value>Indeksuj pliki dla szybszego wyszukiwania</value>
   </data>
   <data name="PerformanceIndexingNote.Text">
-    <value>Wyłączenie zatrzymuje indeksowanie w tle. Wyszukiwanie w menu Start i Eksploratorze plików stanie się wolniejsze.</value>
+    <value>Wyłączenie spowalnia wyszukiwanie w menu Start i Eksploratorze plików.</value>
   </data>
   <data name="PerformanceIndexingOptionsButton.Content">
     <value>Opcje indeksowania</value>
@@ -900,9 +864,6 @@
   <!-- Historia -->
   <data name="HistoryTitle.Text">
     <value>Historia</value>
-  </data>
-  <data name="HistorySubtitle.Text">
-    <value>Każda zmiana wprowadzona przez Upkeep na tym komputerze i to, co można jeszcze cofnąć.</value>
   </data>
   <data name="HistoryEmptyMessage.Text">
     <value>Upkeep nie wprowadził jeszcze żadnych zmian na tym komputerze.</value>
@@ -957,9 +918,6 @@
   <data name="SettingsTitle.Text">
     <value>Ustawienia</value>
   </data>
-  <data name="SettingsSubtitle.Text">
-    <value>Wszystko, co Upkeep zapisuje, zostaje na tym komputerze. Nie ma konta ani serwera.</value>
-  </data>
   <data name="SettingsLanguageHeader.Text">
     <value>Język</value>
   </data>
@@ -982,7 +940,7 @@
     <value>Sprawdzaj nowe wersje</value>
   </data>
   <data name="SettingsUpdatesNote.Text">
-    <value>Jedno zapytanie do publicznej strony wydań w serwisie GitHub, mniej więcej raz w tygodniu. Żadne dane o tym komputerze nie są wysyłane.</value>
+    <value>Sprawdza GitHub mniej więcej raz w tygodniu. Nic o tym komputerze nie jest wysyłane.</value>
   </data>
   <data name="SettingsCheckNowButton.Content">
     <value>Sprawdź teraz</value>
@@ -1000,7 +958,7 @@
     <value>Kwarantanna</value>
   </data>
   <data name="SettingsQuarantineNote.Text">
-    <value>Pliki, które Upkeep odłożył na bok zamiast usuwać. Po upływie okresu przechowywania pojawiają się tutaj do trwałego usunięcia.</value>
+    <value>Pliki odłożone na bok zamiast usunięcia.</value>
   </data>
   <data name="SettingsQuarantineExpiredFormat">
     <value>Sesje starsze niż {1} dni ({0}) zajmują {2}</value>
@@ -1033,7 +991,7 @@
     <value>Dzienniki</value>
   </data>
   <data name="SettingsLogsNote.Text">
-    <value>Zapisywane lokalnie, aby technik mógł sprawdzić, co się wydarzyło. Nic nie jest wysyłane.</value>
+    <value>Przechowywany tylko na tym komputerze.</value>
   </data>
   <data name="SettingsOpenLogsButton.Content">
     <value>Otwórz folder dzienników</value>
@@ -1074,9 +1032,6 @@
   <data name="SettingsWelcomeHeader.Text">
     <value>Przewodnik powitalny</value>
   </data>
-  <data name="SettingsWelcomeNote.Text">
-    <value>Trzy ekrany pokazywane przy pierwszym uruchomieniu Upkeep.</value>
-  </data>
   <data name="SettingsWelcomeButton.Content">
     <value>Pokaż przewodnik</value>
   </data>
@@ -1096,7 +1051,7 @@
     <value>Reguły własne</value>
   </data>
   <data name="CleanupCustomRulesNote.Text">
-    <value>Dodaj folder albo folder i wzorzec, na przykład *.cache. Dopasowania pojawiają się w podglądzie powyżej i trafiają do kwarantanny, nigdy nie są usuwane od razu — folder w Twoim folderze użytkownika albo dowolne miejsce na innym dysku.</value>
+    <value>Folder albo folder i wzorzec, np. *.cache. Dopasowania trafiają do kwarantanny.</value>
   </data>
   <data name="CleanupCustomRuleInput.PlaceholderText">
     <value>D:\Renders\*.cache</value>
@@ -1157,9 +1112,6 @@
   <data name="DriversTitle.Text">
     <value>Sterowniki i aktualizacje</value>
   </data>
-  <data name="DriversSubtitle.Text">
-    <value>Co działa na tym komputerze, co nowszego ma system Windows i jak zaplanowane są aktualizacje.</value>
-  </data>
   <data name="DriversTabDrivers.Text">
     <value>Sterowniki</value>
   </data>
@@ -1193,14 +1145,8 @@
   <data name="DriversInstallButton.Content">
     <value>Zainstaluj w Windows Update</value>
   </data>
-  <data name="DriversInstallNote.Text">
-    <value>System Windows sam instaluje aktualizacje sterowników i potrafi dokończyć pracę po ponownym uruchomieniu. Upkeep je znajduje i przekazuje dalej.</value>
-  </data>
   <data name="DriversRollbackButton.Content">
     <value>Przywróć w Menedżerze urządzeń</value>
-  </data>
-  <data name="DriversRollbackNote.Text">
-    <value>System Windows przechowuje poprzedni pakiet sterownika i odpowiada za przywracanie. Upkeep otwiera Menedżera urządzeń, zamiast robić to po swojemu.</value>
   </data>
   <data name="DriversSearchFailed">
     <value>Nie udało się przeszukać usługi Windows Update, więc pokazane są tylko zainstalowane wersje.</value>
@@ -1218,7 +1164,7 @@
     <value>Wstrzymaj</value>
   </data>
   <data name="UpdatesPauseNote.Text">
-    <value>System Windows wznowi je sam po upływie tego czasu i musi nadrobić zaległości, zanim wstrzymasz je ponownie.</value>
+    <value>Po zakończeniu wstrzymania Windows sam wznawia aktualizacje.</value>
   </data>
   <data name="UpdatesPausedUntilFormat">
     <value>Wstrzymane do {0}</value>
@@ -1236,7 +1182,7 @@
     <value>Wstrzymaj aktualizacje jakości na</value>
   </data>
   <data name="UpdatesDeferNote.Text">
-    <value>Dotyczy zasad aktualizacji tego komputera. Aktualizacje zabezpieczeń nadal pojawiają się zgodnie z harmonogramem firmy Microsoft.</value>
+    <value>Aktualizacje zabezpieczeń nadal przychodzą zgodnie z harmonogramem.</value>
   </data>
   <data name="UpdatesDeferApplyButton.Content">
     <value>Zastosuj</value>
@@ -1251,7 +1197,7 @@
     <value>Test szybkości</value>
   </data>
   <data name="SpeedCheckIntro.Text">
-    <value>Windows mierzy każde uruchomienie tego komputera. Test szybkości odczytuje te pomiary. Są w dzienniku, który może otworzyć tylko administrator, więc Windows raz poprosi o zgodę.</value>
+    <value>Odczytuje czasy uruchamiania zapisywane przez Windows. Raz wymaga zgody administratora.</value>
   </data>
   <data name="SpeedCheckMeasureButton.Text">
     <value>Sprawdź szybkość uruchamiania</value>
@@ -1261,9 +1207,6 @@
   </data>
   <data name="SpeedCheckLastBootLabel.Text">
     <value>Ostatnie uruchomienie</value>
-  </data>
-  <data name="SpeedCheckLastBootWhat.Text">
-    <value>Od rozpoczęcia ładowania systemu Windows do chwili, gdy pulpit jest gotowy.</value>
   </data>
   <data name="SpeedCheckChartCaption.Text">
     <value>Ostatnie uruchomienia, w sekundach</value>
@@ -1277,17 +1220,11 @@
   <data name="SpeedCheckReviewButton.Content">
     <value>Przejrzyj</value>
   </data>
-  <data name="SpeedCheckFootnote.Text">
-    <value>Każda liczba tutaj pochodzi z pomiarów systemu Windows. Upkeep nie szacuje oszczędności, tylko mierzy ponownie po następnym uruchomieniu.</value>
-  </data>
   <data name="StartupMeasurePrompt.Text">
-    <value>Zobacz, jak bardzo każda aplikacja opóźnia uruchamianie według pomiarów systemu Windows. Odczyt dziennika wymaga zgody administratora.</value>
+    <value>Zobacz, o ile każda aplikacja opóźnia uruchamianie. Wymaga zgody administratora.</value>
   </data>
   <data name="StartupMeasureButton.Text">
     <value>Pokaż zmierzone czasy</value>
-  </data>
-  <data name="StartupSuggestionBody.Text">
-    <value>Wyłączenie działa jak przełącznik w Menedżerze zadań. Aplikacje nadal otworzą się, gdy uruchomisz je samodzielnie, a Historia może je z powrotem włączyć.</value>
   </data>
   <data name="StartupPreviewPlanButton.Text">
     <value>Podgląd wyłączenia</value>
@@ -1301,11 +1238,8 @@
   <data name="PerformancePowerModeHeader.Text">
     <value>Tryb zasilania</value>
   </data>
-  <data name="PerformancePowerModeNote.Text">
-    <value>Tryb zasilania systemu Windows, ten sam co w Ustawieniach › System › Zasilanie. Najlepsza efektywność energetyczna celowo ogranicza procesor; po podłączeniu do zasilania zwykle lepszy jest tryb Zrównoważony lub Najlepsza wydajność.</value>
-  </data>
   <data name="PerformancePowerModeInert.Message">
-    <value>Windows stosuje tryb zasilania tylko w planie Zrównoważony. Wybierz Zrównoważony w sekcji Plan zasilania poniżej, aby te ustawienia zadziałały.</value>
+    <value>Tryb zasilania działa tylko z planem Zrównoważony.</value>
   </data>
   <data name="PerformancePowerModePluggedIn.Text">
     <value>Podłączony</value>
@@ -1324,9 +1258,6 @@
   </data>
   <data name="PerformanceBackgroundHeader.Text">
     <value>Aplikacje w tle</value>
-  </data>
-  <data name="PerformanceBackgroundNote.Text">
-    <value>Aplikacje ze Sklepu, które Windows pozwala uruchamiać, gdy z nich nie korzystasz. Wyłączenie działa jak wybór „Nigdy” w Ustawieniach. Oszczędza głównie baterię i pamięć, więc wpływ na szybkość jest niewielki.</value>
   </data>
   <data name="CommonSecondsFormat">
     <value>{0} s</value>
@@ -1401,7 +1332,7 @@
     <value>Bez pomiaru</value>
   </data>
   <data name="StartupNotTimedTooltip">
-    <value>Windows mierzy aplikację tylko wtedy, gdy spowalnia uruchamianie bardziej niż zwykle, więc ta nie ma pomiaru. Upkeep go nie zgaduje.</value>
+    <value>Windows nie zmierzył tej aplikacji.</value>
   </data>
   <data name="StartupLastStartedNever">
     <value>Brak zapisu</value>
@@ -1422,7 +1353,7 @@
     <value>{0} przy logowaniu · ostatnio uruchomione przez Ciebie: {1}</value>
   </data>
   <data name="StartupPlanIntro">
-    <value>Te aplikacje przestaną uruchamiać się z systemem Windows. Odznacz te, których używasz przez ikonę w zasobniku: Windows nie zapisuje tego jako ich uruchomienia.</value>
+    <value>Te elementy przestaną uruchamiać się z Windows. Odznacz to, czego używasz z ikony w zasobniku.</value>
   </data>
   <data name="StartupPlanMeasureNote">
     <value>Każda zmiana jest najpierw zapisywana w Historii. Test szybkości zmierzy rzeczywistą różnicę po następnym uruchomieniu.</value>
@@ -1454,9 +1385,6 @@
   <data name="MilestonesTitle.Text">
     <value>Kamienie milowe</value>
   </data>
-  <data name="MilestonesSubtitle.Text">
-    <value>Jak regularnie dbasz o ten komputer i co z tego wynikło.</value>
-  </data>
   <data name="MilestonesRhythmHeader.Text">
     <value>Comiesięczny rytm</value>
   </data>
@@ -1471,9 +1399,6 @@
   </data>
   <data name="MilestonesListHeader.Text">
     <value>Kamienie milowe</value>
-  </data>
-  <data name="MilestonesFootnote.Text">
-    <value>Przechowywane tylko na tym komputerze i wyliczane z Historii oraz pomiarów systemu Windows. Cofnięcie sesji cofa też jej zasługi.</value>
   </data>
   <data name="MilestonesStreakFormat">
     <value>Miesiące z rzędu: {0}</value>
@@ -1584,7 +1509,7 @@
     <value>Comiesięczne przypomnienie</value>
   </data>
   <data name="SettingsReminderNote.Text">
-    <value>20. dnia każdego miesiąca Windows pokaże jedno powiadomienie, jeśli Upkeep nie był w tym miesiącu uruchamiany. To zadanie „Upkeep monthly reminder” w Harmonogramie zadań; nigdy niczego nie czyści ani nie zmienia.</value>
+    <value>20. dnia miesiąca, jeśli Upkeep nie był w nim uruchomiony.</value>
   </data>
   <data name="SettingsReminderRefused">
     <value>Harmonogram zadań nie wprowadził zmiany. Szczegóły są w dzienniku.</value>
@@ -1601,14 +1526,8 @@
   <data name="PrivacyTitle.Text">
     <value>Prywatność</value>
   </data>
-  <data name="PrivacySubtitle.Text">
-    <value>Co Windows udostępnia o Tobie. Każdą zmianę można cofnąć w Historii.</value>
-  </data>
   <data name="PrivacySharesHeader.Text">
     <value>Co udostępnia Windows</value>
-  </data>
-  <data name="PrivacySharesNote.Text">
-    <value>Te same przełączniki co w Ustawieniach › Prywatność i zabezpieczenia › Ogólne, tylko dla Twojego konta.</value>
   </data>
   <data name="PrivacyManagedByPolicy.Text">
     <value>Ustawione przez Twoją organizację</value>
@@ -1652,9 +1571,6 @@
   <data name="PrivacyRecentHeader.Text">
     <value>Listy ostatnich</value>
   </data>
-  <data name="PrivacyRecentNote.Text">
-    <value>To, co Windows pamięta, że otwierano lub wpisywano. Pamięć podręczna przeglądarek jest w Oczyszczaniu; historia, pliki cookie i hasła nie są ruszane.</value>
-  </data>
   <data name="PrivacyRecentRecentFiles">
     <value>Ostatnie pliki</value>
   </data>
@@ -1681,9 +1597,6 @@
   </data>
   <data name="PrivacyRecentCountFormat">
     <value>Elementy: {0}</value>
-  </data>
-  <data name="PrivacyRecentUndoNote.Text">
-    <value>Pliki trafiają do kwarantanny, a listy są najpierw zapisywane, więc Historia może wszystko przywrócić.</value>
   </data>
   <data name="PrivacyRecentClearButton.Content">
     <value>Przejrzyj i wyczyść…</value>

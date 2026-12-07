@@ -73,7 +73,6 @@
 
                 <StackPanel Grid.Column="0">
                     <TextBlock Style="{StaticResource DotifyPageTitleTextStyle}" Text="{x:Bind ViewModel.GreetingDisplay, Mode=OneWay}" />
-                    <TextBlock x:Uid="HomeSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" Margin="0,4,0,0" MaxWidth="520" HorizontalAlignment="Left" />
                 </StackPanel>
 
                 <Button AutomationProperties.LabeledBy="{Binding ElementName=HomeScanLabel}"
@@ -103,7 +102,6 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="4">
                             <TextBlock Text="{x:Bind ViewModel.ScoreHeadline, Mode=OneWay}" FontSize="{StaticResource DotifyText2xl}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
-                            <TextBlock x:Uid="HomeChecksNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                         </StackPanel>
                         <ItemsRepeater Grid.Column="1" VerticalAlignment="Center" ItemsSource="{x:Bind ViewModel.Checks}" AutomationProperties.AccessibilityView="Raw">
                             <ItemsRepeater.Layout>

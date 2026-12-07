@@ -20,7 +20,6 @@
 
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock x:Uid="HistoryTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="HistorySubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" />
         </StackPanel>
 
         <InfoBar

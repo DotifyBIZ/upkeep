@@ -19,7 +19,6 @@
 
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock x:Uid="PrivacyTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="PrivacySubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" TextWrapping="Wrap" />
         </StackPanel>
 
         <InfoBar
@@ -36,7 +35,6 @@
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="PrivacySharesHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
-                        <TextBlock x:Uid="PrivacySharesNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.Switches}" Margin="0,8,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="viewmodels:PrivacySwitchRow">
@@ -75,7 +73,6 @@
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock x:Uid="PrivacyRecentHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
-                        <TextBlock x:Uid="PrivacyRecentNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.RecentLists}" Margin="0,8,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="viewmodels:RecentListRow">
@@ -100,7 +97,6 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Uid="PrivacyRecentUndoNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
                             <Button
                                 Grid.Column="1"
                                 x:Uid="PrivacyRecentClearButton"

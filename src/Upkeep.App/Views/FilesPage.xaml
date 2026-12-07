@@ -30,7 +30,6 @@
 
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock x:Uid="FilesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="FilesSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="620" HorizontalAlignment="Left" />
         </StackPanel>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" Margin="-12,16,0,0" SelectionChanged="Tabs_SelectionChanged">

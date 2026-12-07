@@ -20,7 +20,6 @@
 
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock x:Uid="DriversTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="DriversSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" />
         </StackPanel>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" Margin="-12,4,0,0" SelectionChanged="Tabs_SelectionChanged">
@@ -107,8 +106,6 @@
                             <Button x:Uid="DriversInstallButton" Command="{x:Bind ViewModel.OpenWindowsUpdateCommand}" />
                             <Button x:Uid="DriversRollbackButton" Command="{x:Bind ViewModel.OpenDeviceManagerCommand}" />
                         </StackPanel>
-                        <TextBlock x:Uid="DriversInstallNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
-                        <TextBlock x:Uid="DriversRollbackNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
                     </StackPanel>
                 </StackPanel>
 
