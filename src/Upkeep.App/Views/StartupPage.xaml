@@ -160,8 +160,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="StartupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="StartupSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" />
+            <TextBlock x:Uid="StartupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" Margin="-12,4,0,0" SelectionChanged="Tabs_SelectionChanged">
@@ -229,7 +228,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Bottom">
-                                <TextBlock x:Uid="SpeedCheckLastBootLabel" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                                <TextBlock x:Uid="SpeedCheckLastBootLabel" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                                 <TextBlock
                                     Text="{x:Bind SpeedCheck.LastBootDisplay, Mode=OneWay}"
                                     FontFamily="{StaticResource DotifyFontFamilySemiBold}"
@@ -237,7 +236,6 @@
                                     FontWeight="SemiBold"
                                     Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
                                 <TextBlock Text="{x:Bind SpeedCheck.LastBootCaption, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" />
-                                <TextBlock x:Uid="SpeedCheckLastBootWhat" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Bottom">
                                 <TextBlock x:Uid="SpeedCheckChartCaption" Style="{StaticResource DotifyHintTextStyle}" />
@@ -294,7 +292,6 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock x:Uid="SpeedCheckFootnote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
                 </StackPanel>
 
                 <!--  Startup  -->
@@ -324,7 +321,6 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind ViewModel.SuggestionHeadline, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" TextWrapping="Wrap" />
-                                <TextBlock x:Uid="StartupSuggestionBody" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                             </StackPanel>
                             <Button AutomationProperties.LabeledBy="{Binding ElementName=StartupPreviewPlanLabel}" Grid.Column="1" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="OnPreviewPlanClicked" VerticalAlignment="Center">
                                 <TextBlock x:Name="StartupPreviewPlanLabel" x:Uid="StartupPreviewPlanButton" FontWeight="SemiBold" />
@@ -488,7 +484,6 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
                                     <TextBlock x:Name="AnimationsLabel" x:Uid="PerformanceAnimations" Style="{StaticResource DotifyBodySmTextStyle}" />
-                                    <TextBlock x:Uid="PerformanceAnimationsNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
@@ -507,7 +502,6 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Spacing="2">
                                     <TextBlock x:Name="TransparencyLabel" x:Uid="PerformanceTransparency" Style="{StaticResource DotifyBodySmTextStyle}" />
-                                    <TextBlock x:Uid="PerformanceTransparencyNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <ToggleSwitch
                                     Grid.Column="1"
@@ -530,7 +524,6 @@
                     <Border Style="{StaticResource DotifyCardStyle}" Visibility="{x:Bind Performance.HasPowerMode, Mode=OneWay}">
                         <StackPanel Spacing="12">
                             <TextBlock x:Uid="PerformancePowerModeHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
-                            <TextBlock x:Uid="PerformancePowerModeNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left" />
 
                             <InfoBar x:Uid="PerformancePowerModeInert" IsOpen="{x:Bind Performance.PowerModeIsInert, Mode=OneWay}" Severity="Informational" IsClosable="False" />
 
@@ -569,7 +562,6 @@
                         <StackPanel>
                             <StackPanel Padding="20,16,20,12" Spacing="2">
                                 <TextBlock x:Uid="PerformanceBackgroundHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
-                                <TextBlock x:Uid="PerformanceBackgroundNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left" />
                             </StackPanel>
                             <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind Performance.BackgroundApps}">
                                 <ListView.ItemTemplate>
@@ -613,7 +605,6 @@
                                 IsEnabled="{x:Bind Performance.HasPowerPlanChoice, Mode=OneWay}"
                                 SelectionChanged="OnPowerPlanChanged" />
 
-                            <TextBlock x:Uid="PerformancePowerPlanNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left" />
                             <Button x:Uid="PerformancePowerSettingsButton" Command="{x:Bind Performance.OpenPowerSettingsCommand}" />
                         </StackPanel>
                     </Border>
@@ -650,9 +641,7 @@
 
         <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="12">
             <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="20" Height="20" />
-            <TextBlock x:Name="StartupNote" x:Uid="StartupToggleNote" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="720" VerticalAlignment="Center" Visibility="Collapsed" />
             <TextBlock x:Name="ServicesNote" x:Uid="ServicesDisableNote" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="720" VerticalAlignment="Center" Visibility="Collapsed" />
-            <TextBlock x:Name="ServicesSpeedNote" x:Uid="ServicesSpeedNote" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="720" VerticalAlignment="Center" Visibility="Collapsed" />
         </StackPanel>
     </Grid>
 </Page>

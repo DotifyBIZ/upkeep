@@ -25,8 +25,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="AppsTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="AppsSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" />
+            <TextBlock x:Uid="AppsTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <Grid Grid.Row="1" ColumnSpacing="12">

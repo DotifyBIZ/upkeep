@@ -4,9 +4,9 @@ namespace Upkeep.App.Core.Cleanup;
 public sealed record BrowserCacheLocation(string BrowserName, string ProfileName, string CachePath);
 
 /// <summary>
-/// Finds browser cache directories — caches only. History, cookies and saved form data are
-/// deliberately out of scope for v1 (ADR-0008); the difference between "your pages load a little
-/// slower" and "you are signed out of everything" is the whole reason that line exists.
+/// Finds browser cache directories — caches only. History and cookies are cleared separately, into
+/// quarantine and only when ticked (ADR-0014): the difference between "your pages load a little
+/// slower" and "you are signed out of everything" is why they are not a Cleanup category.
 /// </summary>
 public static class BrowserCacheLocator
 {

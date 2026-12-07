@@ -34,12 +34,14 @@
 Upkeep is a local-first Windows maintenance suite: the whole health of a PC in one place, rather than a cleaner bolted onto a disk-space meter. It's built to be safe enough for anyone to run on their own machine, and deep enough for a technician to take further on purpose.
 
 - **Junk and cache cleanup** — user and system temp files, browser caches per profile (Edge/Chrome/Firefox), Recycle Bin, thumbnail and DirectX shader caches, crash dumps and error reports, Delivery Optimization, and Windows Update cleanup through Windows' own DISM
-- **Duplicate and large-file finder** — duplicates matched by content hash, never by name, so a delete action is never based on a guess; large and forgotten files surfaced by size and age thresholds you set
+- **Duplicate and large-file finder** — duplicates matched by content hash, never by name, so a delete action is never based on a guess; large and forgotten files surfaced by size and age thresholds you set. Every scan can be cancelled and keeps its earlier results when it is
+- **Shredder** — files you pick are overwritten once, renamed and deleted. On an SSD the preview says plainly that copies can survive and points to BitLocker ([ADR-0015](docs/adr/0015-file-shredder-honest-about-ssds.md))
+- **Tune up** — one button on Home that measures the safe defaults (caches, expired quarantine, recent files) and shows them in one preview before anything runs
 - **Disk usage visualizer** — a native treemap of where the space actually went, drillable folder by folder
 - **Uninstaller with leftover cleanup** — desktop and Store apps in one list, uninstalled with their own uninstaller, then a preview of the folders and registry keys *that app* left behind
 - **Speed check** — how long this PC takes to start, as Windows itself timed it; what would make it faster, biggest first; and, after a change and a restart, how much faster it actually got. Nothing is estimated ([ADR-0010](docs/adr/0010-measured-speed-and-where-the-numbers-come-from.md))
 - **Startup manager and performance tuning** — Run keys, Startup folder and logon tasks ranked by the delay Windows measured, toggled the way Task Manager does it; services labelled honestly from "commonly safe" to locked; power mode, background apps, visual effects, power plan and search indexing
-- **Privacy** — Windows' own sharing switches (advertising ID, tailored experiences and the rest of Privacy › General), and recent lists cleared into quarantine so History can put them back ([ADR-0013](docs/adr/0013-privacy-section-switches-and-recent-lists.md))
+- **Privacy** — Windows' own sharing switches (advertising ID, tailored experiences and the rest of Privacy › General), recent lists, and browser history and cookies per profile for Edge, Chrome, Brave and Firefox, all cleared into quarantine so History can put them back ([ADR-0013](docs/adr/0013-privacy-section-switches-and-recent-lists.md), [ADR-0014](docs/adr/0014-browser-history-and-cookies-into-quarantine.md))
 - **Milestones** — a monthly maintenance rhythm and milestones drawn from what Windows measured, worked out from History rather than kept as a score
 - **Driver and Windows Update management** — installed driver versions from Device Manager, available driver updates from Windows Update itself, feature-update pause and deferral through Windows' own settings, and driver rollback where Windows kept a previous driver
 - **English and Polish**, both shipped from day one, following your Windows display language unless you pick otherwise
@@ -49,7 +51,7 @@ Upkeep is a local-first Windows maintenance suite: the whole health of a PC in o
 - **No malware or threat scanning.** Windows Defender owns that. Upkeep stays out of the AV space entirely — partly scope discipline, partly so a cleaning tool doesn't end up being flagged by other AV engines itself.
 - **No built-in driver or hardware database.** Driver update availability comes from Windows Update and Device Manager, not a private catalogue Dotify would have to maintain.
 - **No general registry "cleaner."** Registry cleanup is scoped to remnants of an app you just uninstalled — never a broad scan-and-fix pass over the whole registry. That category of tool is mostly placebo, and unscoped registry edits are exactly what erodes trust in a maintenance tool.
-- **No browser history, cookie or password cleaning, and no secure file shredder** — considered and deliberately deferred, not forgotten; see [ADR-0008](docs/adr/0008-deferred-privacy-cleaner-and-shredder.md). Recent lists are cleared, reversibly ([ADR-0013](docs/adr/0013-privacy-section-switches-and-recent-lists.md)).
+- **No password, form-data or bookmark cleaning.** Browser history and cookies are cleared only when ticked, and into quarantine ([ADR-0014](docs/adr/0014-browser-history-and-cookies-into-quarantine.md)); saved passwords, form data, bookmarks and open tabs are never touched.
 - **No telemetry, no account, no server.** Everything runs against the local machine; diagnostics are a local log file you choose whether to share ([ADR-0003](docs/adr/0003-local-diagnostic-logging.md)). Two things touch the network, neither carrying anything about you or this PC: an optional, on-by-default check of GitHub's public release list on launch, with a Settings toggle ([ADR-0004](docs/adr/0004-update-check-network-call.md)), and — only while you're actually using the Drivers page — Windows Update's own check for driver updates.
 
 ## How it stays safe
@@ -100,7 +102,7 @@ Architectural decisions, and the alternatives rejected, are recorded in [`docs/a
 ## Roadmap
 
 - **Phase 1 (MVP):** all five areas above — junk and cache cleanup, duplicate/large-file finder and disk usage visualizer, uninstaller with leftover cleanup, startup manager and performance tuning, driver and Windows Update management — plus the full safety model (preview, quarantine, restore point, undo log), in English and Polish.
-- **Phase 2:** browser-data cleaning (history, cookies), a secure file shredder, and a winget manifest. Considered for v1 and deliberately left out ([ADR-0008](docs/adr/0008-deferred-privacy-cleaner-and-shredder.md)).
+- **Phase 2:** browser history and cookies ([ADR-0014](docs/adr/0014-browser-history-and-cookies-into-quarantine.md)), a shredder that is honest about SSDs ([ADR-0015](docs/adr/0015-file-shredder-honest-about-ssds.md)), one-click Tune up, cancellable scans, and a window that adapts to narrow widths. Still to come: a winget manifest.
 
 ## Contributing
 

@@ -18,8 +18,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="SettingsTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="SettingsSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" />
+            <TextBlock x:Uid="SettingsTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <InfoBar
@@ -159,7 +158,6 @@
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="8">
                         <TextBlock x:Uid="SettingsWelcomeHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
-                        <TextBlock x:Uid="SettingsWelcomeNote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                         <Button x:Uid="SettingsWelcomeButton" Command="{x:Bind ViewModel.ReplayWelcomeTourCommand}" HorizontalAlignment="Left" />
                     </StackPanel>
                 </Border>

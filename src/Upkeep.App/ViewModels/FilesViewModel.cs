@@ -52,12 +52,15 @@ public sealed partial class FilesViewModel : ObservableObject
         _folderPicker = folderPicker;
         _localization = localization;
         _logger = logger;
+        Scan = new ScanActivity(localization);
 
         foreach (var folder in DefaultFolders())
         {
             Folders.Add(folder);
         }
     }
+
+    public ScanActivity Scan { get; }
 
     /// <summary>Where the scans look. The user's own folders, never the whole drive by default.</summary>
     public ObservableCollection<string> Folders { get; } = [];
@@ -180,7 +183,15 @@ public sealed partial class FilesViewModel : ObservableObject
         StatusMessage = null;
         try
         {
-            var result = await _duplicateFinder.FindAsync(BuildScope(), progress: null, cancellationToken);
+            DuplicateScanResult? result = null;
+            if (!await Scan.RunAsync(
+                    _localization.GetString("FilesScanningDuplicatesLabel"),
+                    async token => result = await _duplicateFinder.FindAsync(BuildScope(), Scan, token),
+                    cancellationToken)
+                || result is null)
+            {
+                return;
+            }
 
             DetachDuplicateHandlers();
             DuplicateGroups.Clear();
@@ -234,7 +245,15 @@ public sealed partial class FilesViewModel : ObservableObject
                 MinimumAge = TimeSpan.FromDays(ForgottenAfterDays),
             };
 
-            var results = await _largeFileFinder.FindAsync(BuildScope(), criteria, progress: null, cancellationToken);
+            IReadOnlyList<LargeFileResult>? results = null;
+            if (!await Scan.RunAsync(
+                    _localization.GetString("FilesScanningLargeLabel"),
+                    async token => results = await _largeFileFinder.FindAsync(BuildScope(), criteria, Scan, token),
+                    cancellationToken)
+                || results is null)
+            {
+                return;
+            }
 
             DetachLargeFileHandlers();
             LargeFiles.Clear();
@@ -289,7 +308,16 @@ public sealed partial class FilesViewModel : ObservableObject
 
         try
         {
-            var result = await _diskUsageScanner.ScanAsync(Folders[0], progress: null, cancellationToken);
+            DiskUsageResult? result = null;
+            if (!await Scan.RunAsync(
+                    _localization.GetString("FilesScanningUsageLabel"),
+                    async token => result = await _diskUsageScanner.ScanAsync(Folders[0], Scan, token),
+                    cancellationToken)
+                || result is null)
+            {
+                return;
+            }
+
             stopwatch.Stop();
 
             ShowUsage(result, stopwatch.Elapsed);

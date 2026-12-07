@@ -14,6 +14,22 @@ public class JunkCatalogTests
     }
 
     [Fact]
+    public void TuneUp_OnlyRebuildableUserCaches_NeverTheRecycleBinOrCustomRules()
+    {
+        var ids = JunkCatalog.TuneUp.Select(category => category.Id).ToList();
+
+        Assert.NotEmpty(ids);
+        Assert.DoesNotContain(JunkCategoryId.RecycleBin, ids);
+        Assert.DoesNotContain(JunkCategoryId.CustomRules, ids);
+        Assert.All(JunkCatalog.TuneUp, category =>
+        {
+            Assert.Equal(JunkScope.User, category.Scope);
+            Assert.Equal(RemovalKind.Deleted, category.Removal);
+            Assert.False(category.RequiresElevation);
+        });
+    }
+
+    [Fact]
     public void Get_EveryCategory_IsRetrievableById()
     {
         foreach (var id in Enum.GetValues<JunkCategoryId>())

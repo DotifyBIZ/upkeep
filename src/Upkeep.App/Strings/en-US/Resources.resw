@@ -94,9 +94,6 @@
   </data>
 
   <!-- Home -->
-  <data name="HomeSubtitle.Text">
-    <value>Clean it, tune it, keep it — everything runs on this PC, nothing leaves it.</value>
-  </data>
   <data name="HomeScanButtonLabel.Text">
     <value>Scan this PC</value>
   </data>
@@ -129,14 +126,11 @@
   <data name="HomeUpdateAvailableFormat">
     <value>Upkeep {0} is available.</value>
   </data>
-  <data name="HomeChecksNote.Text">
-    <value>Read from what's already on this PC when you open Home. Nothing is scanned or changed.</value>
-  </data>
   <data name="HomeFirstRunTitle.Text">
     <value>Nothing to go on yet</value>
   </data>
   <data name="HomeFirstRunDetail.Text">
-    <value>Upkeep hasn't looked at this PC yet. Run a scan and these checks fill in. The scan only reads; you choose what changes.</value>
+    <value>Run a scan to fill in these checks.</value>
   </data>
   <data name="HomeScoreFormat">
     <value>{0} of {1} checks look good</value>
@@ -281,11 +275,8 @@
   <data name="CleanupTitle.Text">
     <value>Cleanup</value>
   </data>
-  <data name="CleanupSubtitle.Text">
-    <value>Temporary files and caches that Windows and your apps rebuild on their own.</value>
-  </data>
   <data name="CleanupNotScannedMessage.Text">
-    <value>Nothing has been scanned yet. Scanning only looks — you'll see every item and its size before anything is removed.</value>
+    <value>Scanning only looks. You choose what&apos;s removed.</value>
   </data>
   <data name="CleanupScanButtonLabel.Text">
     <value>Scan</value>
@@ -293,20 +284,14 @@
   <data name="CleanupRescanButton.Content">
     <value>Scan again</value>
   </data>
-  <data name="CleanupScanningMessage.Text">
-    <value>Looking — nothing is being removed yet.</value>
-  </data>
   <data name="CleanupUserSectionHeader.Text">
     <value>Your account</value>
-  </data>
-  <data name="CleanupUserSectionNote.Text">
-    <value>No administrator rights needed</value>
   </data>
   <data name="CleanupSystemSectionHeader.Text">
     <value>System-wide</value>
   </data>
   <data name="CleanupSystemSectionNote.Text">
-    <value>Windows asks once — the approval covers the rest of this session.</value>
+    <value>Asks for administrator approval once</value>
   </data>
   <data name="CleanupIncludeSystemButton.Content">
     <value>Measure these</value>
@@ -315,7 +300,7 @@
     <value>Clean selected</value>
   </data>
   <data name="CleanupFooterNote.Text">
-    <value>A System Restore point is created first. Items marked “Can't be undone” are gone for good.</value>
+    <value>A restore point is created first.</value>
   </data>
   <data name="CleanupSelectionSummaryFormat">
     <value>{0} of {1} categories · {2}</value>
@@ -330,16 +315,16 @@
     <value>Clean {0}?</value>
   </data>
   <data name="CleanupConfirmElevation">
-    <value>Windows will ask for administrator approval once. It covers the system-wide items for the rest of this session.</value>
+    <value>Windows will ask for administrator approval once.</value>
   </data>
   <data name="CleanupConfirmRestorePoint">
     <value>A System Restore point is created first, so system changes can be rolled back.</value>
   </data>
   <data name="CleanupConfirmIrreversible">
-    <value>These are caches that rebuild themselves, so they're deleted rather than kept. Emptying the Recycle Bin and Windows Update cleanup can't be undone.</value>
+    <value>Caches are deleted rather than quarantined. Emptying the Recycle Bin and Windows Update cleanup can&apos;t be undone.</value>
   </data>
   <data name="CleanupConfirmDeleted">
-    <value>These are caches that rebuild themselves, so they're deleted rather than moved to quarantine.</value>
+    <value>Caches are deleted rather than quarantined.</value>
   </data>
   <data name="CleanupConfirmPrimary">
     <value>Clean</value>
@@ -428,7 +413,7 @@
     <value>Windows Update cleanup</value>
   </data>
   <data name="JunkCategoryWindowsUpdateCleanupDescription">
-    <value>Superseded update components, removed by Windows itself — installed updates can no longer be uninstalled afterwards</value>
+    <value>Superseded update components — installed updates can&apos;t be uninstalled afterwards</value>
   </data>
   <data name="JunkCategoryDeliveryOptimizationName">
     <value>Delivery Optimization cache</value>
@@ -461,9 +446,6 @@
   <data name="FilesTitle.Text">
     <value>Files</value>
   </data>
-  <data name="FilesSubtitle.Text">
-    <value>Find duplicate, oversized and forgotten files. Nothing is removed until you confirm.</value>
-  </data>
   <data name="FilesTabDuplicates.Text">
     <value>Duplicates</value>
   </data>
@@ -489,13 +471,13 @@
     <value>Scan again</value>
   </data>
   <data name="FilesSkippedExplanation.Text">
-    <value>Windows and app folders are skipped, and so are cloud-only OneDrive files — reading one would download it.</value>
+    <value>Skips Windows, app folders and cloud-only OneDrive files.</value>
   </data>
   <data name="FilesScanningMessage.Text">
     <value>Scanning — nothing is being removed.</value>
   </data>
   <data name="FilesMatchExplanation.Text">
-    <value>Matched by content (SHA-256) — identical bytes only, never by name. The oldest copy in each group is kept.</value>
+    <value>Identical content only. The oldest copy is kept.</value>
   </data>
   <data name="FilesDuplicateSummaryFormat">
     <value>{0} groups · {1} in extra copies</value>
@@ -513,7 +495,7 @@
     <value>Move {0} files to quarantine?</value>
   </data>
   <data name="FilesConfirmQuarantineBody">
-    <value>They leave their folders now and are deleted for good after 7 days. Until then, History can put them back exactly where they were.</value>
+    <value>History can put them back for 7 days. After that they&apos;re deleted.</value>
   </data>
   <data name="FilesConfirmQuarantinePrimary">
     <value>Move to quarantine</value>
@@ -522,7 +504,7 @@
     <value>Delete {0} files permanently?</value>
   </data>
   <data name="FilesConfirmDeleteBody">
-    <value>These files are removed immediately and Upkeep cannot bring them back. Windows may still hold copies elsewhere, such as File History or a backup.</value>
+    <value>Removed immediately. Upkeep can&apos;t bring them back.</value>
   </data>
   <data name="FilesConfirmDeletePrimary">
     <value>Delete permanently</value>
@@ -540,7 +522,7 @@
     <value>Move to quarantine</value>
   </data>
   <data name="FilesQuarantineNote.Text">
-    <value>Quarantined files can be restored from History for 7 days.</value>
+    <value>Restorable from History for 7 days.</value>
   </data>
   <data name="FilesNoDuplicatesMessage.Text">
     <value>No duplicates found in the folders you picked.</value>
@@ -595,9 +577,6 @@
   <data name="AppsTitle.Text">
     <value>Apps</value>
   </data>
-  <data name="AppsSubtitle.Text">
-    <value>Uninstall with the app's own uninstaller, then clear only what that app left behind.</value>
-  </data>
   <data name="AppsSearchPlaceholder.PlaceholderText">
     <value>Search apps</value>
   </data>
@@ -647,7 +626,7 @@
     <value>{0} left some things behind</value>
   </data>
   <data name="AppsLeftoversBody">
-    <value>The uninstaller finished. These still look like they belong to this app — only items matching it are listed.</value>
+    <value>Left behind by this app.</value>
   </data>
   <data name="AppsLeftoversFoldersHeader">
     <value>Folders</value>
@@ -675,9 +654,6 @@
   <data name="StartupTitle.Text">
     <value>Startup &amp; performance</value>
   </data>
-  <data name="StartupSubtitle.Text">
-    <value>What starts with Windows, what runs in the background, and how Windows spends its effort.</value>
-  </data>
   <data name="StartupTabStartup.Text">
     <value>Startup</value>
   </data>
@@ -695,9 +671,6 @@
   </data>
   <data name="StartupColumnEnabled.Text">
     <value>Enabled</value>
-  </data>
-  <data name="StartupToggleNote.Text">
-    <value>Turning an item off works like Task Manager's Startup tab — nothing is deleted, and History can turn it back on.</value>
   </data>
   <data name="StartupSourceRunKeyCurrentUser">
     <value>Run key · your account</value>
@@ -774,10 +747,7 @@
     <value>Windows needs it to start, sign in, stay secure or update. Can't be changed here.</value>
   </data>
   <data name="ServicesDisableNote.Text">
-    <value>A switch off sets the service to Disabled. History remembers the previous start type. Changes need administrator approval.</value>
-  </data>
-  <data name="ServicesSpeedNote.Text">
-    <value>Most of these only start when something asks for them, so turning them off is tidiness more than speed.</value>
+    <value>Changes need administrator approval.</value>
   </data>
   <data name="ServicesStateFormat">
     <value>{0} · {1}</value>
@@ -828,14 +798,8 @@
   <data name="PerformanceAnimations.Text">
     <value>Animation effects</value>
   </data>
-  <data name="PerformanceAnimationsNote.Text">
-    <value>Window, menu and control animations.</value>
-  </data>
   <data name="PerformanceTransparency.Text">
     <value>Transparency effects</value>
-  </data>
-  <data name="PerformanceTransparencyNote.Text">
-    <value>See-through title bars, Start and taskbar.</value>
   </data>
   <data name="PerformanceAdvancedButton.Content">
     <value>Advanced performance options</value>
@@ -845,9 +809,6 @@
   </data>
   <data name="PerformancePowerPlanHeader.Text">
     <value>Power plan</value>
-  </data>
-  <data name="PerformancePowerPlanNote.Text">
-    <value>Plans come from Windows. On PCs that only offer Balanced, power mode above is the setting that matters.</value>
   </data>
   <data name="PerformancePowerSettingsButton.Content">
     <value>Power &amp; battery settings</value>
@@ -859,7 +820,7 @@
     <value>Index files for faster search</value>
   </data>
   <data name="PerformanceIndexingNote.Text">
-    <value>Turning it off stops background indexing. Search in Start and File Explorer gets slower.</value>
+    <value>Off makes search in Start and File Explorer slower.</value>
   </data>
   <data name="PerformanceIndexingOptionsButton.Content">
     <value>Indexing options</value>
@@ -903,9 +864,6 @@
   <!-- History -->
   <data name="HistoryTitle.Text">
     <value>History</value>
-  </data>
-  <data name="HistorySubtitle.Text">
-    <value>Every change Upkeep made on this PC, and what can still be put back.</value>
   </data>
   <data name="HistoryEmptyMessage.Text">
     <value>Upkeep hasn't changed anything on this PC yet.</value>
@@ -960,9 +918,6 @@
   <data name="SettingsTitle.Text">
     <value>Settings</value>
   </data>
-  <data name="SettingsSubtitle.Text">
-    <value>Everything Upkeep stores stays on this PC. There is no account and no server.</value>
-  </data>
   <data name="SettingsLanguageHeader.Text">
     <value>Language</value>
   </data>
@@ -985,7 +940,7 @@
     <value>Check for new versions</value>
   </data>
   <data name="SettingsUpdatesNote.Text">
-    <value>One request to GitHub's public releases page, about once a week. Nothing about this PC is sent.</value>
+    <value>Checks GitHub about once a week. Nothing about this PC is sent.</value>
   </data>
   <data name="SettingsCheckNowButton.Content">
     <value>Check now</value>
@@ -1003,7 +958,7 @@
     <value>Quarantine</value>
   </data>
   <data name="SettingsQuarantineNote.Text">
-    <value>Files Upkeep moved aside instead of deleting. Once the retention period passes, they're listed here for you to delete for good.</value>
+    <value>Files moved aside instead of deleted.</value>
   </data>
   <data name="SettingsQuarantineExpiredFormat">
     <value>{0} sessions older than {1} days hold {2}</value>
@@ -1036,7 +991,7 @@
     <value>Logs</value>
   </data>
   <data name="SettingsLogsNote.Text">
-    <value>Written locally so a technician can see what happened. Nothing is uploaded.</value>
+    <value>Stored on this PC only.</value>
   </data>
   <data name="SettingsOpenLogsButton.Content">
     <value>Open logs folder</value>
@@ -1077,9 +1032,6 @@
   <data name="SettingsWelcomeHeader.Text">
     <value>Welcome tour</value>
   </data>
-  <data name="SettingsWelcomeNote.Text">
-    <value>The three screens shown the first time Upkeep runs.</value>
-  </data>
   <data name="SettingsWelcomeButton.Content">
     <value>Show the tour</value>
   </data>
@@ -1099,7 +1051,7 @@
     <value>Custom rules</value>
   </data>
   <data name="CleanupCustomRulesNote.Text">
-    <value>Add a folder, or a folder and a pattern like *.cache. Matches are listed in the preview above and moved to quarantine, never deleted outright — a folder inside your user folder, or anywhere on another drive.</value>
+    <value>A folder, or a folder and a pattern like *.cache. Matches go to quarantine.</value>
   </data>
   <data name="CleanupCustomRuleInput.PlaceholderText">
     <value>D:\Renders\*.cache</value>
@@ -1160,9 +1112,6 @@
   <data name="DriversTitle.Text">
     <value>Drivers &amp; updates</value>
   </data>
-  <data name="DriversSubtitle.Text">
-    <value>What this PC is running, what Windows has newer, and how updates are scheduled.</value>
-  </data>
   <data name="DriversTabDrivers.Text">
     <value>Drivers</value>
   </data>
@@ -1196,14 +1145,8 @@
   <data name="DriversInstallButton.Content">
     <value>Install in Windows Update</value>
   </data>
-  <data name="DriversInstallNote.Text">
-    <value>Windows installs driver updates itself, and knows how to finish the job after a restart. Upkeep finds them and hands over.</value>
-  </data>
   <data name="DriversRollbackButton.Content">
     <value>Roll back in Device Manager</value>
-  </data>
-  <data name="DriversRollbackNote.Text">
-    <value>Windows keeps the previous driver package and owns the rollback. Upkeep opens Device Manager rather than doing it a second way.</value>
   </data>
   <data name="DriversSearchFailed">
     <value>Windows Update couldn't be searched, so only the installed versions are shown.</value>
@@ -1221,7 +1164,7 @@
     <value>Pause</value>
   </data>
   <data name="UpdatesPauseNote.Text">
-    <value>Windows resumes on its own when the pause ends, and needs to catch up before it can pause again.</value>
+    <value>Windows resumes on its own when the pause ends.</value>
   </data>
   <data name="UpdatesPausedUntilFormat">
     <value>Paused until {0}</value>
@@ -1239,7 +1182,7 @@
     <value>Hold quality updates for</value>
   </data>
   <data name="UpdatesDeferNote.Text">
-    <value>Applies to this PC's update policy. Security updates still arrive on Microsoft's schedule.</value>
+    <value>Security updates still arrive on schedule.</value>
   </data>
   <data name="UpdatesDeferApplyButton.Content">
     <value>Apply</value>
@@ -1254,7 +1197,7 @@
     <value>Speed check</value>
   </data>
   <data name="SpeedCheckIntro.Text">
-    <value>Windows times every start of this PC. Speed check reads those timings. They're in a log only administrators can open, so Windows asks for your approval once.</value>
+    <value>Reads the start-up times Windows records. Needs administrator approval once.</value>
   </data>
   <data name="SpeedCheckMeasureButton.Text">
     <value>Check startup speed</value>
@@ -1264,9 +1207,6 @@
   </data>
   <data name="SpeedCheckLastBootLabel.Text">
     <value>Last startup</value>
-  </data>
-  <data name="SpeedCheckLastBootWhat.Text">
-    <value>From Windows starting to load until the desktop has settled.</value>
   </data>
   <data name="SpeedCheckChartCaption.Text">
     <value>Recent starts, in seconds</value>
@@ -1280,17 +1220,11 @@
   <data name="SpeedCheckReviewButton.Content">
     <value>Review</value>
   </data>
-  <data name="SpeedCheckFootnote.Text">
-    <value>Every number here is one Windows recorded. Upkeep doesn't estimate savings; it measures again after your next restart.</value>
-  </data>
   <data name="StartupMeasurePrompt.Text">
-    <value>See how long each app delays startup, as Windows measured it. Reading Windows' log needs administrator approval.</value>
+    <value>See how long each app delays startup. Needs administrator approval.</value>
   </data>
   <data name="StartupMeasureButton.Text">
     <value>Show measured times</value>
-  </data>
-  <data name="StartupSuggestionBody.Text">
-    <value>Turning them off is the same switch as in Task Manager. They still open when you start them yourself, and History can turn them back on.</value>
   </data>
   <data name="StartupPreviewPlanButton.Text">
     <value>Preview turning them off</value>
@@ -1304,11 +1238,8 @@
   <data name="PerformancePowerModeHeader.Text">
     <value>Power mode</value>
   </data>
-  <data name="PerformancePowerModeNote.Text">
-    <value>Windows' own power mode, the same one as in Settings › System › Power. Best power efficiency holds the processor back on purpose; while plugged in, Balanced or Best performance is usually what you want.</value>
-  </data>
   <data name="PerformancePowerModeInert.Message">
-    <value>Windows applies power mode only with the Balanced power plan. Choose Balanced under Power plan below for these to take effect.</value>
+    <value>Power mode only works with the Balanced power plan.</value>
   </data>
   <data name="PerformancePowerModePluggedIn.Text">
     <value>Plugged in</value>
@@ -1327,9 +1258,6 @@
   </data>
   <data name="PerformanceBackgroundHeader.Text">
     <value>Background apps</value>
-  </data>
-  <data name="PerformanceBackgroundNote.Text">
-    <value>Store apps Windows lets run while you're not using them. Turning one off is the same as choosing "Never" in Settings. It mostly saves battery and memory, so the effect on speed is small.</value>
   </data>
   <data name="CommonSecondsFormat">
     <value>{0} s</value>
@@ -1404,7 +1332,7 @@
     <value>Not timed</value>
   </data>
   <data name="StartupNotTimedTooltip">
-    <value>Windows only times an app when it makes a start slower than usual, so this one has no measurement. Upkeep won't guess one.</value>
+    <value>Windows hasn&apos;t timed this app.</value>
   </data>
   <data name="StartupLastStartedNever">
     <value>Not recorded</value>
@@ -1425,7 +1353,7 @@
     <value>{0} at sign-in · last started by you: {1}</value>
   </data>
   <data name="StartupPlanIntro">
-    <value>These will stop starting with Windows. Untick anything you use from its tray icon: Windows doesn't record that as you starting it.</value>
+    <value>These will stop starting with Windows. Untick anything you use from its tray icon.</value>
   </data>
   <data name="StartupPlanMeasureNote">
     <value>Each change is saved in History first. Speed check measures the real difference after your next restart.</value>
@@ -1457,9 +1385,6 @@
   <data name="MilestonesTitle.Text">
     <value>Milestones</value>
   </data>
-  <data name="MilestonesSubtitle.Text">
-    <value>How regularly this PC is looked after, and what that has added up to.</value>
-  </data>
   <data name="MilestonesRhythmHeader.Text">
     <value>Monthly rhythm</value>
   </data>
@@ -1474,9 +1399,6 @@
   </data>
   <data name="MilestonesListHeader.Text">
     <value>Milestones</value>
-  </data>
-  <data name="MilestonesFootnote.Text">
-    <value>Kept on this PC only, and worked out from History and Windows' own measurements. Reverting a session takes its credit with it.</value>
   </data>
   <data name="MilestonesStreakFormat">
     <value>Months in a row: {0}</value>
@@ -1587,7 +1509,7 @@
     <value>Monthly reminder</value>
   </data>
   <data name="SettingsReminderNote.Text">
-    <value>On the 20th of each month, Windows shows one notification if you haven't run Upkeep that month. It's a task named “Upkeep monthly reminder” in Task Scheduler, and it never cleans or changes anything.</value>
+    <value>On the 20th, if Upkeep hasn&apos;t run that month.</value>
   </data>
   <data name="SettingsReminderRefused">
     <value>Task Scheduler didn't make the change. The log has the details.</value>
@@ -1604,14 +1526,8 @@
   <data name="PrivacyTitle.Text">
     <value>Privacy</value>
   </data>
-  <data name="PrivacySubtitle.Text">
-    <value>What Windows shares about you. Every change can be undone from History.</value>
-  </data>
   <data name="PrivacySharesHeader.Text">
     <value>What Windows shares</value>
-  </data>
-  <data name="PrivacySharesNote.Text">
-    <value>The same switches as Settings › Privacy &amp; security › General, for your account only.</value>
   </data>
   <data name="PrivacyManagedByPolicy.Text">
     <value>Set by your organization</value>
@@ -1655,9 +1571,6 @@
   <data name="PrivacyRecentHeader.Text">
     <value>Recent lists</value>
   </data>
-  <data name="PrivacyRecentNote.Text">
-    <value>What Windows remembers you opened or typed. Browser caches are in Cleanup; history, cookies and passwords are never touched.</value>
-  </data>
   <data name="PrivacyRecentRecentFiles">
     <value>Recent files</value>
   </data>
@@ -1684,9 +1597,6 @@
   </data>
   <data name="PrivacyRecentCountFormat">
     <value>{0} items</value>
-  </data>
-  <data name="PrivacyRecentUndoNote.Text">
-    <value>Files go to quarantine and lists are saved first, so History can put everything back.</value>
   </data>
   <data name="PrivacyRecentClearButton.Content">
     <value>Review and clear…</value>
@@ -1717,5 +1627,152 @@
   </data>
   <data name="AppsSourcePreinstalled">
     <value>Came with Windows</value>
+  </data>
+  <data name="ScanCancelButton.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ScanCancelledMessage.Text" xml:space="preserve">
+    <value>Cancelled · earlier results kept</value>
+  </data>
+  <data name="ScanFilesCheckedFormat" xml:space="preserve">
+    <value>{0:N0} files checked</value>
+  </data>
+  <data name="CleanupScanningLabel" xml:space="preserve">
+    <value>Scanning</value>
+  </data>
+  <data name="CleanupMeasuringSystemLabel" xml:space="preserve">
+    <value>Measuring system-wide items</value>
+  </data>
+  <data name="FilesScanningDuplicatesLabel" xml:space="preserve">
+    <value>Looking for duplicates</value>
+  </data>
+  <data name="FilesScanningLargeLabel" xml:space="preserve">
+    <value>Looking for large and old files</value>
+  </data>
+  <data name="FilesScanningUsageLabel" xml:space="preserve">
+    <value>Measuring disk usage</value>
+  </data>
+  <data name="TuneUpHeader.Text" xml:space="preserve">
+    <value>Tune up</value>
+  </data>
+  <data name="TuneUpWhat.Text" xml:space="preserve">
+    <value>Caches, expired quarantine, recent files</value>
+  </data>
+  <data name="TuneUpButton.Content" xml:space="preserve">
+    <value>Tune up</value>
+  </data>
+  <data name="TuneUpDialog.Title" xml:space="preserve">
+    <value>Tune up</value>
+  </data>
+  <data name="TuneUpDialog.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="TuneUpCantUndo.Text" xml:space="preserve">
+    <value>Can&apos;t undo</value>
+  </data>
+  <data name="TuneUpRunFormat" xml:space="preserve">
+    <value>Clean {0}</value>
+  </data>
+  <data name="TuneUpScanningLabel" xml:space="preserve">
+    <value>Measuring</value>
+  </data>
+  <data name="TuneUpCaches" xml:space="preserve">
+    <value>Temporary files and caches</value>
+  </data>
+  <data name="TuneUpItemsFormat" xml:space="preserve">
+    <value>{0:N0} items</value>
+  </data>
+  <data name="TuneUpDoneFormat" xml:space="preserve">
+    <value>Done · {0} freed</value>
+  </data>
+  <data name="TuneUpNothingToDo" xml:space="preserve">
+    <value>Nothing to tune up right now</value>
+  </data>
+  <data name="BrowserDataHeader.Text" xml:space="preserve">
+    <value>Browser data</value>
+  </data>
+  <data name="BrowserDataHistoryColumn.Text" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="BrowserDataCookiesColumn.Text" xml:space="preserve">
+    <value>Cookies · signs you out</value>
+  </data>
+  <data name="BrowserDataCloseFirst.Text" xml:space="preserve">
+    <value>Close the browser first</value>
+  </data>
+  <data name="BrowserDataNone.Text" xml:space="preserve">
+    <value>No browser history or cookies found</value>
+  </data>
+  <data name="BrowserDataClearButton.Content" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="BrowserDataHistoryWord" xml:space="preserve">
+    <value>history</value>
+  </data>
+  <data name="BrowserDataCookiesWord" xml:space="preserve">
+    <value>cookies</value>
+  </data>
+  <data name="BrowserDataConfirmTitle" xml:space="preserve">
+    <value>Clear browser data?</value>
+  </data>
+  <data name="BrowserDataConfirmSignsOut" xml:space="preserve">
+    <value>Clearing cookies signs you out of websites.</value>
+  </data>
+  <data name="BrowserDataConfirmPrimary" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="FilesTabShredder.Text" xml:space="preserve">
+    <value>Shredder</value>
+  </data>
+  <data name="ShredderWhat.Text" xml:space="preserve">
+    <value>Overwrite files and delete them for good</value>
+  </data>
+  <data name="ShredderChooseButton.Content" xml:space="preserve">
+    <value>Choose files</value>
+  </data>
+  <data name="ShredderConfirmTitleFormat" xml:space="preserve">
+    <value>Shred {0} files?</value>
+  </data>
+  <data name="ShredderConfirmPrimary" xml:space="preserve">
+    <value>Shred</value>
+  </data>
+  <data name="ShredderCantUndo" xml:space="preserve">
+    <value>Can&apos;t undo</value>
+  </data>
+  <data name="ShredderCloudNote" xml:space="preserve">
+    <value>Some files are in a synced folder: the cloud copy stays.</value>
+  </data>
+  <data name="ShredderRefusedNotAFile" xml:space="preserve">
+    <value>Not a file</value>
+  </data>
+  <data name="ShredderRefusedLink" xml:space="preserve">
+    <value>A link · skipped</value>
+  </data>
+  <data name="ShredderRefusedCloudOnly" xml:space="preserve">
+    <value>Only in the cloud · skipped</value>
+  </data>
+  <data name="ShredderRefusedProtectedLocation" xml:space="preserve">
+    <value>Protected folder · skipped</value>
+  </data>
+  <data name="ShredderDoneFormat" xml:space="preserve">
+    <value>Shredded {0} files</value>
+  </data>
+  <data name="TuneUpExpiredSessionFormat" xml:space="preserve">
+    <value>Expired quarantine: {0}</value>
+  </data>
+  <data name="ShredderUnchangedFormat" xml:space="preserve">
+    <value>{0} couldn&apos;t be opened and are unchanged</value>
+  </data>
+  <data name="ShredderOverwrittenOnlyFormat" xml:space="preserve">
+    <value>{0} overwritten but not deleted, see History</value>
+  </data>
+  <data name="BrowserDataClearedFormat" xml:space="preserve">
+    <value>Cleared {0} files · undo from History before you open the browser again</value>
+  </data>
+  <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
+    <value>Cleared {0} files · {1} left alone</value>
+  </data>
+  <data name="ShredderSsdNote" xml:space="preserve">
+    <value>Copies can survive shredding on an SSD or flash drive, in restore points and in compressed files. Drive encryption (BitLocker) protects what&apos;s left on the drive.</value>
   </data>
 </root>

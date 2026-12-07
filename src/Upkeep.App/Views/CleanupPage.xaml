@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
+    xmlns:views="using:Upkeep.App.Views"
     mc:Ignorable="d"
     NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
@@ -75,8 +76,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Spacing="4">
-                    <TextBlock x:Uid="CleanupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-                    <TextBlock x:Uid="CleanupSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="620" HorizontalAlignment="Left" />
+                    <TextBlock x:Uid="CleanupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
                 </StackPanel>
 
                 <Button
@@ -108,18 +108,14 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Orientation="Horizontal" Spacing="12" Visibility="{x:Bind ViewModel.IsScanning, Mode=OneWay}">
-                        <ProgressRing IsActive="{x:Bind ViewModel.IsScanning, Mode=OneWay}" Width="20" Height="20" />
-                        <TextBlock x:Uid="CleanupScanningMessage" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
-                    </StackPanel>
+                    <views:ScanProgressRow Activity="{x:Bind ViewModel.Scan}" />
 
                     <!-- Your account -->
                     <Border Style="{StaticResource DotifyCardStyle}" Padding="0" Visibility="{x:Bind ViewModel.HasScanned, Mode=OneWay}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="12" Padding="20,16" VerticalAlignment="Center">
                                 <FontIcon Glyph="&#xE77B;" FontSize="16" Foreground="{ThemeResource DotifyColorOnSurfaceBrush}" />
-                                <TextBlock x:Uid="CleanupUserSectionHeader" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" />
-                                <TextBlock x:Uid="CleanupUserSectionNote" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock x:Uid="CleanupUserSectionHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" VerticalAlignment="Center" />
                             </StackPanel>
                             <ListView Style="{StaticResource UpkeepRowListStyle}" ItemsSource="{x:Bind ViewModel.UserCategories}" ItemTemplate="{StaticResource CategoryRowTemplate}" />
                         </StackPanel>
@@ -136,7 +132,7 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon Grid.Column="0" Glyph="&#xE72E;" FontSize="16" Foreground="{ThemeResource DotifyColorSecondaryBrush}" />
-                                <TextBlock Grid.Column="1" x:Uid="CleanupSystemSectionHeader" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" x:Uid="CleanupSystemSectionHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="2" x:Uid="CleanupSystemSectionNote" Style="{StaticResource DotifyHintTextStyle}" VerticalAlignment="Center" />
                                 <Button
                                     Grid.Column="3"
@@ -279,8 +275,7 @@
         <ScrollViewer Padding="32,24" Visibility="{x:Bind ViewModel.ShowResults, Mode=OneWay}">
             <StackPanel Spacing="24">
                 <StackPanel Spacing="4">
-                    <TextBlock x:Uid="CleanupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-                    <TextBlock x:Uid="CleanupSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="620" HorizontalAlignment="Left" />
+                    <TextBlock x:Uid="CleanupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
                 </StackPanel>
 
                 <Border Style="{StaticResource DotifyCardStyle}" Padding="32" HorizontalAlignment="Left" MinWidth="560">

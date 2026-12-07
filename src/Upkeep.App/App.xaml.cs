@@ -123,6 +123,14 @@ public partial class App : Application
         services.AddSingleton<IDiskUsageScanner, DiskUsageScanner>();
         services.AddSingleton<IFileActionExecutor, FileActionExecutor>();
         services.AddSingleton<IFolderPickerService, FolderPickerService>();
+        services.AddSingleton<IFilePickerService, FilePickerService>();
+        services.AddSingleton<IDriveKind, DriveKind>();
+        services.AddSingleton<IFileShredder>(provider => new FileShredder(
+            provider.GetRequiredService<ISessionJournal>(),
+            provider.GetRequiredService<IWellKnownPaths>(),
+            provider.GetRequiredService<IDriveKind>(),
+            [Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86)],
+            [Environment.GetEnvironmentVariable("OneDrive") ?? string.Empty, Environment.GetEnvironmentVariable("OneDriveConsumer") ?? string.Empty, Environment.GetEnvironmentVariable("OneDriveCommercial") ?? string.Empty]));
 
         // Apps: list, uninstall through the app's own uninstaller, then clear its leftovers.
         services.AddSingleton<IRegistryProbe, RegistryProbe>();
@@ -152,6 +160,7 @@ public partial class App : Application
         services.AddSingleton<IStorageSenseSettings, StorageSenseSettings>();
         services.AddSingleton<IPrivacySettings, PrivacySettings>();
         services.AddSingleton<IRecentListCleaner, RecentListCleaner>();
+        services.AddSingleton<IBrowserDataCleaner, BrowserDataCleaner>();
         services.AddSingleton<IReminderSchedule, ReminderSchedule>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
         services.AddSingleton<DriverUpdateStatus>();
@@ -161,11 +170,14 @@ public partial class App : Application
 
         // View models are transient: a fresh instance per navigation.
         services.AddTransient<HomeViewModel>();
+        services.AddTransient<TuneUpViewModel>();
         services.AddTransient<CleanupViewModel>();
         services.AddTransient<StorageSenseViewModel>();
         services.AddTransient<PrivacyViewModel>();
+        services.AddTransient<BrowserDataViewModel>();
         services.AddTransient<ReminderViewModel>();
         services.AddTransient<FilesViewModel>();
+        services.AddTransient<ShredderViewModel>();
         services.AddTransient<AppsViewModel>();
         services.AddTransient<SpeedCheckViewModel>();
         services.AddTransient<StartupViewModel>();

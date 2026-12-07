@@ -34,7 +34,9 @@
             SelectionChanged="Nav_SelectionChanged"
             ItemInvoked="Nav_ItemInvoked"
             BackRequested="Nav_BackRequested"
-            PaneDisplayMode="Left">
+            PaneDisplayMode="Auto"
+            CompactModeThresholdWidth="640"
+            ExpandedModeThresholdWidth="1100">
 
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="NavHome" Tag="Home" IsSelected="True">

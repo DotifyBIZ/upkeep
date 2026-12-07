@@ -278,16 +278,10 @@ public sealed partial class SettingsViewModel : ObservableObject
             sessions = [];
         }
 
-        var byId = sessions.ToDictionary(session => session.Id, StringComparer.OrdinalIgnoreCase);
-
         ExpiredQuarantine.Clear();
         foreach (var session in expired)
         {
-            string label = byId.TryGetValue(session.SessionId, out var manifest)
-                ? HistoryViewModel.BuildDisplay(manifest, _localization).ToString()
-                : _localization.GetString(
-                    "SettingsQuarantineSessionFormat",
-                    session.QuarantinedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture));
+            string label = LabelForExpired(session, sessions, _localization);
 
             ExpiredQuarantine.Add(new ExpiredQuarantineDisplay(session.SessionId, label, ByteSize.Format(session.SizeBytes), session.SizeBytes));
         }
@@ -300,6 +294,17 @@ public sealed partial class SettingsViewModel : ObservableObject
                 retention.Days,
                 ByteSize.Format(ExpiredQuarantine.Sum(session => session.SizeBytes)))
             : null;
+    }
+
+    /// <summary>An expired quarantine session named by the session that moved it, or by its date.</summary>
+    internal static string LabelForExpired(QuarantinedSession session, IEnumerable<SessionManifest> sessions, ILocalizationService localization)
+    {
+        var manifest = sessions.FirstOrDefault(candidate => string.Equals(candidate.Id, session.SessionId, StringComparison.OrdinalIgnoreCase));
+        return manifest is not null
+            ? HistoryViewModel.BuildDisplay(manifest, localization).ToString()
+            : localization.GetString(
+                "SettingsQuarantineSessionFormat",
+                session.QuarantinedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture));
     }
 
     /// <summary>

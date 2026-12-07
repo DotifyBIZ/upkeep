@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
+    xmlns:views="using:Upkeep.App.Views"
     xmlns:converters="using:Upkeep.App.Converters"
     mc:Ignorable="d"
     NavigationCacheMode="Required"
@@ -28,19 +29,19 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="FilesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="FilesSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="620" HorizontalAlignment="Left" />
+            <TextBlock x:Uid="FilesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" Margin="-12,16,0,0" SelectionChanged="Tabs_SelectionChanged">
             <SelectorBarItem x:Uid="FilesTabDuplicates" Tag="Duplicates" IsSelected="True" />
             <SelectorBarItem x:Uid="FilesTabLarge" Tag="Large" />
             <SelectorBarItem x:Uid="FilesTabUsage" Tag="Usage" />
+            <SelectorBarItem x:Uid="FilesTabShredder" Tag="Shredder" />
         </SelectorBar>
 
 
         <!--  Shared by all three tabs, so it stays put while the results scroll.  -->
-        <StackPanel Grid.Row="2" Spacing="16" Margin="0,16,0,0">
+        <StackPanel x:Name="SharedScanArea" Grid.Row="2" Spacing="16" Margin="0,16,0,0">
                 <InfoBar
                     IsOpen="{x:Bind ViewModel.HasStatusMessage, Mode=OneWay}"
                     Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
@@ -51,8 +52,16 @@
                      about the same folders. -->
                 <Border Style="{StaticResource DotifyCardStyle}" Padding="20">
                     <StackPanel Spacing="14">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock x:Uid="FilesLookInLabel" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" Width="72" />
+                        <!--  A grid, not a horizontal panel: the chips scroll sideways in a narrow window instead of
+                                 pushing the Add button off it.  -->
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="72" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            <TextBlock x:Uid="FilesLookInLabel" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" VerticalAlignment="Center" />
+                            <ScrollViewer Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
                             <ItemsControl ItemsSource="{x:Bind ViewModel.Folders}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -79,16 +88,22 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <Button x:Uid="FilesAddFolderButton" Command="{x:Bind ViewModel.AddFolderCommand}" />
-                        </StackPanel>
+                            </ScrollViewer>
+                            <Button Grid.Column="2" x:Uid="FilesAddFolderButton" Command="{x:Bind ViewModel.AddFolderCommand}" VerticalAlignment="Center" />
+                        </Grid>
 
-                        <StackPanel Orientation="Horizontal" Spacing="16">
-                            <TextBlock x:Uid="FilesSkippedExplanation" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="560" VerticalAlignment="Center" />
-                            <Button x:Name="ScanButton" x:Uid="FilesScanButton" Click="Scan_Click" VerticalAlignment="Center" />
-                            <ProgressRing IsActive="{x:Bind ViewModel.IsScanning, Mode=OneWay}" Width="20" Height="20" VerticalAlignment="Center" />
-                        </StackPanel>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Uid="FilesSkippedExplanation" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="560" HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" x:Name="ScanButton" x:Uid="FilesScanButton" Click="Scan_Click" VerticalAlignment="Center" />
+                        </Grid>
                     </StackPanel>
                 </Border>
+
+                <views:ScanProgressRow Activity="{x:Bind ViewModel.Scan}" />
 
                 <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource DotifySectionLabelTextStyle}" />
 
@@ -102,6 +117,21 @@
               virtualizes when a ScrollViewer gives it a real viewport, which a page-wide scroll
               around stacked panels does not.  -->
         <Grid Grid.Row="3" Margin="0,16,0,0">
+
+            <!--  Shredder (ADR-0015): pick files, see the preview, then shred. Nothing is kept.  -->
+            <StackPanel x:Name="ShredderPanel" Spacing="16" Visibility="Collapsed" MaxWidth="820" HorizontalAlignment="Left">
+                <Border Style="{StaticResource DotifyCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Uid="ShredderWhat" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" x:Uid="ShredderChooseButton" Style="{StaticResource DotifyPrimaryButtonStyle}" Click="ChooseShred_Click" />
+                    </Grid>
+                </Border>
+                <TextBlock Text="{x:Bind Shredder.ResultMessage, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
 
             <!--  Duplicates  -->
             <Grid x:Name="DuplicatesPanel" RowSpacing="16">
@@ -257,7 +287,7 @@
 
                         <Border Style="{StaticResource DotifyCardStyle}" Padding="20" Width="300" VerticalAlignment="Top">
                             <StackPanel Spacing="12">
-                                <TextBlock x:Uid="FilesUsageLargestHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                                <TextBlock x:Uid="FilesUsageLargestHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                                 <ItemsControl ItemsSource="{x:Bind ViewModel.UsageRows}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>

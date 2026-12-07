@@ -51,8 +51,11 @@ public sealed partial class CleanupViewModel : ObservableObject
         _messenger = messenger;
         _settings = settings;
         _paths = paths;
+        Scan = new ScanActivity(localization);
         Categories.CollectionChanged += (_, _) => RefreshSelectionSummary();
     }
+
+    public ScanActivity Scan { get; }
 
     public ObservableCollection<CleanupCategoryDisplay> Categories { get; } = [];
 
@@ -157,27 +160,36 @@ public sealed partial class CleanupViewModel : ObservableObject
 
         try
         {
-            DetachSelectionHandlers();
-            Categories.Clear();
-            UserCategories.Clear();
-            SystemCategories.Clear();
-
-            foreach (var scan in await _scanner.ScanUserCategoriesAsync(cancellationToken))
+            await Scan.RunAsync(_localization.GetString("CleanupScanningLabel"), async token =>
             {
-                Add(scan);
-            }
+                var scans = new List<JunkCategoryScan>(await _scanner.ScanUserCategoriesAsync(token));
+                if (await ScanCustomRulesAsync(token) is { } custom)
+                {
+                    scans.Add(custom);
+                }
 
-            await ScanCustomRulesAsync(cancellationToken);
+                // Swapped in only once everything is measured, so a cancelled scan leaves the
+                // previous preview as it was.
+                DetachSelectionHandlers();
+                Categories.Clear();
+                UserCategories.Clear();
+                SystemCategories.Clear();
 
-            // Machine-wide categories appear straight away, so the user can see what exists before
-            // deciding whether to grant anything — they just have no size until they ask.
-            foreach (var category in JunkCatalog.ForScope(JunkScope.System))
-            {
-                Add(JunkCategoryScan.Empty(category.Id, JunkScanNote.NeedsElevation));
-            }
+                foreach (var scan in scans)
+                {
+                    Add(scan);
+                }
 
-            HasScanned = true;
-            SystemItemsIncluded = false;
+                // Machine-wide categories appear straight away, so the user can see what exists before
+                // deciding whether to grant anything — they just have no size until they ask.
+                foreach (var category in JunkCatalog.ForScope(JunkScope.System))
+                {
+                    Add(JunkCategoryScan.Empty(category.Id, JunkScanNote.NeedsElevation));
+                }
+
+                HasScanned = true;
+                SystemItemsIncluded = false;
+            }, cancellationToken);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -198,27 +210,38 @@ public sealed partial class CleanupViewModel : ObservableObject
     [RelayCommand]
     public async Task IncludeSystemItemsAsync(CancellationToken cancellationToken)
     {
-        var availability = await _elevation.EnsureAvailableAsync(cancellationToken);
-        if (!availability.IsAvailable)
+        // One run at a time: the user scan and this one share the progress row and the rows.
+        if (IsScanning)
         {
-            StatusMessage = _localization.GetString("CommonElevationDeclined");
             return;
         }
 
         IsScanning = true;
         try
         {
-            foreach (var category in JunkCatalog.ForScope(JunkScope.System))
+            var availability = await _elevation.EnsureAvailableAsync(cancellationToken);
+            if (!availability.IsAvailable)
             {
-                var response = await _elevation.SendAsync(new ScanJunkCategoryRequest(category.Id), cancellationToken);
-                if (response is JunkScanResponse scanned)
-                {
-                    Replace(scanned.Scan);
-                }
+                StatusMessage = _localization.GetString("CommonElevationDeclined");
+                return;
             }
 
-            SystemItemsIncluded = true;
-            StatusMessage = null;
+            // Not cancellable: abandoning a request mid-answer would leave the helper's reply
+            // waiting on the pipe for the next one to read.
+            await Scan.RunAsync(_localization.GetString("CleanupMeasuringSystemLabel"), async token =>
+            {
+                foreach (var category in JunkCatalog.ForScope(JunkScope.System))
+                {
+                    var response = await _elevation.SendAsync(new ScanJunkCategoryRequest(category.Id), token);
+                    if (response is JunkScanResponse scanned)
+                    {
+                        Replace(scanned.Scan);
+                    }
+                }
+
+                SystemItemsIncluded = true;
+                StatusMessage = null;
+            }, cancellationToken, canCancel: false);
         }
         finally
         {
@@ -305,7 +328,7 @@ public sealed partial class CleanupViewModel : ObservableObject
     /// <summary>Reads the saved rules and measures what they match, as its own category in the
     /// preview. Categories with nothing in them are dropped from the plan anyway, so a user with
     /// no rules never sees the row at all.</summary>
-    private async Task ScanCustomRulesAsync(CancellationToken cancellationToken)
+    private async Task<JunkCategoryScan?> ScanCustomRulesAsync(CancellationToken cancellationToken)
     {
         var settings = await _settings.LoadAsync(cancellationToken);
         var rules = CustomCleanupRule.ParseAll(settings.CustomCleanupRules, _paths);
@@ -316,12 +339,7 @@ public sealed partial class CleanupViewModel : ObservableObject
             CustomRules.Add(rule.Display);
         }
 
-        if (rules.Count == 0)
-        {
-            return;
-        }
-
-        Add(await _scanner.ScanCustomRulesAsync(rules, cancellationToken));
+        return rules.Count == 0 ? null : await _scanner.ScanCustomRulesAsync(rules, cancellationToken);
     }
 
     private async Task SaveRulesAsync(CancellationToken cancellationToken)

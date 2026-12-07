@@ -13,10 +13,76 @@ public sealed partial class PrivacyPage : Page
     public PrivacyPage()
     {
         ViewModel = App.Services.GetRequiredService<PrivacyViewModel>();
+        BrowserData = App.Services.GetRequiredService<BrowserDataViewModel>();
         InitializeComponent();
+        Loaded += PrivacyPage_Loaded;
     }
 
     public PrivacyViewModel ViewModel { get; }
+
+    public BrowserDataViewModel BrowserData { get; }
+
+    private async void PrivacyPage_Loaded(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await BrowserData.LoadAsync(CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Reading browser data failed.", ex);
+        }
+    }
+
+    /// <summary>The preview: names each profile and kind, says cookies sign you out, then clears.</summary>
+    private async void ClearBrowserData_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var chosen = BrowserData.Chosen;
+            if (chosen.Count == 0)
+            {
+                return;
+            }
+
+            var localization = App.Services.GetRequiredService<ILocalizationService>();
+            var lines = new StackPanel { Spacing = 8 };
+            foreach (string line in BrowserData.DescribeChosen())
+            {
+                lines.Children.Add(new TextBlock { Text = line, TextWrapping = TextWrapping.Wrap });
+            }
+
+            if (BrowserData.ChosenIncludesCookies)
+            {
+                lines.Children.Add(new TextBlock
+                {
+                    Text = localization.GetString("BrowserDataConfirmSignsOut"),
+                    TextWrapping = TextWrapping.Wrap,
+                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                });
+            }
+
+            var dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                Title = localization.GetString("BrowserDataConfirmTitle"),
+                Content = lines,
+                PrimaryButtonText = localization.GetString("BrowserDataConfirmPrimary"),
+                CloseButtonText = localization.GetString("PrivacyRecentConfirmCancel"),
+                DefaultButton = ContentDialogButton.Close,
+                PrimaryButtonStyle = (Style)Application.Current.Resources["DotifyPrimaryButtonStyle"],
+            };
+
+            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                await BrowserData.ClearAsync(chosen, CancellationToken.None);
+            }
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<IAppLogger>().LogErrorAsync("Clearing browser data failed.", ex);
+        }
+    }
 
     /// <summary>
     /// The preview: names each list and its count, and says it goes to quarantine, before anything

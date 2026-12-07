@@ -18,8 +18,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="MilestonesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
-            <TextBlock x:Uid="MilestonesSubtitle" Style="{StaticResource DotifyPageSubtitleTextStyle}" MaxWidth="640" HorizontalAlignment="Left" TextWrapping="Wrap" />
+            <TextBlock x:Uid="MilestonesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <InfoBar
@@ -144,7 +143,6 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock x:Uid="MilestonesFootnote" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

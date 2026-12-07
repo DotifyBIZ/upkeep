@@ -15,8 +15,18 @@ public sealed class FakeJunkScanner : IJunkScanner
 {
     public List<JunkCategoryScan> UserScans { get; } = [];
 
-    public Task<IReadOnlyList<JunkCategoryScan>> ScanUserCategoriesAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<JunkCategoryScan>>(UserScans);
+    /// <summary>When set, the scan runs until it is cancelled, as a long one would.</summary>
+    public bool RunsUntilCancelled { get; set; }
+
+    public async Task<IReadOnlyList<JunkCategoryScan>> ScanUserCategoriesAsync(CancellationToken cancellationToken = default)
+    {
+        if (RunsUntilCancelled)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+        }
+
+        return [.. UserScans];
+    }
 
     public Task<JunkCategoryScan> ScanCategoryAsync(JunkCategoryId categoryId, CancellationToken cancellationToken = default) =>
         Task.FromResult(UserScans.FirstOrDefault(scan => scan.CategoryId == categoryId) ?? JunkCategoryScan.Empty(categoryId));
