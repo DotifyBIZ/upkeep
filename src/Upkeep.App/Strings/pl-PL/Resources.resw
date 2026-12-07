@@ -1679,12 +1679,6 @@
   <data name="TuneUpCaches" xml:space="preserve">
     <value>Pliki tymczasowe i pamięć podręczna</value>
   </data>
-  <data name="TuneUpExpiredQuarantine" xml:space="preserve">
-    <value>Wygasła kwarantanna</value>
-  </data>
-  <data name="TuneUpRecentFiles" xml:space="preserve">
-    <value>Lista ostatnich plików</value>
-  </data>
   <data name="TuneUpItemsFormat" xml:space="preserve">
     <value>Elementy: {0:N0}</value>
   </data>
@@ -1727,12 +1721,6 @@
   <data name="BrowserDataConfirmPrimary" xml:space="preserve">
     <value>Wyczyść</value>
   </data>
-  <data name="BrowserDataClearedFormat" xml:space="preserve">
-    <value>Wyczyszczono plików: {0} · cofniesz w Historii</value>
-  </data>
-  <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
-    <value>Wyczyszczono plików: {0} · pominięto {1}, bo przeglądarka jest otwarta</value>
-  </data>
   <data name="FilesTabShredder.Text" xml:space="preserve">
     <value>Niszczarka</value>
   </data>
@@ -1750,9 +1738,6 @@
   </data>
   <data name="ShredderCantUndo" xml:space="preserve">
     <value>Nie do cofnięcia</value>
-  </data>
-  <data name="ShredderSsdNote" xml:space="preserve">
-    <value>Na dysku SSD lub pamięci flash kopie mogą przetrwać niszczenie. Chroni je szyfrowanie dysku (BitLocker).</value>
   </data>
   <data name="ShredderCloudNote" xml:space="preserve">
     <value>Niektóre pliki są w synchronizowanym folderze: kopia w chmurze zostaje.</value>
@@ -1772,7 +1757,22 @@
   <data name="ShredderDoneFormat" xml:space="preserve">
     <value>Zniszczono pliki: {0}</value>
   </data>
-  <data name="ShredderDoneSomeFailedFormat" xml:space="preserve">
-    <value>Zniszczono pliki: {0} · {1} w użyciu, pominięte</value>
+  <data name="TuneUpExpiredSessionFormat" xml:space="preserve">
+    <value>Wygasła kwarantanna: {0}</value>
+  </data>
+  <data name="ShredderUnchangedFormat" xml:space="preserve">
+    <value>nie udało się otworzyć: {0}, bez zmian</value>
+  </data>
+  <data name="ShredderOverwrittenOnlyFormat" xml:space="preserve">
+    <value>nadpisane, ale nieusunięte: {0}, szczegóły w Historii</value>
+  </data>
+  <data name="BrowserDataClearedFormat" xml:space="preserve">
+    <value>Wyczyszczono plików: {0} · cofniesz w Historii, zanim znów otworzysz przeglądarkę</value>
+  </data>
+  <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
+    <value>Wyczyszczono plików: {0} · pominięto: {1}</value>
+  </data>
+  <data name="ShredderSsdNote" xml:space="preserve">
+    <value>Kopie mogą przetrwać niszczenie na dysku SSD lub pamięci flash, w punktach przywracania i w plikach skompresowanych. To, co zostaje na dysku, chroni szyfrowanie (BitLocker).</value>
   </data>
 </root>

@@ -48,23 +48,26 @@ Any scan can be cancelled from its progress row. What the last finished scan fou
 
 ### Tune up in one click
 
-On Home, select Tune up. Upkeep measures temporary files and caches, quarantine past its retention
-period, and the recent files lists, then shows them in one preview. Untick anything you want to
-keep. Nothing needs administrator rights. Expired quarantine is marked "Can't undo".
+On Home, select Tune up. Upkeep measures temporary files and caches, the recent files, address bar
+and Run lists, and quarantine past its retention period, then shows them in one preview, each list
+and each expired session on its own row. Untick anything you want to keep. Nothing needs
+administrator rights. Expired quarantine is marked "Can't undo" and starts unticked.
 
 ### Clear browser history and cookies
 
 Privacy, Browser data. Each profile of Edge, Chrome, Brave and Firefox is listed with the size of
 its history and cookies; nothing starts ticked. Clearing cookies signs you out of websites. Close
 the browser first: a running browser's profiles are skipped. Both go to quarantine, so History can
-put them back. Saved passwords, form data and bookmarks are never touched
+put them back, as long as you revert before opening the browser again (it makes new files when it
+starts). Saved passwords, form data and bookmarks are never touched
 ([ADR 0014](adr/0014-browser-history-and-cookies-into-quarantine.md)).
 
 ### Shred files
 
 Files, Shredder, Choose files. The preview lists each file and says it can't be undone. On an SSD
-or flash drive it also says copies can survive: turning on drive encryption (BitLocker) is what
-protects those. A file in a OneDrive folder keeps its cloud copy
+or flash drive, on the Windows drive (restore points keep old copies) and for compressed files, it
+also says copies can survive: turning on drive encryption (BitLocker) is what protects those. A
+file in a OneDrive folder keeps its cloud copy
 ([ADR 0015](adr/0015-file-shredder-honest-about-ssds.md)).
 
 ### Add your own cleanup rule

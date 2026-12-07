@@ -1679,12 +1679,6 @@
   <data name="TuneUpCaches" xml:space="preserve">
     <value>Temporary files and caches</value>
   </data>
-  <data name="TuneUpExpiredQuarantine" xml:space="preserve">
-    <value>Expired quarantine</value>
-  </data>
-  <data name="TuneUpRecentFiles" xml:space="preserve">
-    <value>Recent files list</value>
-  </data>
   <data name="TuneUpItemsFormat" xml:space="preserve">
     <value>{0:N0} items</value>
   </data>
@@ -1727,12 +1721,6 @@
   <data name="BrowserDataConfirmPrimary" xml:space="preserve">
     <value>Clear</value>
   </data>
-  <data name="BrowserDataClearedFormat" xml:space="preserve">
-    <value>Cleared {0} files · undo from History</value>
-  </data>
-  <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
-    <value>Cleared {0} files · {1} skipped because the browser is open</value>
-  </data>
   <data name="FilesTabShredder.Text" xml:space="preserve">
     <value>Shredder</value>
   </data>
@@ -1750,9 +1738,6 @@
   </data>
   <data name="ShredderCantUndo" xml:space="preserve">
     <value>Can&apos;t undo</value>
-  </data>
-  <data name="ShredderSsdNote" xml:space="preserve">
-    <value>On an SSD or flash drive, copies can survive shredding. Drive encryption (BitLocker) protects them.</value>
   </data>
   <data name="ShredderCloudNote" xml:space="preserve">
     <value>Some files are in a synced folder: the cloud copy stays.</value>
@@ -1772,7 +1757,22 @@
   <data name="ShredderDoneFormat" xml:space="preserve">
     <value>Shredded {0} files</value>
   </data>
-  <data name="ShredderDoneSomeFailedFormat" xml:space="preserve">
-    <value>Shredded {0} files · {1} in use and left alone</value>
+  <data name="TuneUpExpiredSessionFormat" xml:space="preserve">
+    <value>Expired quarantine: {0}</value>
+  </data>
+  <data name="ShredderUnchangedFormat" xml:space="preserve">
+    <value>{0} couldn&apos;t be opened and are unchanged</value>
+  </data>
+  <data name="ShredderOverwrittenOnlyFormat" xml:space="preserve">
+    <value>{0} overwritten but not deleted, see History</value>
+  </data>
+  <data name="BrowserDataClearedFormat" xml:space="preserve">
+    <value>Cleared {0} files · undo from History before you open the browser again</value>
+  </data>
+  <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
+    <value>Cleared {0} files · {1} left alone</value>
+  </data>
+  <data name="ShredderSsdNote" xml:space="preserve">
+    <value>Copies can survive shredding on an SSD or flash drive, in restore points and in compressed files. Drive encryption (BitLocker) protects what&apos;s left on the drive.</value>
   </data>
 </root>
