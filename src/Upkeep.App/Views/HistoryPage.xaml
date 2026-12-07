@@ -19,7 +19,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="HistoryTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
+            <TextBlock x:Uid="HistoryTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <InfoBar

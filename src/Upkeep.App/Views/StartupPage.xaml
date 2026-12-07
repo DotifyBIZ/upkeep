@@ -160,7 +160,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="StartupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
+            <TextBlock x:Uid="StartupTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" Margin="-12,4,0,0" SelectionChanged="Tabs_SelectionChanged">
@@ -228,7 +228,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Bottom">
-                                <TextBlock x:Uid="SpeedCheckLastBootLabel" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                                <TextBlock x:Uid="SpeedCheckLastBootLabel" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                                 <TextBlock
                                     Text="{x:Bind SpeedCheck.LastBootDisplay, Mode=OneWay}"
                                     FontFamily="{StaticResource DotifyFontFamilySemiBold}"

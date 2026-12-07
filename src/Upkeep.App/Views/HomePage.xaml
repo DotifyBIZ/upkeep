@@ -74,7 +74,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0">
-                    <TextBlock Style="{StaticResource DotifyPageTitleTextStyle}" Text="{x:Bind ViewModel.GreetingDisplay, Mode=OneWay}" />
+                    <TextBlock Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" Text="{x:Bind ViewModel.GreetingDisplay, Mode=OneWay}" />
                 </StackPanel>
 
                 <!--  Not the primary style: Tune up below is this page's one primary action.  -->
@@ -98,7 +98,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Spacing="2">
-                            <TextBlock x:Uid="TuneUpHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                            <TextBlock x:Uid="TuneUpHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                             <TextBlock x:Uid="TuneUpWhat" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
                         </StackPanel>
                         <Button
@@ -213,7 +213,7 @@
             </Border>
 
             <StackPanel Grid.Row="3" Margin="0,32,0,0" Spacing="14">
-                <TextBlock x:Uid="HomeDrivesHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                <TextBlock x:Uid="HomeDrivesHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                 <!--  Wraps rather than scrolls: the page cannot scroll sideways, so a fixed row of cards
                       cut the last drive off in a narrow window with no way to reach it.  -->
                 <ItemsRepeater ItemsSource="{x:Bind ViewModel.Drives}">
@@ -235,7 +235,7 @@
             </StackPanel>
 
             <StackPanel Grid.Row="4" Margin="0,32,0,0" Spacing="14">
-                <TextBlock x:Uid="HomeRecentSessionsHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                <TextBlock x:Uid="HomeRecentSessionsHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock
                     x:Uid="HomeNoSessionsMessage"
                     Style="{StaticResource DotifyHintTextStyle}"

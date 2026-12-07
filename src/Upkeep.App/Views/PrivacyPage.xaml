@@ -18,7 +18,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="PrivacyTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
+            <TextBlock x:Uid="PrivacyTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <InfoBar
@@ -34,7 +34,7 @@
                 <!--  What Windows shares: the switches Settings > Privacy & security > General has.  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="PrivacySharesHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="PrivacySharesHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level2" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.Switches}" Margin="0,8,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="viewmodels:PrivacySwitchRow">
@@ -72,7 +72,7 @@
                 <!--  Recent lists: counted on open, cleared only after the confirmation lists them.  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="PrivacyRecentHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="PrivacyRecentHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level2" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.RecentLists}" Margin="0,8,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="viewmodels:RecentListRow">
@@ -110,7 +110,7 @@
                 <!--  Browser data (ADR-0014): per profile, history and cookies, nothing ticked to start.  -->
                 <Border Style="{StaticResource DotifyCardStyle}">
                     <StackPanel Spacing="4">
-                        <TextBlock x:Uid="BrowserDataHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <TextBlock x:Uid="BrowserDataHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level2" />
                         <Grid ColumnSpacing="16" Margin="0,8,0,0" Visibility="{x:Bind BrowserData.IsLoaded, Mode=OneWay}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />

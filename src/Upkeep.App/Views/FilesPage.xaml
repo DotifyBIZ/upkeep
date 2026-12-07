@@ -29,7 +29,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock x:Uid="FilesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" />
+            <TextBlock x:Uid="FilesTitle" Style="{StaticResource DotifyPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
         </StackPanel>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" Margin="-12,16,0,0" SelectionChanged="Tabs_SelectionChanged">
@@ -52,8 +52,16 @@
                      about the same folders. -->
                 <Border Style="{StaticResource DotifyCardStyle}" Padding="20">
                     <StackPanel Spacing="14">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock x:Uid="FilesLookInLabel" Style="{StaticResource DotifySectionLabelTextStyle}" VerticalAlignment="Center" Width="72" />
+                        <!--  A grid, not a horizontal panel: the chips scroll sideways in a narrow window instead of
+                                 pushing the Add button off it.  -->
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" MinWidth="72" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                            <TextBlock x:Uid="FilesLookInLabel" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" VerticalAlignment="Center" />
+                            <ScrollViewer Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
                             <ItemsControl ItemsSource="{x:Bind ViewModel.Folders}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -80,13 +88,18 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <Button x:Uid="FilesAddFolderButton" Command="{x:Bind ViewModel.AddFolderCommand}" />
-                        </StackPanel>
+                            </ScrollViewer>
+                            <Button Grid.Column="2" x:Uid="FilesAddFolderButton" Command="{x:Bind ViewModel.AddFolderCommand}" VerticalAlignment="Center" />
+                        </Grid>
 
-                        <StackPanel Orientation="Horizontal" Spacing="16">
-                            <TextBlock x:Uid="FilesSkippedExplanation" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="560" VerticalAlignment="Center" />
-                            <Button x:Name="ScanButton" x:Uid="FilesScanButton" Click="Scan_Click" VerticalAlignment="Center" />
-                        </StackPanel>
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Uid="FilesSkippedExplanation" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="560" HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" x:Name="ScanButton" x:Uid="FilesScanButton" Click="Scan_Click" VerticalAlignment="Center" />
+                        </Grid>
                     </StackPanel>
                 </Border>
 
@@ -274,7 +287,7 @@
 
                         <Border Style="{StaticResource DotifyCardStyle}" Padding="20" Width="300" VerticalAlignment="Top">
                             <StackPanel Spacing="12">
-                                <TextBlock x:Uid="FilesUsageLargestHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                                <TextBlock x:Uid="FilesUsageLargestHeader" Style="{StaticResource DotifySectionLabelTextStyle}" AutomationProperties.HeadingLevel="Level2" />
                                 <ItemsControl ItemsSource="{x:Bind ViewModel.UsageRows}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
