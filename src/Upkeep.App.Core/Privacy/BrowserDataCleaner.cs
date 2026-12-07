@@ -54,16 +54,18 @@ public sealed class BrowserDataCleaner : IBrowserDataCleaner
         new("firefox", "Mozilla Firefox", true, paths => Path.Combine(paths.RoamingAppData, "Mozilla", "Firefox", "Profiles"), "firefox"),
     ];
 
-    private static readonly string[] ChromiumHistory = ["History", "History-journal", "Visited Links", "Top Sites", "Top Sites-journal"];
+    private static readonly string[] ChromiumHistory = ["History", "Visited Links", "Top Sites"];
 
     private static readonly string[] ChromiumCookies =
-        [Path.Combine("Network", "Cookies"), Path.Combine("Network", "Cookies-journal"), "Cookies", "Cookies-journal"];
+        [Path.Combine("Network", "Cookies"), "Cookies"];
 
     // Firefox keeps bookmarks in places.sqlite with the history, and rebuilds them from its own
     // bookmarkbackups when the file is missing; history is offered only where such a backup exists.
-    private static readonly string[] FirefoxHistory = ["places.sqlite", "places.sqlite-wal"];
+    private static readonly string[] FirefoxHistory = ["places.sqlite"];
 
-    private static readonly string[] FirefoxCookies = ["cookies.sqlite", "cookies.sqlite-wal"];
+    private static readonly string[] FirefoxCookies = ["cookies.sqlite"];
+
+    private static readonly string[] SqliteSidecars = ["-journal", "-wal"];
 
     private readonly IQuarantineStore _quarantine;
     private readonly ISessionJournal _journal;
@@ -116,14 +118,22 @@ public sealed class BrowserDataCleaner : IBrowserDataCleaner
                 : ProfileDirectories(browser).FirstOrDefault(candidate =>
                     string.Equals(Path.GetFileName(candidate), selection.ProfileFolder, StringComparison.OrdinalIgnoreCase));
 
-            // Not a profile a fresh scan finds, or a browser holding its files open: left alone.
+            // Not a profile a fresh scan finds, a browser holding its files open, or one that closed
+            // without finishing a write: left alone.
             if (browser is null || directory is null || _processes.IsRunning(browser.ProcessName))
             {
                 skipped++;
                 continue;
             }
 
-            foreach (string file in FilesFor(browser, directory, selection.Kind))
+            var files = FilesFor(browser, directory, selection.Kind);
+            if (files.Any(HasPendingWrites))
+            {
+                skipped++;
+                continue;
+            }
+
+            foreach (string file in files)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 (session, bool moved, _) = await JournaledRemoval.QuarantineFileAsync(_journal, _quarantine, session, file, cancellationToken);
@@ -167,6 +177,18 @@ public sealed class BrowserDataCleaner : IBrowserDataCleaner
         return [.. names.Select(name => Path.Combine(directory, name)).Where(File.Exists)];
     }
 
+    /// <summary>
+    /// A non-empty SQLite journal or WAL means the browser closed mid-write and will replay it on
+    /// its next start. Sidecars are never moved: one restored beside a database the browser has
+    /// since recreated would be replayed into the wrong file.
+    /// </summary>
+    private static bool HasPendingWrites(string database) =>
+        SqliteSidecars.Any(suffix =>
+        {
+            var sidecar = new FileInfo(database + suffix);
+            return sidecar.Exists && sidecar.Length > 0;
+        });
+
     private static bool HasBookmarkBackup(string directory)
     {
         string backups = Path.Combine(directory, "bookmarkbackups");
@@ -209,6 +231,7 @@ public sealed class BrowserDataCleaner : IBrowserDataCleaner
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
             // Unreadable or malformed: the folder name is still true.
+            return folder;
         }
 
         return folder;
@@ -226,6 +249,7 @@ public sealed class BrowserDataCleaner : IBrowserDataCleaner
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 // Gone between listing and sizing; it simply doesn't count.
+                continue;
             }
         }
 

@@ -116,6 +116,22 @@ public sealed class BrowserDataCleanerTests : IDisposable
         Assert.All(session.Entries, entry => Assert.IsType<FileQuarantinedEntry>(entry));
     }
 
+    [Theory]
+    [InlineData("", 1)]
+    [InlineData("unfinished write", 0)]
+    public async Task ClearAsync_LeavesSidecarsAndSkipsADatabaseWithPendingWrites(string journal, int expectedCleared)
+    {
+        string profile = ChromeProfile("Default");
+        string sidecar = Path.Combine(profile, "History-journal");
+        File.WriteAllText(sidecar, journal);
+
+        var outcome = await CreateCleaner().ClearAsync([new BrowserDataSelection("chrome", "Default", BrowserDataKind.History)]);
+
+        Assert.Equal(expectedCleared, outcome.ClearedCount);
+        Assert.True(File.Exists(sidecar));
+        Assert.Equal(expectedCleared == 0, File.Exists(Path.Combine(profile, "History")));
+    }
+
     [Fact]
     public async Task ClearAsync_BrowserRunning_SkipsItsProfiles()
     {
