@@ -25,9 +25,10 @@ You can replay it from Settings.
 
 | Screen | What you do there |
 |---|---|
-| Home | See PC health, the next suggested action, recent sessions and drives. A banner appears when a newer Upkeep exists. |
+| Home | See PC health, recent sessions and drives, and run Tune up. A banner appears when a newer Upkeep exists. |
 | Cleanup | Scan for junk and caches, review the list, clean. You can add your own cleanup rules. |
-| Files | Find duplicates (matched by content, not name), large and old files, and see where disk space went. |
+| Privacy | Windows' sharing switches, recent lists, and browser history and cookies per profile. |
+| Files | Find duplicates (matched by content, not name), large and old files, see where disk space went, and shred files. |
 | Apps | Uninstall desktop and Store apps, then review the folders and registry keys that app left behind. |
 | Startup & performance | Turn startup items on or off, see what slows start-up, adjust services, power mode, background apps, visual effects and power plan. |
 | Drivers & updates | See installed drivers, search for driver updates, pause or defer feature updates, roll back a driver where Windows kept the old one. |
@@ -42,6 +43,29 @@ You can replay it from Settings.
 1. Open Cleanup and start a scan. Scanning changes nothing.
 2. Review the categories and the files in them.
 3. Confirm. If a category needs administrator rights, Windows asks once.
+
+Any scan can be cancelled from its progress row. What the last finished scan found stays on screen.
+
+### Tune up in one click
+
+On Home, select Tune up. Upkeep measures temporary files and caches, quarantine past its retention
+period, and the recent files lists, then shows them in one preview. Untick anything you want to
+keep. Nothing needs administrator rights. Expired quarantine is marked "Can't undo".
+
+### Clear browser history and cookies
+
+Privacy, Browser data. Each profile of Edge, Chrome, Brave and Firefox is listed with the size of
+its history and cookies; nothing starts ticked. Clearing cookies signs you out of websites. Close
+the browser first: a running browser's profiles are skipped. Both go to quarantine, so History can
+put them back. Saved passwords, form data and bookmarks are never touched
+([ADR 0014](adr/0014-browser-history-and-cookies-into-quarantine.md)).
+
+### Shred files
+
+Files, Shredder, Choose files. The preview lists each file and says it can't be undone. On an SSD
+or flash drive it also says copies can survive: turning on drive encryption (BitLocker) is what
+protects those. A file in a OneDrive folder keeps its cloud copy
+([ADR 0015](adr/0015-file-shredder-honest-about-ssds.md)).
 
 ### Add your own cleanup rule
 
@@ -86,8 +110,10 @@ Report security problems privately, as described in
 - No malware scanning. Windows Defender does that.
 - No built-in driver database. Driver updates come from Windows Update.
 - No general registry cleaner. Registry cleanup is limited to leftovers of an app you just uninstalled.
-- No browser history, cookie or password cleaner, and no file shredder yet
-  ([ADR 0008](adr/0008-deferred-privacy-cleaner-and-shredder.md)).
+- No password, form-data or bookmark cleaning. Browser history and cookies are cleared only when you
+  tick them ([ADR 0014](adr/0014-browser-history-and-cookies-into-quarantine.md)).
+- No guarantee that a shredded file is unrecoverable on an SSD
+  ([ADR 0015](adr/0015-file-shredder-honest-about-ssds.md)).
 
 ## Questions
 

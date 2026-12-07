@@ -41,6 +41,6 @@ can hold personal files the user chose to move. Nothing leaves the machine.
 
 The product is licensed under
 [PolyForm Shield 1.0.0](https://github.com/DotifyBIZ/upkeep/blob/main/LICENSE). Phase 1 is complete.
-Phase 2 (privacy cleaner, file shredder, winget manifest) is deferred on purpose
-([ADR 0008](adr/0008-deferred-privacy-cleaner-and-shredder.md)). How a retirement would be decided
+Phase 2 shipped browser history and cookies (ADR 0014) and the shredder (ADR 0015); a winget
+manifest is still to come. How a retirement would be decided
 is not written down yet.
