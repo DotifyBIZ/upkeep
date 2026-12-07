@@ -122,7 +122,7 @@
             <ContentDialog
                 x:Name="TuneUpDialog"
                 x:Uid="TuneUpDialog"
-                DefaultButton="Primary"
+                DefaultButton="Close"
                 PrimaryButtonText="{x:Bind TuneUp.RunLabel, Mode=OneWay}"
                 IsPrimaryButtonEnabled="{x:Bind TuneUp.CanRun, Mode=OneWay}"
                 PrimaryButtonStyle="{StaticResource DotifyPrimaryButtonStyle}">
