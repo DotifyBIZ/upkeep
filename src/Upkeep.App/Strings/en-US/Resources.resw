@@ -1694,4 +1694,43 @@
   <data name="TuneUpNothingToDo" xml:space="preserve">
     <value>Nothing to tune up right now</value>
   </data>
+  <data name="BrowserDataHeader.Text" xml:space="preserve">
+    <value>Browser data</value>
+  </data>
+  <data name="BrowserDataHistoryColumn.Text" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="BrowserDataCookiesColumn.Text" xml:space="preserve">
+    <value>Cookies · signs you out</value>
+  </data>
+  <data name="BrowserDataCloseFirst.Text" xml:space="preserve">
+    <value>Close the browser first</value>
+  </data>
+  <data name="BrowserDataNone.Text" xml:space="preserve">
+    <value>No browser history or cookies found</value>
+  </data>
+  <data name="BrowserDataClearButton.Content" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="BrowserDataHistoryWord" xml:space="preserve">
+    <value>history</value>
+  </data>
+  <data name="BrowserDataCookiesWord" xml:space="preserve">
+    <value>cookies</value>
+  </data>
+  <data name="BrowserDataConfirmTitle" xml:space="preserve">
+    <value>Clear browser data?</value>
+  </data>
+  <data name="BrowserDataConfirmSignsOut" xml:space="preserve">
+    <value>Clearing cookies signs you out of websites.</value>
+  </data>
+  <data name="BrowserDataConfirmPrimary" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="BrowserDataClearedFormat" xml:space="preserve">
+    <value>Cleared {0} files · undo from History</value>
+  </data>
+  <data name="BrowserDataClearedSomeSkippedFormat" xml:space="preserve">
+    <value>Cleared {0} files · {1} skipped because the browser is open</value>
+  </data>
 </root>

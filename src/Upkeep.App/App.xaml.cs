@@ -152,6 +152,7 @@ public partial class App : Application
         services.AddSingleton<IStorageSenseSettings, StorageSenseSettings>();
         services.AddSingleton<IPrivacySettings, PrivacySettings>();
         services.AddSingleton<IRecentListCleaner, RecentListCleaner>();
+        services.AddSingleton<IBrowserDataCleaner, BrowserDataCleaner>();
         services.AddSingleton<IReminderSchedule, ReminderSchedule>();
         services.AddSingleton<IDriverScanner, DriverScanner>();
         services.AddSingleton<DriverUpdateStatus>();
@@ -165,6 +166,7 @@ public partial class App : Application
         services.AddTransient<CleanupViewModel>();
         services.AddTransient<StorageSenseViewModel>();
         services.AddTransient<PrivacyViewModel>();
+        services.AddTransient<BrowserDataViewModel>();
         services.AddTransient<ReminderViewModel>();
         services.AddTransient<FilesViewModel>();
         services.AddTransient<AppsViewModel>();

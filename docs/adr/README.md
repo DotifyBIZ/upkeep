@@ -19,3 +19,4 @@ This directory records significant architectural decisions for Upkeep — the "w
 | [0011](0011-quarantine-expiry-offered-not-automatic.md) | Quarantine expiry is offered with a preview, not run automatically | Accepted |
 | [0012](0012-monthly-reminder-scheduled-task.md) | The monthly reminder is a scheduled task the person switches on | Accepted |
 | [0013](0013-privacy-section-switches-and-recent-lists.md) | A Privacy section for Windows' sharing switches and recent lists | Accepted |
+| [0014](0014-browser-history-and-cookies-into-quarantine.md) | Browser history and cookies, cleared into quarantine | Accepted |

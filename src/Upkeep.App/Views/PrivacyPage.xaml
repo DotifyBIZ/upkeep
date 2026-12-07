@@ -106,6 +106,68 @@
                         </Grid>
                     </StackPanel>
                 </Border>
+
+                <!--  Browser data (ADR-0014): per profile, history and cookies, nothing ticked to start.  -->
+                <Border Style="{StaticResource DotifyCardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="BrowserDataHeader" Style="{StaticResource DotifyBodySmTextStyle}" FontWeight="SemiBold" />
+                        <Grid ColumnSpacing="16" Margin="0,8,0,0" Visibility="{x:Bind BrowserData.IsLoaded, Mode=OneWay}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="180" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1" x:Uid="BrowserDataHistoryColumn" Style="{StaticResource DotifyHintTextStyle}" />
+                            <TextBlock Grid.Column="2" x:Uid="BrowserDataCookiesColumn" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{x:Bind BrowserData.Profiles}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:BrowserProfileRow">
+                                    <Grid ColumnSpacing="16" Padding="0,6" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DotifyColorBorderBrush}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="140" />
+                                            <ColumnDefinition Width="180" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" />
+                                            <TextBlock x:Uid="BrowserDataCloseFirst" Style="{StaticResource DotifyHintTextStyle}" Foreground="{ThemeResource DotifyColorWarningTextBrush}" Visibility="{x:Bind IsRunning}" />
+                                        </StackPanel>
+                                        <CheckBox
+                                            Grid.Column="1"
+                                            MinWidth="0"
+                                            Content="{x:Bind HistoryDisplay}"
+                                            IsChecked="{x:Bind IsHistoryChecked, Mode=TwoWay}"
+                                            IsEnabled="{x:Bind CanClearHistory}"
+                                            Visibility="{x:Bind CanClearHistory}"
+                                            AutomationProperties.Name="{x:Bind Name}" />
+                                        <CheckBox
+                                            Grid.Column="2"
+                                            MinWidth="0"
+                                            Content="{x:Bind CookiesDisplay}"
+                                            IsChecked="{x:Bind IsCookiesChecked, Mode=TwoWay}"
+                                            IsEnabled="{x:Bind CanClearCookies}"
+                                            Visibility="{x:Bind CanClearCookies}"
+                                            AutomationProperties.Name="{x:Bind Name}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Uid="BrowserDataNone" Style="{StaticResource DotifyHintTextStyle}" Visibility="{x:Bind BrowserData.HasNoProfiles, Mode=OneWay}" />
+                        <Grid ColumnSpacing="16" Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{x:Bind BrowserData.StatusMessage, Mode=OneWay}" Style="{StaticResource DotifyBodySmTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                            <Button
+                                Grid.Column="1"
+                                x:Uid="BrowserDataClearButton"
+                                IsEnabled="{x:Bind BrowserData.CanClear, Mode=OneWay}"
+                                Click="ClearBrowserData_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
     </Grid>
