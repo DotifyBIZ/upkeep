@@ -26,6 +26,21 @@ public class ScanActivityTests
     }
 
     [Fact]
+    public async Task RunAsync_WhileAnotherRuns_DoesNotStartAndLeavesTheFirstCancellable()
+    {
+        var first = _activity.RunAsync("First", token => Task.Delay(Timeout.Infinite, token), CancellationToken.None);
+        bool secondRan = false;
+
+        Assert.False(await _activity.RunAsync("Second", _ => Task.FromResult(secondRan = true), CancellationToken.None, canCancel: false));
+
+        Assert.False(secondRan);
+        Assert.True(_activity.IsRunning);
+        Assert.Equal("First", _activity.Label);
+        _activity.CancelCommand.Execute(null);
+        Assert.False(await first);
+    }
+
+    [Fact]
     public async Task Cancel_WhileRunning_StopsTheWorkAndSaysSo()
     {
         var run = _activity.RunAsync("Label", token => Task.Delay(Timeout.Infinite, token), CancellationToken.None);

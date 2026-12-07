@@ -47,8 +47,9 @@ public sealed partial class ScanActivity : ObservableObject, IProgress<FileScanP
 
     /// <summary>
     /// Runs <paramref name="work"/> with a token the Cancel button trips. Returns false when the
-    /// user cancelled; a cancellation that came from <paramref name="cancellationToken"/> is
-    /// rethrown, since the user did not ask for it.
+    /// user cancelled, or without running when another run is still going: one row, one Cancel,
+    /// one run. A cancellation that came from <paramref name="cancellationToken"/> is rethrown,
+    /// since the user did not ask for it.
     /// </summary>
     public async Task<bool> RunAsync(
         string label,
@@ -57,6 +58,10 @@ public sealed partial class ScanActivity : ObservableObject, IProgress<FileScanP
         bool canCancel = true)
     {
         ArgumentNullException.ThrowIfNull(work);
+        if (IsRunning)
+        {
+            return false;
+        }
 
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         _cancellation = cancellation;

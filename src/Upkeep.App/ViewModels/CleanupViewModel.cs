@@ -210,16 +210,22 @@ public sealed partial class CleanupViewModel : ObservableObject
     [RelayCommand]
     public async Task IncludeSystemItemsAsync(CancellationToken cancellationToken)
     {
-        var availability = await _elevation.EnsureAvailableAsync(cancellationToken);
-        if (!availability.IsAvailable)
+        // One run at a time: the user scan and this one share the progress row and the rows.
+        if (IsScanning)
         {
-            StatusMessage = _localization.GetString("CommonElevationDeclined");
             return;
         }
 
         IsScanning = true;
         try
         {
+            var availability = await _elevation.EnsureAvailableAsync(cancellationToken);
+            if (!availability.IsAvailable)
+            {
+                StatusMessage = _localization.GetString("CommonElevationDeclined");
+                return;
+            }
+
             // Not cancellable: abandoning a request mid-answer would leave the helper's reply
             // waiting on the pipe for the next one to read.
             await Scan.RunAsync(_localization.GetString("CleanupMeasuringSystemLabel"), async token =>
