@@ -43,6 +43,23 @@ public class CleanupViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ScanAsync_CancelledRescan_KeepsThePreviousPreview()
+    {
+        _scanner.UserScans.Add(ScanWith(JunkCategoryId.UserTemp, 1000));
+        var viewModel = CreateViewModel();
+        await viewModel.ScanAsync(CancellationToken.None);
+
+        _scanner.RunsUntilCancelled = true;
+        var rescan = viewModel.ScanAsync(CancellationToken.None);
+        viewModel.Scan.CancelCommand.Execute(null);
+        await rescan;
+
+        Assert.True(viewModel.HasScanned);
+        Assert.Contains(viewModel.UserCategories, category => category.CategoryId == JunkCategoryId.UserTemp);
+        Assert.True(viewModel.Scan.ShowCancelled);
+    }
+
+    [Fact]
     public async Task ScanAsync_MachineWideCategoriesStartUnmeasuredAndUnselectable()
     {
         // They are listed so the user can see what exists, but nothing can be ticked before it has

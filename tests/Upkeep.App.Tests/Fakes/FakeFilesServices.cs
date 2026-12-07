@@ -8,11 +8,21 @@ public sealed class FakeDuplicateFinder : IDuplicateFinder
 {
     public List<DuplicateGroup> Groups { get; } = [];
 
-    public Task<DuplicateScanResult> FindAsync(
+    /// <summary>When set, the scan runs until it is cancelled, as a long one would.</summary>
+    public bool RunsUntilCancelled { get; set; }
+
+    public async Task<DuplicateScanResult> FindAsync(
         FileScanScope scope,
         IProgress<FileScanProgress>? progress = null,
-        CancellationToken cancellationToken = default) =>
-        Task.FromResult(new DuplicateScanResult(Groups, Groups.Count, 0));
+        CancellationToken cancellationToken = default)
+    {
+        if (RunsUntilCancelled)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+        }
+
+        return new DuplicateScanResult(Groups, Groups.Count, 0);
+    }
 }
 
 /// <summary>Reports whatever large files the test says the scan found.</summary>

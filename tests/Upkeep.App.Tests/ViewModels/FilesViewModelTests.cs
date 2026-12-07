@@ -151,6 +151,23 @@ public class FilesViewModelTests
     }
 
     [Fact]
+    public async Task ScanDuplicatesAsync_CancelledRescan_KeepsTheEarlierResults()
+    {
+        _duplicates.Groups.Add(Group());
+        var viewModel = CreateViewModel();
+        await viewModel.ScanDuplicatesAsync(CancellationToken.None);
+
+        _duplicates.RunsUntilCancelled = true;
+        var rescan = viewModel.ScanDuplicatesAsync(CancellationToken.None);
+        viewModel.Scan.CancelCommand.Execute(null);
+        await rescan;
+
+        Assert.Single(viewModel.DuplicateGroups);
+        Assert.False(viewModel.IsScanning);
+        Assert.True(viewModel.Scan.ShowCancelled);
+    }
+
+    [Fact]
     public async Task ScanDuplicatesAsync_MoreGroupsThanThePageShows_StopsAtTheCap()
     {
         for (int i = 0; i < FilesViewModel.MaximumDisplayedResults + 10; i++)

@@ -293,9 +293,6 @@
   <data name="CleanupRescanButton.Content">
     <value>Skanuj ponownie</value>
   </data>
-  <data name="CleanupScanningMessage.Text">
-    <value>Sprawdzanie — nic nie jest jeszcze usuwane.</value>
-  </data>
   <data name="CleanupUserSectionHeader.Text">
     <value>Twoje konto</value>
   </data>
@@ -1717,5 +1714,29 @@
   </data>
   <data name="AppsSourcePreinstalled">
     <value>Dołączona do Windows</value>
+  </data>
+  <data name="ScanCancelButton.Content" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="ScanCancelledMessage.Text" xml:space="preserve">
+    <value>Anulowano · wcześniejsze wyniki zostały</value>
+  </data>
+  <data name="ScanFilesCheckedFormat" xml:space="preserve">
+    <value>Sprawdzone pliki: {0:N0}</value>
+  </data>
+  <data name="CleanupScanningLabel" xml:space="preserve">
+    <value>Skanowanie</value>
+  </data>
+  <data name="CleanupMeasuringSystemLabel" xml:space="preserve">
+    <value>Mierzenie elementów całego systemu</value>
+  </data>
+  <data name="FilesScanningDuplicatesLabel" xml:space="preserve">
+    <value>Szukanie duplikatów</value>
+  </data>
+  <data name="FilesScanningLargeLabel" xml:space="preserve">
+    <value>Szukanie dużych i starych plików</value>
+  </data>
+  <data name="FilesScanningUsageLabel" xml:space="preserve">
+    <value>Mierzenie zajętości dysku</value>
   </data>
 </root>

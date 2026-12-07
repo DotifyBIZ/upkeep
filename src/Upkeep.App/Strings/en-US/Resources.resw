@@ -293,9 +293,6 @@
   <data name="CleanupRescanButton.Content">
     <value>Scan again</value>
   </data>
-  <data name="CleanupScanningMessage.Text">
-    <value>Looking — nothing is being removed yet.</value>
-  </data>
   <data name="CleanupUserSectionHeader.Text">
     <value>Your account</value>
   </data>
@@ -1717,5 +1714,29 @@
   </data>
   <data name="AppsSourcePreinstalled">
     <value>Came with Windows</value>
+  </data>
+  <data name="ScanCancelButton.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ScanCancelledMessage.Text" xml:space="preserve">
+    <value>Cancelled · earlier results kept</value>
+  </data>
+  <data name="ScanFilesCheckedFormat" xml:space="preserve">
+    <value>{0:N0} files checked</value>
+  </data>
+  <data name="CleanupScanningLabel" xml:space="preserve">
+    <value>Scanning</value>
+  </data>
+  <data name="CleanupMeasuringSystemLabel" xml:space="preserve">
+    <value>Measuring system-wide items</value>
+  </data>
+  <data name="FilesScanningDuplicatesLabel" xml:space="preserve">
+    <value>Looking for duplicates</value>
+  </data>
+  <data name="FilesScanningLargeLabel" xml:space="preserve">
+    <value>Looking for large and old files</value>
+  </data>
+  <data name="FilesScanningUsageLabel" xml:space="preserve">
+    <value>Measuring disk usage</value>
   </data>
 </root>

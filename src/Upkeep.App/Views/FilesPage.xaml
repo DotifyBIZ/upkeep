@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
+    xmlns:views="using:Upkeep.App.Views"
     xmlns:converters="using:Upkeep.App.Converters"
     mc:Ignorable="d"
     NavigationCacheMode="Required"
@@ -85,10 +86,11 @@
                         <StackPanel Orientation="Horizontal" Spacing="16">
                             <TextBlock x:Uid="FilesSkippedExplanation" Style="{StaticResource DotifyHintTextStyle}" MaxWidth="560" VerticalAlignment="Center" />
                             <Button x:Name="ScanButton" x:Uid="FilesScanButton" Click="Scan_Click" VerticalAlignment="Center" />
-                            <ProgressRing IsActive="{x:Bind ViewModel.IsScanning, Mode=OneWay}" Width="20" Height="20" VerticalAlignment="Center" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
+
+                <views:ScanProgressRow Activity="{x:Bind ViewModel.Scan}" />
 
                 <TextBlock Text="{x:Bind ViewModel.SummaryText, Mode=OneWay}" Style="{StaticResource DotifySectionLabelTextStyle}" />
 

@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
+    xmlns:views="using:Upkeep.App.Views"
     mc:Ignorable="d"
     NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
@@ -108,10 +109,7 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Orientation="Horizontal" Spacing="12" Visibility="{x:Bind ViewModel.IsScanning, Mode=OneWay}">
-                        <ProgressRing IsActive="{x:Bind ViewModel.IsScanning, Mode=OneWay}" Width="20" Height="20" />
-                        <TextBlock x:Uid="CleanupScanningMessage" Style="{StaticResource DotifyBodySmTextStyle}" VerticalAlignment="Center" />
-                    </StackPanel>
+                    <views:ScanProgressRow Activity="{x:Bind ViewModel.Scan}" />
 
                     <!-- Your account -->
                     <Border Style="{StaticResource DotifyCardStyle}" Padding="0" Visibility="{x:Bind ViewModel.HasScanned, Mode=OneWay}">
