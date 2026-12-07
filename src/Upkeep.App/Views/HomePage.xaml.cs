@@ -10,11 +10,39 @@ public sealed partial class HomePage : Page
     public HomePage()
     {
         ViewModel = App.Services.GetRequiredService<HomeViewModel>();
+        TuneUp = App.Services.GetRequiredService<TuneUpViewModel>();
         InitializeComponent();
         Loaded += HomePage_Loaded;
     }
 
     public HomeViewModel ViewModel { get; }
+
+    public TuneUpViewModel TuneUp { get; }
+
+    private async void TuneUp_Click(object sender, RoutedEventArgs e)
+    {
+        // async void is unavoidable on a XAML handler, so nothing escapes it.
+        TuneUpButton.IsEnabled = false;
+        try
+        {
+            if (await TuneUp.PrepareAsync(CancellationToken.None)
+                && TuneUp.Rows.Count > 0
+                && await TuneUpDialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                await TuneUp.RunAsync(CancellationToken.None);
+                await ViewModel.LoadAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            await App.Services.GetRequiredService<Upkeep.App.Core.Logging.IAppLogger>()
+                .LogErrorAsync("Tune up failed.", ex);
+        }
+        finally
+        {
+            TuneUpButton.IsEnabled = true;
+        }
+    }
 
     private async void HomePage_Loaded(object sender, RoutedEventArgs e)
     {

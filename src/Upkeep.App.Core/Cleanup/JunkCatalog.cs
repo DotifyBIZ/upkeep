@@ -51,4 +51,13 @@ public static class JunkCatalog
         ?? throw new ArgumentOutOfRangeException(nameof(id), id, "No such junk category.");
 
     public static IEnumerable<JunkCategory> ForScope(JunkScope scope) => All.Where(category => category.Scope == scope);
+
+    /// <summary>
+    /// What one-click Tune up cleans: the caches on by default that this account can clear without
+    /// administrator approval and that rebuild themselves. The Recycle Bin is left out because it
+    /// holds the person's own files and can't be undone, and custom rules because each run of them
+    /// is meant to be a deliberate choice.
+    /// </summary>
+    public static IEnumerable<JunkCategory> TuneUp => All.Where(category =>
+        category.Scope == JunkScope.User && category.Removal == RemovalKind.Deleted && category.SelectedByDefault);
 }

@@ -1652,4 +1652,46 @@
   <data name="FilesScanningUsageLabel" xml:space="preserve">
     <value>Mierzenie zajętości dysku</value>
   </data>
+  <data name="TuneUpHeader.Text" xml:space="preserve">
+    <value>Szybkie porządki</value>
+  </data>
+  <data name="TuneUpWhat.Text" xml:space="preserve">
+    <value>Pamięć podręczna, wygasła kwarantanna, ostatnie pliki</value>
+  </data>
+  <data name="TuneUpButton.Content" xml:space="preserve">
+    <value>Zrób porządki</value>
+  </data>
+  <data name="TuneUpDialog.Title" xml:space="preserve">
+    <value>Szybkie porządki</value>
+  </data>
+  <data name="TuneUpDialog.CloseButtonText" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="TuneUpCantUndo.Text" xml:space="preserve">
+    <value>Nie do cofnięcia</value>
+  </data>
+  <data name="TuneUpRunFormat" xml:space="preserve">
+    <value>Wyczyść {0}</value>
+  </data>
+  <data name="TuneUpScanningLabel" xml:space="preserve">
+    <value>Mierzenie</value>
+  </data>
+  <data name="TuneUpCaches" xml:space="preserve">
+    <value>Pliki tymczasowe i pamięć podręczna</value>
+  </data>
+  <data name="TuneUpExpiredQuarantine" xml:space="preserve">
+    <value>Wygasła kwarantanna</value>
+  </data>
+  <data name="TuneUpRecentFiles" xml:space="preserve">
+    <value>Lista ostatnich plików</value>
+  </data>
+  <data name="TuneUpItemsFormat" xml:space="preserve">
+    <value>Elementy: {0:N0}</value>
+  </data>
+  <data name="TuneUpDoneFormat" xml:space="preserve">
+    <value>Gotowe · zwolniono {0}</value>
+  </data>
+  <data name="TuneUpNothingToDo" xml:space="preserve">
+    <value>Na razie nie ma nic do zrobienia</value>
+  </data>
 </root>

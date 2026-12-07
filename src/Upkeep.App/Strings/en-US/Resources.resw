@@ -1652,4 +1652,46 @@
   <data name="FilesScanningUsageLabel" xml:space="preserve">
     <value>Measuring disk usage</value>
   </data>
+  <data name="TuneUpHeader.Text" xml:space="preserve">
+    <value>Tune up</value>
+  </data>
+  <data name="TuneUpWhat.Text" xml:space="preserve">
+    <value>Caches, expired quarantine, recent files</value>
+  </data>
+  <data name="TuneUpButton.Content" xml:space="preserve">
+    <value>Tune up</value>
+  </data>
+  <data name="TuneUpDialog.Title" xml:space="preserve">
+    <value>Tune up</value>
+  </data>
+  <data name="TuneUpDialog.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="TuneUpCantUndo.Text" xml:space="preserve">
+    <value>Can&apos;t undo</value>
+  </data>
+  <data name="TuneUpRunFormat" xml:space="preserve">
+    <value>Clean {0}</value>
+  </data>
+  <data name="TuneUpScanningLabel" xml:space="preserve">
+    <value>Measuring</value>
+  </data>
+  <data name="TuneUpCaches" xml:space="preserve">
+    <value>Temporary files and caches</value>
+  </data>
+  <data name="TuneUpExpiredQuarantine" xml:space="preserve">
+    <value>Expired quarantine</value>
+  </data>
+  <data name="TuneUpRecentFiles" xml:space="preserve">
+    <value>Recent files list</value>
+  </data>
+  <data name="TuneUpItemsFormat" xml:space="preserve">
+    <value>{0:N0} items</value>
+  </data>
+  <data name="TuneUpDoneFormat" xml:space="preserve">
+    <value>Done · {0} freed</value>
+  </data>
+  <data name="TuneUpNothingToDo" xml:space="preserve">
+    <value>Nothing to tune up right now</value>
+  </data>
 </root>

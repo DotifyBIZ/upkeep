@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewmodels="using:Upkeep.App.ViewModels"
+    xmlns:views="using:Upkeep.App.Views"
     mc:Ignorable="d"
     NavigationCacheMode="Required"
     Background="{ThemeResource DotifyColorSurfaceBrush}">
@@ -65,7 +66,8 @@
                 </InfoBar.ActionButton>
             </InfoBar>
 
-            <Grid Grid.Row="1">
+            <StackPanel Grid.Row="1" Spacing="24">
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -75,10 +77,10 @@
                     <TextBlock Style="{StaticResource DotifyPageTitleTextStyle}" Text="{x:Bind ViewModel.GreetingDisplay, Mode=OneWay}" />
                 </StackPanel>
 
+                <!--  Not the primary style: Tune up below is this page's one primary action.  -->
                 <Button AutomationProperties.LabeledBy="{Binding ElementName=HomeScanLabel}"
                     Grid.Column="1"
                     VerticalAlignment="Top"
-                    Style="{StaticResource DotifyPrimaryButtonStyle}"
                     Click="ScanThisPc_Click">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE721;" FontSize="14" />
@@ -86,6 +88,69 @@
                     </StackPanel>
                 </Button>
             </Grid>
+
+            <!--  One-click Tune up: measures, previews, then runs only what stays ticked.  -->
+            <Border Style="{StaticResource DotifyCardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock x:Uid="TuneUpHeader" Style="{StaticResource DotifySectionLabelTextStyle}" />
+                            <TextBlock x:Uid="TuneUpWhat" Style="{StaticResource DotifyHintTextStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button
+                            x:Name="TuneUpButton"
+                            Grid.Column="1"
+                            x:Uid="TuneUpButton"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource DotifyPrimaryButtonStyle}"
+                            Click="TuneUp_Click" />
+                    </Grid>
+                    <views:ScanProgressRow Activity="{x:Bind TuneUp.Scan}" />
+                    <TextBlock
+                        Text="{x:Bind TuneUp.ResultMessage, Mode=OneWay}"
+                        Style="{StaticResource DotifyBodySmTextStyle}"
+                        TextWrapping="Wrap"
+                        AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+            </StackPanel>
+
+            <ContentDialog
+                x:Name="TuneUpDialog"
+                x:Uid="TuneUpDialog"
+                DefaultButton="Primary"
+                PrimaryButtonText="{x:Bind TuneUp.RunLabel, Mode=OneWay}"
+                IsPrimaryButtonEnabled="{x:Bind TuneUp.CanRun, Mode=OneWay}"
+                PrimaryButtonStyle="{StaticResource DotifyPrimaryButtonStyle}">
+                <ItemsControl ItemsSource="{x:Bind TuneUp.Rows}" MinWidth="420">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:TuneUpRow">
+                            <Grid ColumnSpacing="12" Padding="0,10" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource DotifyColorBorderBrush}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Content="{x:Bind Label}" IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                                <Border
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource DotifyColorWarningLightBrush}"
+                                    CornerRadius="10"
+                                    Padding="10,2"
+                                    Visibility="{x:Bind IsIrreversible}">
+                                    <TextBlock x:Uid="TuneUpCantUndo" FontSize="{StaticResource DotifyTextXs}" FontWeight="SemiBold" Foreground="{ThemeResource DotifyColorWarningTextBrush}" />
+                                </Border>
+                                <TextBlock Grid.Column="2" Text="{x:Bind Amount}" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ContentDialog>
 
             <!--  Five checks, read from what is already on this PC: never a scan, never a prompt
                   (HomeViewModel). The bar repeats the headline, so screen readers skip it.  -->

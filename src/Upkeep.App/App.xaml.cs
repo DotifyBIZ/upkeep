@@ -161,6 +161,7 @@ public partial class App : Application
 
         // View models are transient: a fresh instance per navigation.
         services.AddTransient<HomeViewModel>();
+        services.AddTransient<TuneUpViewModel>();
         services.AddTransient<CleanupViewModel>();
         services.AddTransient<StorageSenseViewModel>();
         services.AddTransient<PrivacyViewModel>();
