@@ -11,6 +11,10 @@ public interface IDriveKind
     /// <summary>True for a spinning disk, false for an SSD, null when Windows can't say (a network
     /// share, a virtual disk, an error).</summary>
     bool? IsSpinningDisk(string driveRoot);
+
+    /// <summary>True on the Windows drive, where System Protection keeps restore points (shadow
+    /// copies) by default. Listing the shadow copies themselves needs administrator rights.</summary>
+    bool MayKeepRestorePoints(string driveRoot);
 }
 
 /// <summary>
@@ -24,6 +28,9 @@ public sealed partial class DriveKind : IDriveKind
     private const int StorageDeviceSeekPenaltyProperty = 7;
     private const uint FileShareReadWrite = 0x3;
     private const uint OpenExisting = 3;
+
+    public bool MayKeepRestorePoints(string driveRoot) =>
+        string.Equals(driveRoot, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), StringComparison.OrdinalIgnoreCase);
 
     public bool? IsSpinningDisk(string driveRoot)
     {

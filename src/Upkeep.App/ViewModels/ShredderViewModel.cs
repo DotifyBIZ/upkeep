@@ -76,9 +76,13 @@ public sealed partial class ShredderViewModel : ObservableObject
         }
 
         var outcome = await _shredder.ShredAsync(Plan, cancellationToken);
-        ResultMessage = outcome.FailedCount > 0
-            ? _localization.GetString("ShredderDoneSomeFailedFormat", outcome.ShreddedCount, outcome.FailedCount)
-            : _localization.GetString("ShredderDoneFormat", outcome.ShreddedCount);
+        string?[] parts =
+        [
+            _localization.GetString("ShredderDoneFormat", outcome.ShreddedCount),
+            outcome.FailedCount > 0 ? _localization.GetString("ShredderUnchangedFormat", outcome.FailedCount) : null,
+            outcome.OverwrittenCount > 0 ? _localization.GetString("ShredderOverwrittenOnlyFormat", outcome.OverwrittenCount) : null,
+        ];
+        ResultMessage = string.Join(" · ", parts.OfType<string>());
         Plan = null;
         Rows = [];
     }

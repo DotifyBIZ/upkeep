@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using Upkeep.App.Core.Platform;
+using Upkeep.App.Core.Quarantine;
 using Upkeep.App.Core.Sessions;
 
 namespace Upkeep.App.Core.Files;
@@ -18,19 +19,20 @@ public enum ShredRefusal
     /// <summary>A cloud placeholder; opening it would download it first.</summary>
     CloudOnly,
 
-    /// <summary>Under Windows, Program Files or Upkeep's own data.</summary>
+    /// <summary>Under Windows, Program Files or Upkeep's own data, quarantine included.</summary>
     ProtectedLocation,
 }
 
-public sealed record ShredCandidate(string Path, long SizeBytes, ShredRefusal Refusal, bool IsCloudSynced)
+public sealed record ShredCandidate(string Path, long SizeBytes, ShredRefusal Refusal, bool IsCloudSynced, FileAttributes Attributes = default)
 {
     public bool CanShred => Refusal == ShredRefusal.None;
 }
 
 /// <summary>
-/// The preview. <see cref="RecoveryMayRemain"/> is true unless every drive involved is known to be
-/// a spinning disk: on an SSD, wear levelling can keep old copies of the blocks that overwriting
-/// never reaches (ADR-0015).
+/// The preview. <see cref="RecoveryMayRemain"/> is true unless overwriting is known to reach the
+/// old data: on an SSD, wear levelling keeps old copies of the blocks; restore points (shadow
+/// copies, on the Windows drive) keep the old contents; and compressed, sparse and encrypted files
+/// are rewritten to new clusters (ADR-0015).
 /// </summary>
 public sealed record ShredPlan(IReadOnlyList<ShredCandidate> Files, bool RecoveryMayRemain)
 {
@@ -39,7 +41,9 @@ public sealed record ShredPlan(IReadOnlyList<ShredCandidate> Files, bool Recover
     public long Bytes => Shreddable.Sum(file => file.SizeBytes);
 }
 
-public sealed record ShredOutcome(string SessionId, int ShreddedCount, int FailedCount, long Bytes);
+/// <summary><see cref="FailedCount"/> files were left as they were. <see cref="OverwrittenCount"/>
+/// were overwritten but could not be removed; the journal names where each was left.</summary>
+public sealed record ShredOutcome(string SessionId, int ShreddedCount, int FailedCount, long Bytes, int OverwrittenCount = 0);
 
 public interface IFileShredder
 {
@@ -60,6 +64,8 @@ public sealed class FileShredder : IFileShredder
     private const FileAttributes RecallOnDataAccess = (FileAttributes)0x00400000;
 
     private const int BufferSize = 1 << 20;
+
+    private const FileAttributes RewrittenElsewhere = FileAttributes.Compressed | FileAttributes.SparseFile | FileAttributes.Encrypted;
 
     private readonly ISessionJournal _journal;
     private readonly IDriveKind _drives;
@@ -94,7 +100,8 @@ public sealed class FileShredder : IFileShredder
             .Where(file => file.CanShred)
             .Select(file => Path.GetPathRoot(file.Path))
             .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Any(root => root is null || _drives.IsSpinningDisk(root) != true);
+            .Any(root => root is null || _drives.MayKeepRestorePoints(root) || _drives.IsSpinningDisk(root) != true)
+            || files.Any(file => file.CanShred && (file.Attributes & RewrittenElsewhere) != 0);
 
         return new ShredPlan(files, recoveryMayRemain);
     }
@@ -107,6 +114,7 @@ public sealed class FileShredder : IFileShredder
         var session = await _journal.StartAsync(SessionKind.Files, cancellationToken);
         int shredded = 0;
         int failed = 0;
+        int overwritten = 0;
         long bytes = 0;
 
         foreach (var file in fresh.Shreddable)
@@ -116,11 +124,15 @@ public sealed class FileShredder : IFileShredder
             session = await _journal.AppendAsync(session, new FileDeletedEntry(file.Path, file.SizeBytes), cancellationToken);
             int entryIndex = session.Entries.Count - 1;
 
-            string? failure = await ShredOneAsync(file.Path, cancellationToken);
+            (string? failure, bool wasOverwritten) = await ShredOneAsync(file.Path, cancellationToken);
             if (failure is null)
             {
                 shredded++;
                 bytes += file.SizeBytes;
+            }
+            else if (wasOverwritten)
+            {
+                overwritten++;
             }
             else
             {
@@ -135,16 +147,22 @@ public sealed class FileShredder : IFileShredder
         }
 
         await _journal.SaveAsync(session with { CompletedAt = DateTimeOffset.UtcNow }, cancellationToken);
-        return new ShredOutcome(session.Id, shredded, failed, bytes);
+        return new ShredOutcome(session.Id, shredded, failed, bytes, overwritten);
     }
 
-    /// <summary>Returns null when the file is gone, or why it isn't.</summary>
-    private static async Task<string?> ShredOneAsync(string path, CancellationToken cancellationToken)
+    /// <summary>
+    /// Failure is null when the file is gone. Once overwriting has begun the contents are lost even
+    /// if a later step fails, so that is reported apart, with the name the file was left under.
+    /// </summary>
+    private static async Task<(string? Failure, bool Overwritten)> ShredOneAsync(string path, CancellationToken cancellationToken)
     {
+        bool overwriting = false;
+        string current = path;
         try
         {
             await using (var stream = new FileStream(path, FileMode.Open, FileAccess.Write, FileShare.None, BufferSize, FileOptions.WriteThrough))
             {
+                overwriting = true;
                 byte[] buffer = new byte[BufferSize];
                 long remaining = stream.Length;
                 while (remaining > 0)
@@ -163,12 +181,13 @@ public sealed class FileShredder : IFileShredder
             string directory = Path.GetDirectoryName(path) ?? string.Empty;
             string renamed = Path.Combine(directory, Guid.NewGuid().ToString("N"));
             File.Move(path, renamed);
+            current = renamed;
             File.Delete(renamed);
-            return null;
+            return (null, true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return ex.Message;
+            return (overwriting ? $"{current}: {ex.Message}" : ex.Message, overwriting);
         }
     }
 
@@ -189,23 +208,41 @@ public sealed class FileShredder : IFileShredder
                 return new ShredCandidate(full, 0, ShredRefusal.NotAFile, false);
             }
 
-            // A symbolic link or junction has a target; a OneDrive file is a reparse point too,
-            // but not a link, and overwriting it overwrites the file itself.
+            // A symbolic link or junction has a target, on the file or on a folder above it (which
+            // would carry the path somewhere the protected check never looked). A OneDrive file is
+            // a reparse point too, but not a link, and overwriting it overwrites the file itself.
             ShredRefusal refusal = info switch
             {
-                { LinkTarget: not null } => ShredRefusal.Link,
+                _ when info.LinkTarget is not null || HasLinkedAncestor(info.Directory) => ShredRefusal.Link,
                 _ when info.Attributes.HasFlag(RecallOnDataAccess) || info.Attributes.HasFlag(FileAttributes.Offline) => ShredRefusal.CloudOnly,
-                _ when IsUnder(full, _protectedRoots) => ShredRefusal.ProtectedLocation,
+                _ when IsUnder(full, _protectedRoots) || IsInQuarantine(full) => ShredRefusal.ProtectedLocation,
                 _ => ShredRefusal.None,
             };
 
-            return new ShredCandidate(full, info.Length, refusal, IsUnder(full, _cloudRoots));
+            return new ShredCandidate(full, info.Length, refusal, IsUnder(full, _cloudRoots), info.Attributes);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
         {
             return new ShredCandidate(path, 0, ShredRefusal.NotAFile, false);
         }
     }
+
+    private static bool HasLinkedAncestor(DirectoryInfo? directory)
+    {
+        for (; directory is not null; directory = directory.Parent)
+        {
+            if (directory.LinkTarget is not null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Each drive's own quarantine folder, where History's undo keeps its files.</summary>
+    private static bool IsInQuarantine(string path) =>
+        IsUnder(path, [Normalize(Path.Combine(Path.GetPathRoot(path) ?? string.Empty, QuarantineStore.VolumeFolderName))]);
 
     private static bool IsUnder(string path, IReadOnlyList<string> roots) =>
         roots.Any(root => path.StartsWith(root, StringComparison.OrdinalIgnoreCase));

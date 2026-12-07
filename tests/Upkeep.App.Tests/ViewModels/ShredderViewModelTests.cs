@@ -52,11 +52,27 @@ public class ShredderViewModelTests
         Assert.Equal("ShredderDoneFormat(1)", viewModel.ResultMessage);
         Assert.False(viewModel.CanShred);
     }
+
+    [Fact]
+    public async Task ShredAsync_SaysApartWhatWasUnchangedAndWhatWasOverwrittenButLeft()
+    {
+        _picker.Paths.Add(@"C:\Users\Test\a.txt");
+        _shredder.NextPlan = new ShredPlan([new ShredCandidate(@"C:\Users\Test\a.txt", 10, ShredRefusal.None, false)], RecoveryMayRemain: false);
+        _shredder.NextOutcome = new ShredOutcome("session", 1, 2, 10, OverwrittenCount: 3);
+        var viewModel = CreateViewModel();
+        await viewModel.ChooseAsync(CancellationToken.None);
+
+        await viewModel.ShredAsync(CancellationToken.None);
+
+        Assert.Equal("ShredderDoneFormat(1) · ShredderUnchangedFormat(2) · ShredderOverwrittenOnlyFormat(3)", viewModel.ResultMessage);
+    }
 }
 
 public sealed class FakeFileShredder : IFileShredder
 {
     public ShredPlan NextPlan { get; set; } = new([], false);
+
+    public ShredOutcome? NextOutcome { get; set; }
 
     public ShredPlan? Shredded { get; private set; }
 
@@ -65,7 +81,7 @@ public sealed class FakeFileShredder : IFileShredder
     public Task<ShredOutcome> ShredAsync(ShredPlan plan, CancellationToken cancellationToken = default)
     {
         Shredded = plan;
-        return Task.FromResult(new ShredOutcome("session", plan.Shreddable.Count(), 0, plan.Bytes));
+        return Task.FromResult(NextOutcome ?? new ShredOutcome("session", plan.Shreddable.Count(), 0, plan.Bytes));
     }
 }
 
